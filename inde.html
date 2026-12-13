@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEBA X MODS 🇪🇹</title>
+<style>
+:root{
+  --red:#ff304f;
+  --pink:#ff7894;
+  --bg:#090607;
+  --panel:#140d10;
+  --line:#48212b;
+  --muted:#a98c95;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+.page{width:100%;max-width:760px;margin:auto;padding:20px 17px 45px}
+.hero{
+  min-height:300px;padding:25px 20px;
+  border:1px solid var(--line);border-radius:25px;
+  background:radial-gradient(ellipse at 80% 15%,#63202e55,transparent 55%),linear-gradient(145deg,#1b0d12,#090607 75%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;position:relative;
+}
+.hero:after{
+  content:"NEBA";position:absolute;right:-15px;top:70px;
+  font-size:100px;font-weight:900;color:#ff304f0b;
+}
+.logo-box{
+  width:65px;height:65px;border-radius:18px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#ff7894,#bd123d);
+  font-size:27px;font-weight:900;box-shadow:0 0 25px #ff304f55;
+}
+.pill{
+  border:1px solid var(--line);border-radius:30px;
+  padding:12px 15px;color:var(--pink);
+  font-size:11px;letter-spacing:2px;
+}
+.hero-top,.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{color:var(--pink);font-size:12px;letter-spacing:4px;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,10vw,65px);line-height:.98;letter-spacing:-2px}
+.hero h1 span,.pink{color:var(--pink)}
+.hero-bottom{
+  border-top:1px solid #ffffff20;padding-top:18px;margin-top:25px;
+  display:flex;justify-content:space-between;color:var(--muted);
+  font-size:11px;letter-spacing:2px;
+}
+.dot{
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:var(--red);margin-right:7px;box-shadow:0 0 12px var(--red);
+}
+.brand-row{margin:35px 5px}
+.brand-name{font-weight:bold;letter-spacing:2px}
+.brand-sub{font-size:11px;color:var(--pink);letter-spacing:3px;margin-top:6px}
+.section-label{color:var(--pink);font-size:12px;font-weight:bold;letter-spacing:3px;margin:30px 0 20px}
+h2{font-size:clamp(34px,8vw,50px);line-height:1.08;letter-spacing:-2px}
+.description{color:#b9a9ae;line-height:1.8;margin:18px 0 25px}
+.card{
+  background:linear-gradient(145deg,#170e12,#0d090b);
+  border:1px solid var(--line);border-radius:22px;
+  padding:22px;margin:20px 0;box-shadow:0 15px 40px #0005;
+}
+.card-heading{display:flex;align-items:center;gap:13px;margin-bottom:28px;letter-spacing:2px}
+.number{border:1px solid #71303e;color:var(--red);padding:10px;border-radius:5px;font-size:13px}
+.field-label{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin:18px 0 10px}
+.input-wrap{border:1px solid #40212a;background:#090708;border-radius:15px;padding:10px}
+input{width:100%;background:transparent;border:0;outline:0;padding:14px 10px;color:white;font-size:17px}
+input::placeholder{color:#75616a}
+button{cursor:pointer}
+.main-btn{
+  width:100%;padding:18px;border:0;border-radius:12px;
+  color:white;font-weight:bold;letter-spacing:2px;
+  background:linear-gradient(100deg,#ff718d,#d70d3c);
+  box-shadow:0 8px 25px #ed174633;margin-top:14px;
+}
+.main-btn:active{transform:scale(.98)}
+.small-info{color:#806b73;font-size:10px;letter-spacing:1px;margin-top:18px;line-height:2}
+.error{color:#ff526d;font-size:13px;margin-top:12px}
+.info-box{border:1px solid #49232d;background:#1a1014;border-radius:12px;padding:17px;margin-top:17px}
+.info-title{color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:10px}
+.license{font-size:22px;font-weight:bold;overflow-wrap:anywhere}
+.countdown{color:var(--red);font-size:clamp(28px,8vw,42px);font-weight:bold;letter-spacing:3px}
+.server{border:2px solid var(--red);border-radius:16px;padding:20px;background:#210e15}
+.server h3{font-size:24px;margin-bottom:15px}
+.selected{color:var(--pink);font-size:13px;letter-spacing:2px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.tag{padding:10px;border:1px solid #512630;border-radius:7px;color:#e4cbd2;font-size:12px}
+.route-status{border:1px solid var(--line);padding:18px;border-radius:12px;color:var(--pink);letter-spacing:2px;font-size:12px;margin-top:20px}
+.footer{border-top:1px solid #381923;margin-top:35px;padding-top:22px;color:#806b73;font-size:11px;letter-spacing:2px;text-align:center}
+.hidden{display:none!important}
+#dashboard{animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:400px){.page{padding:14px 12px 35px}.card{padding:17px}.hero{min-height:270px}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="logo-box">N</div>
+    <div class="pill">🇪🇹 NEBA / PREMIUM</div>
+  </div>
+  <div>
+    <div class="eyebrow">— NEBA X MODS OFC</div>
+    <h1>SECURE.<br>FAST.<br><span>PREMIUM.</span></h1>
+  </div>
+  <div class="hero-bottom">
+    <span>SECURE ACCESS NODE</span>
+    <span><i class="dot"></i>ONLINE</span>
+  </div>
+</header>
+
+<div class="brand-row">
+  <div style="display:flex;align-items:center;gap:13px">
+    <div class="logo-box" style="width:52px;height:52px">N</div>
+    <div>
+      <div class="brand-name">NEBA X MODS</div>
+      <div class="brand-sub">CONTROL PANEL</div>
+    </div>
+  </div>
+  <div class="pill"><i class="dot"></i>KEY GATE</div>
+</div>
+
+<section id="login">
+  <div class="section-label">— PREMIUM ACCESS CONTROL</div>
+  <h2>NEBA X MODS<br><span class="pink">PREMIUM</span></h2>
+  <p class="description">
+    Enter your license key to unlock the control deck.
+    <br><b>Stay focused — keep moving.</b>
+  </p>
+
+  <div class="field-label">LICENSE KEY</div>
+  <div class="input-wrap">
+    <input id="key" type="password" placeholder="ENTER YOUR KEY" autocomplete="off">
+    <button class="main-btn" onclick="login()">UNLOCK ↗</button>
+  </div>
+  <p id="error" class="error"></p>
+  <div class="small-info">
+    <span class="dot"></span>KEY VALIDATION
+    &nbsp;&nbsp;
+    <span class="dot"></span>24H SESSION
+  </div>
+  <div class="footer">
+    NEED A KEY?
+    <a href="https://t.me/Z4xbanmodz" style="color:var(--pink)">GET ACCESS</a>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="brand-row">
+    <div class="brand-name">NEBA X MODS <span class="pink">PRO</span></div>
+    <div class="pill">● SESSION OPEN</div>
+  </div>
+
+  <div class="card">
+    <div class="card-heading">
+      <span class="number">01</span>
+      <b>SESSION</b>
+    </div>
+    <div class="field-label">ACTIVE LICENSE</div>
+    <div class="license">NEBA24H</div>
+    <div class="field-label">EXPIRES IN</div>
+    <div class="countdown" id="timer">24:00:00</div>
+    <div class="route-status">● SESSION OPEN</div>
+  </div>
+
+  <div class="card">
+    <div class="card-heading">
+      <span class="number">02</span>
+      <b>ROUTE SELECTION</b>
+    </div>
+
+    <div class="server">
+      <h3>Server 1</h3>
+      <div class="selected">● SELECTED</div>
+      <div class="field-label">SERVER STATUS</div>
+      <b class="pink">READY</b>
+      <div class="field-label">ROUTE</div>
+      <div class="tags">
+        <span class="tag">SERVER 1</span>
+        <span class="tag">SESSION ACTIVE</span>
+      </div>
+    </div>
+
+    <div class="route-status">SELECTED ROUTE: SERVER 1</div>
+    <button class="main-btn" onclick="startHapp()">HAPP START ↗</button>
+    <p class="small-info">Opens Happ if installed and supported by your phone.</p>
+  </div>
+
+  <button class="main-btn" style="background:#28151c;border:1px solid #63303d" onclick="logout()">LOGOUT</button>
+</section>
+
+<div class="footer">NEBA X MODS 🇪🇹 // CONTROL DECK</div>
+</main>
+
+<script>
+const ACCESS_KEY = "NEBA24H";
+
+const HAPP_LINK = "happ://crypt5/fzvdbCm9zL738GBJWAjVhagx24Renw0TDFG5CmfBPWZRUl6wyLTrOYVwlvWJuMENBntrf8G2BkLzsqfOXNpIjet+JHF2pyWCgu5VEhEnOA29s3Vv3xnivDX8fEdd5FL97KEr2zMGeidMLaDZcMFvXDllJbQ8XoCA0G8LAV3doY4yptcFbvw1rkocM+FnfzDkYMVG732e/73OKPAtXhCroarEyucVt91zzSguWMhHyVrak/8qKRiKTBKPvM4FJiyiFLOGz37r7NVcFEdcm2b5jxPhns5/uFfVFWRmkiqv+7yntheWYJyxhavTNizBM3d5Sare6YplLntUARpFaEXwcEY+U9A6o2j8CmQpBQN2HVpT8C2zZjHMJDpCNZSps6YQ4bqaFGWz7kcLVxN2UJsveU/uQv1HVzvdjyWeNyoly6GIsh57QHHVEU1rhdzam2IUvB4suFPFOyi6NAb2RPqg/da968IXuaEKKjJY49phB3NJk2HwlJy8eJkX/gF5CUmWkLuv7LiQ/vlC9+olVKKFYmQKJxgeS/X/QssYWN3jR7Vsf3LAmTcedXJNpLeCZUh7mH4HoGh8yAGXgHJ8PiSLk4m8CPxZY09AbXcuI6zDa9riC5Acb4OlrKu/0dMfELTF7Qz74KoasQ82rK7c34yMY/hjBsuTFnXrFuRP17twWv4z9ppo5Dev8WiFlBA+RprHT0rpGoZn5n5XF9IJvwyrZADbb84dX2grhrhkMyxEv8LEh9ITxyaVaYdTHuihD2x4AXcigEOzCW8C2mJOsVhvw7bZvzsSlV9JFbdwVv05zMUoUeRos5TBUZJL5Syh0PKhA5vzPJyNghN1Y4yGEkUaU6XYr+0MT8L+p+ZpMU7OrZOEQOW50yriqxAtvZMpipuHmlAdMttyn1wRPw9dlB+iZdv/2/i9uQBl5MiJL0ffC361fsuOsHhQgjIIfoE=ff";
+
+let timerInterval;
+
+function login(){
+  const value=document.getElementById("key").value.trim();
+  const error=document.getElementById("error");
+
+  if(value!==ACCESS_KEY){
+    error.textContent="INVALID LICENSE KEY";
+    return;
+  }
+
+  localStorage.setItem("neba_expiry",String(Date.now()+24*60*60*1000));
+  showDashboard();
+}
+
+function showDashboard(){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+
+  function update(){
+    const expiry=Number(localStorage.getItem("neba_expiry"));
+    const left=expiry-Date.now();
+
+    if(left<=0){
+      logout();
+      return;
+    }
+
+    const h=Math.floor(left/3600000);
+    const m=Math.floor((left%3600000)/60000);
+    const s=Math.floor((left%60000)/1000);
+
+    document.getElementById("timer").textContent=
+      String(h).padStart(2,"0")+":"+
+      String(m).padStart(2,"0")+":"+
+      String(s).padStart(2,"0");
+  }
+
+  update();
+  timerInterval=setInterval(update,1000);
+}
+
+function startHapp(){
+  window.location.href=HAPP_LINK;
+}
+
+function logout(){
+  clearInterval(timerInterval);
+  localStorage.removeItem("neba_expiry");
+  location.reload();
+}
+
+const savedExpiry=Number(localStorage.getItem("neba_expiry"));
+if(savedExpiry>Date.now()){
+  showDashboard();
+}else if(savedExpiry){
+  localStorage.removeItem("neba_expiry");
+}
+</script>
+</body>
+</html>
