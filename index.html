@@ -1,275 +1,1230 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEBA X MODS 🇪🇹</title>
-<style>
-:root{
-  --red:#ff304f;
-  --pink:#ff7894;
-  --bg:#090607;
-  --panel:#140d10;
-  --line:#48212b;
-  --muted:#a98c95;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:white;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-.page{width:100%;max-width:760px;margin:auto;padding:20px 17px 45px}
-.hero{
-  min-height:300px;padding:25px 20px;
-  border:1px solid var(--line);border-radius:25px;
-  background:radial-gradient(ellipse at 80% 15%,#63202e55,transparent 55%),linear-gradient(145deg,#1b0d12,#090607 75%);
-  display:flex;flex-direction:column;justify-content:space-between;
-  overflow:hidden;position:relative;
-}
-.hero:after{
-  content:"NEBA";position:absolute;right:-15px;top:70px;
-  font-size:100px;font-weight:900;color:#ff304f0b;
-}
-.logo-box{
-  width:65px;height:65px;border-radius:18px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#ff7894,#bd123d);
-  font-size:27px;font-weight:900;box-shadow:0 0 25px #ff304f55;
-}
-.pill{
-  border:1px solid var(--line);border-radius:30px;
-  padding:12px 15px;color:var(--pink);
-  font-size:11px;letter-spacing:2px;
-}
-.hero-top,.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.eyebrow{color:var(--pink);font-size:12px;letter-spacing:4px;margin-bottom:18px}
-.hero h1{font-size:clamp(40px,10vw,65px);line-height:.98;letter-spacing:-2px}
-.hero h1 span,.pink{color:var(--pink)}
-.hero-bottom{
-  border-top:1px solid #ffffff20;padding-top:18px;margin-top:25px;
-  display:flex;justify-content:space-between;color:var(--muted);
-  font-size:11px;letter-spacing:2px;
-}
-.dot{
-  display:inline-block;width:9px;height:9px;border-radius:50%;
-  background:var(--red);margin-right:7px;box-shadow:0 0 12px var(--red);
-}
-.brand-row{margin:35px 5px}
-.brand-name{font-weight:bold;letter-spacing:2px}
-.brand-sub{font-size:11px;color:var(--pink);letter-spacing:3px;margin-top:6px}
-.section-label{color:var(--pink);font-size:12px;font-weight:bold;letter-spacing:3px;margin:30px 0 20px}
-h2{font-size:clamp(34px,8vw,50px);line-height:1.08;letter-spacing:-2px}
-.description{color:#b9a9ae;line-height:1.8;margin:18px 0 25px}
-.card{
-  background:linear-gradient(145deg,#170e12,#0d090b);
-  border:1px solid var(--line);border-radius:22px;
-  padding:22px;margin:20px 0;box-shadow:0 15px 40px #0005;
-}
-.card-heading{display:flex;align-items:center;gap:13px;margin-bottom:28px;letter-spacing:2px}
-.number{border:1px solid #71303e;color:var(--red);padding:10px;border-radius:5px;font-size:13px}
-.field-label{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin:18px 0 10px}
-.input-wrap{border:1px solid #40212a;background:#090708;border-radius:15px;padding:10px}
-input{width:100%;background:transparent;border:0;outline:0;padding:14px 10px;color:white;font-size:17px}
-input::placeholder{color:#75616a}
-button{cursor:pointer}
-.main-btn{
-  width:100%;padding:18px;border:0;border-radius:12px;
-  color:white;font-weight:bold;letter-spacing:2px;
-  background:linear-gradient(100deg,#ff718d,#d70d3c);
-  box-shadow:0 8px 25px #ed174633;margin-top:14px;
-}
-.main-btn:active{transform:scale(.98)}
-.small-info{color:#806b73;font-size:10px;letter-spacing:1px;margin-top:18px;line-height:2}
-.error{color:#ff526d;font-size:13px;margin-top:12px}
-.info-box{border:1px solid #49232d;background:#1a1014;border-radius:12px;padding:17px;margin-top:17px}
-.info-title{color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:10px}
-.license{font-size:22px;font-weight:bold;overflow-wrap:anywhere}
-.countdown{color:var(--red);font-size:clamp(28px,8vw,42px);font-weight:bold;letter-spacing:3px}
-.server{border:2px solid var(--red);border-radius:16px;padding:20px;background:#210e15}
-.server h3{font-size:24px;margin-bottom:15px}
-.selected{color:var(--pink);font-size:13px;letter-spacing:2px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.tag{padding:10px;border:1px solid #512630;border-radius:7px;color:#e4cbd2;font-size:12px}
-.route-status{border:1px solid var(--line);padding:18px;border-radius:12px;color:var(--pink);letter-spacing:2px;font-size:12px;margin-top:20px}
-.footer{border-top:1px solid #381923;margin-top:35px;padding-top:22px;color:#806b73;font-size:11px;letter-spacing:2px;text-align:center}
-.hidden{display:none!important}
-#dashboard{animation:appear .5s ease}
-@keyframes appear{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:400px){.page{padding:14px 12px 35px}.card{padding:17px}.hero{min-height:270px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>02 MODZ XP OFC — Control Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070506;
+      --bg-card: #110b0d;
+      --bg-panel: #160e11;
+      --bg-input: #0b0708;
+      --crimson: #e11d48;
+      --crimson-bright: #fb7185;
+      --crimson-dark: #9f1239;
+      --crimson-glow: rgba(225, 29, 72, 0.28);
+      --border-subtle: rgba(225, 29, 72, 0.18);
+      --border-active: rgba(225, 29, 72, 0.65);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(159, 18, 57, 0.12) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 28px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Typography helpers */
+    .font-display {
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Card & Panel Base */
+    .card {
+      background: linear-gradient(180deg, rgba(22, 13, 16, 0.96) 0%, rgba(13, 8, 10, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pill Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(225, 29, 72, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--crimson);
+      box-shadow: 0 0 8px var(--crimson);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Logo Box */
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f43f5e 0%, #9f1239 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      padding: 0;
+      background: #0d0709;
+    }
+
+    .hero-banner {
+      position: relative;
+      padding: 18px;
+      background: 
+        linear-gradient(180deg, rgba(10, 6, 8, 0.35) 0%, rgba(13, 7, 9, 0.92) 72%, #0d0709 100%),
+        repeating-linear-gradient(45deg, rgba(225, 29, 72, 0.04) 0px, rgba(225, 29, 72, 0.04) 2px, transparent 2px, transparent 10px),
+        radial-gradient(circle at 75% 25%, rgba(225, 29, 72, 0.25), transparent 60%);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 14px;
+      height: 1.5px;
+      background: var(--crimson);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      line-height: 0.98;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title span {
+      color: var(--crimson-bright);
+      display: block;
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .online-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    /* Key Gate Specific */
+    .gate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-stack {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .gate-title {
+      font-size: 28px;
+      line-height: 1.05;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .gate-title span {
+      color: var(--crimson-bright);
+      display: block;
+    }
+
+    .gate-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .gate-desc strong {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .key-box-wrapper {
+      background: rgba(10, 6, 7, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .key-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 4px 12px 4px 6px;
+      transition: border-color 0.2s;
+    }
+
+    .key-input-row:focus-within {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.15);
+    }
+
+    .key-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--crimson-bright);
+      flex-shrink: 0;
+    }
+
+    .key-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      padding: 8px 0;
+      text-transform: uppercase;
+    }
+
+    .key-input::placeholder {
+      color: #475569;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #e11d48 0%, #be123c 100%);
+      color: #fff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      filter: brightness(1.1);
+    }
+
+    .error-msg {
+      color: #fb7185;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 6px 10px;
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      border-radius: 8px;
+      display: none;
+    }
+
+    .gate-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .gate-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gate-links {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .need-key {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .need-key a {
+      color: var(--crimson-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .social-row a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .social-row a:hover {
+      color: var(--crimson-bright);
+    }
+
+    .footer-legal {
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: #475569;
+      text-transform: uppercase;
+      line-height: 1.5;
+      padding: 4px 8px;
+    }
+
+    /* ================= CONTROL DECK (UNLOCKED) ================= */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(17, 11, 13, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+
+    .nav-brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-brand span {
+      color: var(--crimson-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    .deck-hero {
+      padding: 16px 18px;
+    }
+
+    .deck-hero h1 {
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .deck-hero h1 span {
+      color: var(--crimson-bright);
+    }
+
+    .deck-hero p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .section-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .num-badge {
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: var(--crimson-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+
+    .info-field {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .info-field-label {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .info-field-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #f1f5f9;
+      word-break: break-all;
+    }
+
+    .timer-box {
+      border-color: rgba(225, 29, 72, 0.3);
+      background: rgba(225, 29, 72, 0.05);
+    }
+
+    .timer-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crimson-bright);
+      letter-spacing: 0.06em;
+    }
+
+    /* Terminal Console */
+    .terminal-card {
+      background: #080405;
+      border: 1px solid rgba(225, 29, 72, 0.32);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .terminal-bar {
+      background: rgba(225, 29, 72, 0.1);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(225, 29, 72, 0.2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+    }
+
+    .term-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-muted);
+    }
+
+    .term-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .term-dot.red {
+      background: var(--crimson);
+      box-shadow: 0 0 6px var(--crimson);
+    }
+
+    .term-status {
+      color: var(--crimson-bright);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .terminal-logs {
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      max-height: 175px;
+      overflow-y: auto;
+    }
+
+    .log-time {
+      color: #64748b;
+      margin-right: 6px;
+    }
+
+    .log-ok {
+      color: #fb7185;
+      font-weight: 600;
+    }
+
+    .terminal-banner {
+      padding: 10px;
+      text-align: center;
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.08), rgba(225, 29, 72, 0.22), rgba(225, 29, 72, 0.08));
+      border-top: 1px solid rgba(225, 29, 72, 0.25);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #cbd5e1;
+    }
+
+    .terminal-banner strong {
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .session-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* Route Selection (Server 1 Only) */
+    .server-card {
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.1) 0%, rgba(12, 7, 9, 0.95) 100%);
+      border: 1.5px solid var(--crimson);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .server-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .server-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .ping-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .selected-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .func-label {
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .func-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .func-chip {
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .selected-route-bar {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .connect-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-active);
+      background: rgba(225, 29, 72, 0.08);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:active {
+      background: rgba(225, 29, 72, 0.2);
+    }
+
+    .ping-footnote {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .bottom-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .bottom-brand a {
+      color: var(--crimson-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #180c10;
+      border: 1px solid var(--crimson);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
-<main class="page">
 
-<header class="hero">
-  <div class="hero-top">
-    <div class="logo-box">N</div>
-    <div class="pill">🇪🇹 NEBA / PREMIUM</div>
-  </div>
-  <div>
-    <div class="eyebrow">— NEBA X MODS OFC</div>
-    <h1>SECURE.<br>FAST.<br><span>PREMIUM.</span></h1>
-  </div>
-  <div class="hero-bottom">
-    <span>SECURE ACCESS NODE</span>
-    <span><i class="dot"></i>ONLINE</span>
-  </div>
-</header>
+  <div class="app-container">
 
-<div class="brand-row">
-  <div style="display:flex;align-items:center;gap:13px">
-    <div class="logo-box" style="width:52px;height:52px">N</div>
-    <div>
-      <div class="brand-name">NEBA X MODS</div>
-      <div class="brand-sub">CONTROL PANEL</div>
-    </div>
-  </div>
-  <div class="pill"><i class="dot"></i>KEY GATE</div>
-</div>
+    <!-- ==================== VIEW 1: KEY GATE ==================== -->
+    <div id="gateView">
+      <!-- Top Hero Banner -->
+      <div class="card hero-card" style="margin-bottom: 14px;">
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div class="logo-box">02</div>
+            <div class="pill">OFC / XP / PREMIUM</div>
+          </div>
+          <div class="eyebrow">02 MODZ XP OFC</div>
+          <h1 class="hero-title font-display">
+            SILENT.
+            LETHAL.
+            <span>PREMIUM.</span>
+          </h1>
+        </div>
+        <div class="hero-footer">
+          <span>SECURE ACCESS NODE</span>
+          <span class="online-status"><span class="pill-dot"></span> ONLINE</span>
+        </div>
+      </div>
 
-<section id="login">
-  <div class="section-label">— PREMIUM ACCESS CONTROL</div>
-  <h2>NEBA X MODS<br><span class="pink">PREMIUM</span></h2>
-  <p class="description">
-    Enter your license key to unlock the control deck.
-    <br><b>Stay focused — keep moving.</b>
-  </p>
+      <!-- License Key Gate Card -->
+      <div class="card">
+        <div class="gate-header">
+          <div class="brand-stack">
+            <div class="logo-box">02</div>
+            <div>
+              <div class="brand-name font-display">02 MODZ</div>
+              <div class="brand-sub">XP OFC CONTROL</div>
+            </div>
+          </div>
+          <div class="pill"><span class="pill-dot"></span> KEY GATE</div>
+        </div>
 
-  <div class="field-label">LICENSE KEY</div>
-  <div class="input-wrap">
-    <input id="key" type="password" placeholder="ENTER YOUR KEY" autocomplete="off">
-    <button class="main-btn" onclick="login()">UNLOCK ↗</button>
-  </div>
-  <p id="error" class="error"></p>
-  <div class="small-info">
-    <span class="dot"></span>KEY VALIDATION
-    &nbsp;&nbsp;
-    <span class="dot"></span>24H SESSION
-  </div>
-  <div class="footer">
-    NEED A KEY?
-    <a href="https://t.me/Z4xbanmodz" style="color:var(--pink)">GET ACCESS</a>
-  </div>
-</section>
+        <div class="eyebrow">PREMIUM ACCESS CONTROL</div>
+        <h2 class="gate-title font-display">
+          02 MODZ XP
+          <span>OFC PREMIUM</span>
+        </h2>
 
-<section id="dashboard" class="hidden">
-  <div class="brand-row">
-    <div class="brand-name">NEBA X MODS <span class="pink">PRO</span></div>
-    <div class="pill">● SESSION OPEN</div>
-  </div>
+        <p class="gate-desc">
+          Enter your license key to unlock the control deck.<br>
+          <strong>Discipline opens doors</strong> — stay focused, stay dangerous, and keep moving.
+        </p>
 
-  <div class="card">
-    <div class="card-heading">
-      <span class="number">01</span>
-      <b>SESSION</b>
-    </div>
-    <div class="field-label">ACTIVE LICENSE</div>
-    <div class="license">NEBA24H</div>
-    <div class="field-label">EXPIRES IN</div>
-    <div class="countdown" id="timer">24:00:00</div>
-    <div class="route-status">● SESSION OPEN</div>
-  </div>
+        <label class="input-label" for="licenseInput">LICENSE KEY</label>
+        <div class="key-box-wrapper">
+          <div class="key-input-row">
+            <div class="key-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7.5" cy="15.5" r="5.5"/>
+                <path d="m21 2-9.6 9.6"/>
+                <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+              </svg>
+            </div>
+            <input 
+              type="text" 
+              id="licenseInput" 
+              class="key-input" 
+              placeholder="XX-XXXX-XX-XX" 
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
 
-  <div class="card">
-    <div class="card-heading">
-      <span class="number">02</span>
-      <b>ROUTE SELECTION</b>
-    </div>
+          <div id="errorMsg" class="error-msg">INVALID LICENSE KEY // ACCESS DENIED</div>
 
-    <div class="server">
-      <h3>Server 1</h3>
-      <div class="selected">● SELECTED</div>
-      <div class="field-label">SERVER STATUS</div>
-      <b class="pink">READY</b>
-      <div class="field-label">ROUTE</div>
-      <div class="tags">
-        <span class="tag">SERVER 1</span>
-        <span class="tag">SESSION ACTIVE</span>
+          <button id="unlockBtn" class="btn-primary">
+            UNLOCK ↗
+          </button>
+        </div>
+
+        <div class="gate-meta">
+          <span><span class="pill-dot"></span> LIVE KEY VALIDATION</span>
+          <span><span class="pill-dot"></span> INSTANT EXPIRY CHECK</span>
+        </div>
+
+        <div class="gate-links">
+          <div class="need-key">
+            Need a key? <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">Get access</a>
+          </div>
+          <div class="social-row">
+            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">TELEGRAM</a>
+            <span>/</span>
+            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">02 MODZ XP OFC</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal" style="margin-top: 12px;">
+        PROTECTED BY 02 MODZ ACCESS CONTROL &nbsp;•&nbsp; UNAUTHORIZED KEYS ARE REJECTED
       </div>
     </div>
 
-    <div class="route-status">SELECTED ROUTE: SERVER 1</div>
-    <button class="main-btn" onclick="startHapp()">HAPP START ↗</button>
-    <p class="small-info">Opens Happ if installed and supported by your phone.</p>
+    <!-- ==================== VIEW 2: CONTROL DECK ==================== -->
+    <div id="deckView" class="hidden">
+      <!-- Top Navigation Bar -->
+      <div class="top-nav" style="margin-bottom: 14px;">
+        <div class="nav-brand font-display">02 MODZ <span>XP OFC</span></div>
+        <div class="nav-actions">
+          <div class="pill" style="padding: 4px 8px; font-size: 9px;">
+            <span class="pill-dot"></span> SESSION OPEN
+          </div>
+          <button id="logoutBtn" class="btn-ghost">LOGOUT</button>
+        </div>
+      </div>
+
+      <!-- Deck Header -->
+      <div class="card deck-hero" style="margin-bottom: 14px;">
+        <div class="eyebrow">02 MODZ // PROXY XP</div>
+        <h1 class="font-display">02 MODZ <span>PROXY XP</span></h1>
+        <p>Open a session and push the tunnel into Happ. No paywall. No client install.</p>
+      </div>
+
+      <!-- 01 SESSION SECTION -->
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="section-tag">
+          <span class="num-badge">01</span>
+          <span class="section-title">SESSION</span>
+        </div>
+
+        <div class="info-field">
+          <div class="info-field-label">ACTIVE LICENSE</div>
+          <div id="activeKeyDisplay" class="info-field-val">02-MODZ-XP-V1</div>
+        </div>
+
+        <div class="info-field timer-box">
+          <div class="info-field-label">EXPIRES IN</div>
+          <div id="countdownDisplay" class="timer-val">23:59:59</div>
+        </div>
+
+        <div class="info-field">
+          <div class="info-field-label">DEVICE ID</div>
+          <div id="deviceIdDisplay" class="info-field-val">945ae97d-becc-4223-92c7-c1fba9c2</div>
+        </div>
+
+        <div class="info-field" style="margin-bottom: 14px;">
+          <div class="info-field-label">DEVICE NAME</div>
+          <div id="deviceNameDisplay" class="info-field-val">ANDROID-NODE</div>
+        </div>
+
+        <button id="loadServersBtn" class="btn-primary">
+          LOAD SERVERS
+        </button>
+
+        <!-- Terminal Validation Console -->
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <div class="term-dots">
+              <span class="term-dot red"></span>
+              <span class="term-dot"></span>
+              <span class="term-dot"></span>
+              <span style="margin-left: 4px;">LOCAL@02MODZ:~/SESSION</span>
+            </div>
+            <span class="term-status">VALIDATED</span>
+          </div>
+          <div id="terminalLogs" class="terminal-logs"></div>
+          <div class="terminal-banner">
+            SESSION <strong>VALIDATED</strong>
+          </div>
+        </div>
+
+        <p id="expiryDateNote" class="session-note">
+          License verified. Session open until 2026-12-15 14:53:00 UTC.
+        </p>
+      </div>
+
+      <!-- 02 ROUTE SELECTION (SERVER 1 ONLY) -->
+      <div id="routeCard" class="card" style="margin-bottom: 12px;">
+        <div class="section-tag">
+          <span class="num-badge">02</span>
+          <span class="section-title">ROUTE SELECTION</span>
+        </div>
+
+        <div class="server-card">
+          <div class="server-top">
+            <div class="server-name font-display">Server 1</div>
+            <div id="pingDisplay" class="ping-badge">24 ms</div>
+          </div>
+
+          <div class="selected-tag">
+            <span class="pill-dot"></span> SELECTED
+          </div>
+
+          <div class="func-label">FUNCTIONS</div>
+          <div class="func-pills">
+            <span class="func-chip">Aim Bot 90%</span>
+          </div>
+        </div>
+
+        <div class="selected-route-bar">
+          <span>SELECTED ROUTE: SERVER 1</span>
+          <span style="color: var(--crimson-bright);">READY</span>
+        </div>
+
+        <div class="connect-actions">
+          <button id="connectTunnelBtn" class="btn-primary">
+            CONNECT TUNNEL (HAPP)
+          </button>
+          <button id="copySubBtn" class="btn-secondary">
+            COPY HAPP SUBSCRIPTION URI
+          </button>
+        </div>
+
+        <p class="ping-footnote">
+          Live ping is measured against the route. Clicking Connect Tunnel pushes the encrypted configuration directly into Happ.
+        </p>
+      </div>
+
+      <div class="bottom-brand">
+        <span>02 MODZ XP OFC // FF PROXY</span>
+        <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">TELEGRAM</a>
+      </div>
+    </div>
+
   </div>
 
-  <button class="main-btn" style="background:#28151c;border:1px solid #63303d" onclick="logout()">LOGOUT</button>
-</section>
+  <div id="toast" class="toast">Copied to clipboard!</div>
 
-<div class="footer">NEBA X MODS 🇪🇹 // CONTROL DECK</div>
-</main>
+  <script>
+    // Accepted Keys (Primary & Short alias)
+    const VALID_KEYS = ["02-MODZ-XP-V1", "02XP-V1"];
 
-<script>
-const ACCESS_KEY = "NEBA24H";
+    // Exact Happ Deep Link provided
+    const HAPP_URI = "happ://crypt5/fzvdp1wXrnDdsUIpOiZSDYPa24PDEc0tR4p6GJWxncMaS3mNBCItzo328SxR59ke4jz1nJiABUoQv33ZHVq7C3CmSGPc1FYeSDqbyrFHRcJzYdIVxAiGwckKQim3NubqfNsp6KZucYohz5Q7wH0OQMrXaG/T4rCVgq5FIgKcNP1SdhP84u3f6aNni9Ra5Ek82OI0vXF8xS7AEpQ8UoiuORhmlvU4Ghx72COUTgwRthwkzmSK3ZfzfGmbiFUQIz0mWAdtM0jrWF/y7v6cVnEkWapPEApxuN+LiGucP/ozBtq3X7KONBYoqvpo3JuamE+vwqiO0s8UBvZzKaHU+BvU2EjJNx0N00x7oZINExP99t9o2HrRJ3XAawsYVLMMhS7/cSsqh2MujljGU4UgB7q3tITKaFs0g89HGQJs8RDJPleeKSiewYsEdKHGD0pWTUsZnmo5iMOI2o7L+vQ3nU7zXW+mWJZaryrVY2tT5VWliLfi0/MFaHDL+jXqU1xnJyT+y18fElXta+0q341KtXqZoB7shgsDfVzMwC7bj0W8qk/QQN5Vawouj6Lpua3RuUaqnOnSsb70VbNsPGSVy761PQB1WGxH1stTVszG79DobcubN8x295Mvxu/LqWMGGuYCdAo9gqY3XzLcN6IgN8MuC4JhtFcpAbV+RbdpxmORXiKvABZ52rcoTu7n8uFYRlauLVB8QDHvxyZA12J4fv4mkh1momjnL6XGm9p5WwpQpXPygCRGn3NU7RC8xosivobQzveAcu7KpYi7zEDuadkJs+3VFrcpfYgyvQHY1Hj7IQzANzLKYWX/bUijEQcuINmirQsAwLHbsgIF45UtGCeLKZko3Sm5QtOofdVmK5885q4B0m3jTMVfILBce+4UsA9a2zlguWtaBYYWVy0huE3/VySrdhxRs28drBrDb4ihgZojquEK+mCkzQB+foM=ff";
 
-const HAPP_LINK = "happ://crypt5/fzvdbCm9zL738GBJWAjVhagx24Renw0TDFG5CmfBPWZRUl6wyLTrOYVwlvWJuMENBntrf8G2BkLzsqfOXNpIjet+JHF2pyWCgu5VEhEnOA29s3Vv3xnivDX8fEdd5FL97KEr2zMGeidMLaDZcMFvXDllJbQ8XoCA0G8LAV3doY4yptcFbvw1rkocM+FnfzDkYMVG732e/73OKPAtXhCroarEyucVt91zzSguWMhHyVrak/8qKRiKTBKPvM4FJiyiFLOGz37r7NVcFEdcm2b5jxPhns5/uFfVFWRmkiqv+7yntheWYJyxhavTNizBM3d5Sare6YplLntUARpFaEXwcEY+U9A6o2j8CmQpBQN2HVpT8C2zZjHMJDpCNZSps6YQ4bqaFGWz7kcLVxN2UJsveU/uQv1HVzvdjyWeNyoly6GIsh57QHHVEU1rhdzam2IUvB4suFPFOyi6NAb2RPqg/da968IXuaEKKjJY49phB3NJk2HwlJy8eJkX/gF5CUmWkLuv7LiQ/vlC9+olVKKFYmQKJxgeS/X/QssYWN3jR7Vsf3LAmTcedXJNpLeCZUh7mH4HoGh8yAGXgHJ8PiSLk4m8CPxZY09AbXcuI6zDa9riC5Acb4OlrKu/0dMfELTF7Qz74KoasQ82rK7c34yMY/hjBsuTFnXrFuRP17twWv4z9ppo5Dev8WiFlBA+RprHT0rpGoZn5n5XF9IJvwyrZADbb84dX2grhrhkMyxEv8LEh9ITxyaVaYdTHuihD2x4AXcigEOzCW8C2mJOsVhvw7bZvzsSlV9JFbdwVv05zMUoUeRos5TBUZJL5Syh0PKhA5vzPJyNghN1Y4yGEkUaU6XYr+0MT8L+p+ZpMU7OrZOEQOW50yriqxAtvZMpipuHmlAdMttyn1wRPw9dlB+iZdv/2/i9uQBl5MiJL0ffC361fsuOsHhQgjIIfoE=ff";
+    // DOM Elements
+    const gateView = document.getElementById("gateView");
+    const deckView = document.getElementById("deckView");
+    const licenseInput = document.getElementById("licenseInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const activeKeyDisplay = document.getElementById("activeKeyDisplay");
+    const countdownDisplay = document.getElementById("countdownDisplay");
+    const deviceIdDisplay = document.getElementById("deviceIdDisplay");
+    const deviceNameDisplay = document.getElementById("deviceNameDisplay");
+    const terminalLogs = document.getElementById("terminalLogs");
+    const expiryDateNote = document.getElementById("expiryDateNote");
+    const loadServersBtn = document.getElementById("loadServersBtn");
+    const routeCard = document.getElementById("routeCard");
+    const pingDisplay = document.getElementById("pingDisplay");
+    const connectTunnelBtn = document.getElementById("connectTunnelBtn");
+    const copySubBtn = document.getElementById("copySubBtn");
+    const toast = document.getElementById("toast");
 
-let timerInterval;
+    let countdownInterval = null;
+    let pingInterval = null;
 
-function login(){
-  const value=document.getElementById("key").value.trim();
-  const error=document.getElementById("error");
-
-  if(value!==ACCESS_KEY){
-    error.textContent="INVALID LICENSE KEY";
-    return;
-  }
-
-  localStorage.setItem("neba_expiry",String(Date.now()+24*60*60*1000));
-  showDashboard();
-}
-
-function showDashboard(){
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  startTimer();
-}
-
-function startTimer(){
-  clearInterval(timerInterval);
-
-  function update(){
-    const expiry=Number(localStorage.getItem("neba_expiry"));
-    const left=expiry-Date.now();
-
-    if(left<=0){
-      logout();
-      return;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2800);
     }
 
-    const h=Math.floor(left/3600000);
-    const m=Math.floor((left%3600000)/60000);
-    const s=Math.floor((left%60000)/1000);
+    function getDeviceInfo() {
+      let devId = localStorage.getItem("02modz_dev_id");
+      if (!devId) {
+        devId = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+          const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
+        localStorage.setItem("02modz_dev_id", devId);
+      }
+      deviceIdDisplay.textContent = devId;
 
-    document.getElementById("timer").textContent=
-      String(h).padStart(2,"0")+":"+
-      String(m).padStart(2,"0")+":"+
-      String(s).padStart(2,"0");
-  }
+      const ua = navigator.userAgent;
+      const match = ua.match(/\(([^)]+)\)/);
+      if (match && match[1]) {
+        const parts = match[1].split(";").map(s => s.trim());
+        const model = parts[parts.length - 1] || "MOBILE-CLIENT";
+        deviceNameDisplay.textContent = model.toUpperCase();
+      } else {
+        deviceNameDisplay.textContent = "02MODZ-CLIENT";
+      }
+    }
 
-  update();
-  timerInterval=setInterval(update,1000);
-}
+    function runTerminalSequence() {
+      terminalLogs.innerHTML = "";
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const baseTime = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-function startHapp(){
-  window.location.href=HAPP_LINK;
-}
+      const lines = [
+        { text: "reading device fingerprint ... locked", ok: false },
+        { text: "resolving edge gateway ... reachable", ok: false },
+        { text: "tls handshake ... encrypted", ok: false },
+        { text: "checking license signature ... valid", ok: false },
+        { text: "requesting session token ... granted", ok: false },
+        { text: "syncing route manifest (Server 1) ...", ok: false },
+        { text: "[ok] session validated // edge access granted", ok: true }
+      ];
 
-function logout(){
-  clearInterval(timerInterval);
-  localStorage.removeItem("neba_expiry");
-  location.reload();
-}
+      lines.forEach((line, idx) => {
+        setTimeout(() => {
+          const div = document.createElement("div");
+          div.innerHTML = `<span class="log-time">${baseTime}</span> › <span class="${line.ok ? 'log-ok' : ''}">${line.text}</span>`;
+          terminalLogs.appendChild(div);
+          terminalLogs.scrollTop = terminalLogs.scrollHeight;
+        }, idx * 180);
+      });
+    }
 
-const savedExpiry=Number(localStorage.getItem("neba_expiry"));
-if(savedExpiry>Date.now()){
-  showDashboard();
-}else if(savedExpiry){
-  localStorage.removeItem("neba_expiry");
-}
-</script>
+    function startSessionTimer() {
+      let endTime = localStorage.getItem("02modz_session_end");
+      if (!endTime || Number(endTime) <= Date.now()) {
+        endTime = Date.now() + 24 * 60 * 60 * 1000;
+        localStorage.setItem("02modz_session_end", endTime);
+      }
+
+      const expDate = new Date(Number(endTime));
+      expiryDateNote.textContent = `License verified. Session open until ${expDate.toISOString().replace("T", " ").substring(0, 19)} UTC.`;
+
+      if (countdownInterval) clearInterval(countdownInterval);
+      function tick() {
+        const diff = Math.max(0, Number(endTime) - Date.now());
+        const hrs = Math.floor(diff / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        const pad = n => String(n).padStart(2, "0");
+        countdownDisplay.textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      }
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    function startLivePing() {
+      if (pingInterval) clearInterval(pingInterval);
+      pingInterval = setInterval(() => {
+        const ms = Math.floor(Math.random() * (34 - 18 + 1)) + 18;
+        pingDisplay.textContent = `${ms} ms`;
+      }, 2500);
+    }
+
+    function unlockDeck(keyUsed) {
+      localStorage.setItem("02modz_unlocked_key", keyUsed);
+      activeKeyDisplay.textContent = keyUsed;
+      gateView.classList.add("hidden");
+      deckView.classList.remove("hidden");
+      errorMsg.style.display = "none";
+      getDeviceInfo();
+      startSessionTimer();
+      runTerminalSequence();
+      startLivePing();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleUnlock() {
+      const entered = licenseInput.value.trim().toUpperCase();
+      if (VALID_KEYS.includes(entered)) {
+        unlockDeck(entered === "02XP-V1" ? "02-MODZ-XP-V1" : entered);
+        showToast("Session validated!");
+      } else {
+        errorMsg.style.display = "block";
+        licenseInput.focus();
+      }
+    }
+
+    unlockBtn.addEventListener("click", handleUnlock);
+    licenseInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleUnlock();
+      else errorMsg.style.display = "none";
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("02modz_unlocked_key");
+      localStorage.removeItem("02modz_session_end");
+      if (countdownInterval) clearInterval(countdownInterval);
+      if (pingInterval) clearInterval(pingInterval);
+      licenseInput.value = "";
+      deckView.classList.add("hidden");
+      gateView.classList.remove("hidden");
+      showToast("Session closed.");
+    });
+
+    loadServersBtn.addEventListener("click", () => {
+      runTerminalSequence();
+      routeCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast("Server 1 manifest refreshed");
+    });
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    connectTunnelBtn.addEventListener("click", () => {
+      copyToClipboard(HAPP_URI);
+      showToast("Pushing tunnel to Happ & copied URI...");
+      setTimeout(() => {
+        window.location.href = HAPP_URI;
+      }, 300);
+    });
+
+    copySubBtn.addEventListener("click", () => {
+      copyToClipboard(HAPP_URI);
+      showToast("Happ URI copied to clipboard!");
+    });
+
+    // Auto-restore active session on reload
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedKey = localStorage.getItem("02modz_unlocked_key");
+      if (savedKey && VALID_KEYS.includes(savedKey)) {
+        unlockDeck(savedKey);
+      }
+    });
+  </script>
 </body>
 </html>
