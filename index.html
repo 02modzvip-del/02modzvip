@@ -11,12 +11,9 @@
     :root {
       --bg-base: #070506;
       --bg-card: #110b0d;
-      --bg-panel: #160e11;
       --bg-input: #0b0708;
       --crimson: #e11d48;
       --crimson-bright: #fb7185;
-      --crimson-dark: #9f1239;
-      --crimson-glow: rgba(225, 29, 72, 0.28);
       --border-subtle: rgba(225, 29, 72, 0.18);
       --border-active: rgba(225, 29, 72, 0.65);
       --text-main: #f8fafc;
@@ -31,18 +28,69 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      min-height: 100vh;
       background-color: var(--bg-base);
       background-image: 
         radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.16) 0%, transparent 55%),
         radial-gradient(circle at 85% 90%, rgba(159, 18, 57, 0.12) 0%, transparent 50%);
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page-screen {
+      width: 100%;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 14px;
-      overflow-x: hidden;
+    }
+
+    .page-screen.is-hidden {
+      display: none;
+    }
+
+    /* Spinning Loader Overlay */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 5, 6, 0.94);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 1000;
+    }
+
+    .loader-overlay.is-hidden {
+      display: none;
+    }
+
+    .spinner-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(225, 29, 72, 0.18);
+      border-top-color: var(--crimson);
+      border-right-color: var(--crimson-bright);
+      animation: spinLoader 0.75s linear infinite;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .loader-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
     }
 
     .app-container {
@@ -54,21 +102,11 @@
       padding-bottom: 28px;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* Typography helpers */
     .font-display {
       font-family: 'Chakra Petch', sans-serif;
       letter-spacing: 0.04em;
     }
 
-    .font-mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Card & Panel Base */
     .card {
       background: linear-gradient(180deg, rgba(22, 13, 16, 0.96) 0%, rgba(13, 8, 10, 0.98) 100%);
       border: 1px solid var(--border-subtle);
@@ -79,7 +117,6 @@
       overflow: hidden;
     }
 
-    /* Pill Badges */
     .pill {
       display: inline-flex;
       align-items: center;
@@ -109,7 +146,6 @@
       50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    /* Logo Box */
     .logo-box {
       width: 38px;
       height: 38px;
@@ -127,7 +163,6 @@
       flex-shrink: 0;
     }
 
-    /* Hero Banner */
     .hero-card {
       padding: 0;
       background: #0d0709;
@@ -202,7 +237,6 @@
       font-weight: 600;
     }
 
-    /* Key Gate Specific */
     .gate-header {
       display: flex;
       justify-content: space-between;
@@ -425,7 +459,7 @@
       padding: 4px 8px;
     }
 
-    /* ================= CONTROL DECK (UNLOCKED) ================= */
+    /* ================= CONTROL DECK PAGE ================= */
     .top-nav {
       display: flex;
       justify-content: space-between;
@@ -463,11 +497,6 @@
       border-radius: 8px;
       cursor: pointer;
       text-transform: uppercase;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--crimson);
-      color: #fff;
     }
 
     .deck-hero {
@@ -554,7 +583,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* Terminal Console */
     .terminal-card {
       background: #080405;
       border: 1px solid rgba(225, 29, 72, 0.32);
@@ -642,7 +670,6 @@
       line-height: 1.4;
     }
 
-    /* Route Selection (Server 1 Only) */
     .server-card {
       background: linear-gradient(180deg, rgba(225, 29, 72, 0.1) 0%, rgba(12, 7, 9, 0.95) 100%);
       border: 1.5px solid var(--crimson);
@@ -728,35 +755,6 @@
       align-items: center;
     }
 
-    .connect-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-active);
-      background: rgba(225, 29, 72, 0.08);
-      color: #f8fafc;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-secondary:active {
-      background: rgba(225, 29, 72, 0.2);
-    }
-
     .ping-footnote {
       font-size: 11px;
       color: var(--text-muted);
@@ -780,7 +778,6 @@
       font-weight: 600;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -798,6 +795,7 @@
       opacity: 0;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
+      pointer-events: none;
     }
 
     .toast.show {
@@ -808,12 +806,16 @@
 </head>
 <body>
 
-  <div class="app-container">
+  <!-- ==================== SPINNING LOADER OVERLAY ==================== -->
+  <div id="loaderOverlay" class="loader-overlay is-hidden">
+    <div class="spinner-ring"></div>
+    <div id="loaderText" class="loader-text">VERIFYING KEY...</div>
+  </div>
 
-    <!-- ==================== VIEW 1: KEY GATE ==================== -->
-    <div id="gateView">
-      <!-- Top Hero Banner -->
-      <div class="card hero-card" style="margin-bottom: 14px;">
+  <!-- ==================== SCREEN 1: KEY GATE ==================== -->
+  <section id="gatePage" class="page-screen">
+    <div class="app-container">
+      <div class="card hero-card">
         <div class="hero-banner">
           <div class="hero-top">
             <div class="logo-box">02</div>
@@ -832,7 +834,6 @@
         </div>
       </div>
 
-      <!-- License Key Gate Card -->
       <div class="card">
         <div class="gate-header">
           <div class="brand-stack">
@@ -878,7 +879,7 @@
 
           <div id="errorMsg" class="error-msg">INVALID LICENSE KEY // ACCESS DENIED</div>
 
-          <button id="unlockBtn" class="btn-primary">
+          <button type="button" id="unlockBtn" class="btn-primary">
             UNLOCK ↗
           </button>
         </div>
@@ -900,33 +901,33 @@
         </div>
       </div>
 
-      <div class="footer-legal" style="margin-top: 12px;">
+      <div class="footer-legal">
         PROTECTED BY 02 MODZ ACCESS CONTROL &nbsp;•&nbsp; UNAUTHORIZED KEYS ARE REJECTED
       </div>
     </div>
+  </section>
 
-    <!-- ==================== VIEW 2: CONTROL DECK ==================== -->
-    <div id="deckView" class="hidden">
-      <!-- Top Navigation Bar -->
-      <div class="top-nav" style="margin-bottom: 14px;">
+  <!-- ==================== SCREEN 2: CONTROL DECK ==================== -->
+  <section id="deckPage" class="page-screen is-hidden">
+    <div class="app-container">
+      <div class="top-nav">
         <div class="nav-brand font-display">02 MODZ <span>XP OFC</span></div>
         <div class="nav-actions">
           <div class="pill" style="padding: 4px 8px; font-size: 9px;">
             <span class="pill-dot"></span> SESSION OPEN
           </div>
-          <button id="logoutBtn" class="btn-ghost">LOGOUT</button>
+          <button type="button" id="logoutBtn" class="btn-ghost">LOGOUT</button>
         </div>
       </div>
 
-      <!-- Deck Header -->
-      <div class="card deck-hero" style="margin-bottom: 14px;">
+      <div class="card deck-hero">
         <div class="eyebrow">02 MODZ // PROXY XP</div>
         <h1 class="font-display">02 MODZ <span>PROXY XP</span></h1>
         <p>Open a session and push the tunnel into Happ. No paywall. No client install.</p>
       </div>
 
       <!-- 01 SESSION SECTION -->
-      <div class="card" style="margin-bottom: 14px;">
+      <div class="card">
         <div class="section-tag">
           <span class="num-badge">01</span>
           <span class="section-title">SESSION</span>
@@ -952,11 +953,10 @@
           <div id="deviceNameDisplay" class="info-field-val">ANDROID-NODE</div>
         </div>
 
-        <button id="loadServersBtn" class="btn-primary">
+        <button type="button" id="loadServersBtn" class="btn-primary">
           LOAD SERVERS
         </button>
 
-        <!-- Terminal Validation Console -->
         <div class="terminal-card">
           <div class="terminal-bar">
             <div class="term-dots">
@@ -979,7 +979,7 @@
       </div>
 
       <!-- 02 ROUTE SELECTION (SERVER 1 ONLY) -->
-      <div id="routeCard" class="card" style="margin-bottom: 12px;">
+      <div id="routeCard" class="card">
         <div class="section-tag">
           <span class="num-badge">02</span>
           <span class="section-title">ROUTE SELECTION</span>
@@ -1006,14 +1006,9 @@
           <span style="color: var(--crimson-bright);">READY</span>
         </div>
 
-        <div class="connect-actions">
-          <button id="connectTunnelBtn" class="btn-primary">
-            CONNECT TUNNEL (HAPP)
-          </button>
-          <button id="copySubBtn" class="btn-secondary">
-            COPY HAPP SUBSCRIPTION URI
-          </button>
-        </div>
+        <button type="button" id="connectTunnelBtn" class="btn-primary">
+          CONNECT TUNNEL (HAPP)
+        </button>
 
         <p class="ping-footnote">
           Live ping is measured against the route. Clicking Connect Tunnel pushes the encrypted configuration directly into Happ.
@@ -1025,21 +1020,19 @@
         <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">TELEGRAM</a>
       </div>
     </div>
+  </section>
 
-  </div>
-
-  <div id="toast" class="toast">Copied to clipboard!</div>
+  <div id="toast" class="toast">Session validated!</div>
 
   <script>
-    // Accepted Keys (Primary & Short alias)
-    const VALID_KEYS = ["02-MODZ-XP-V1", "02XP-V1"];
+    const VALID_NORMALIZED_KEYS = ["02MODZXPV1", "02XPV1"];
 
-    // Exact Happ Deep Link provided
     const HAPP_URI = "happ://crypt5/fzvdp1wXrnDdsUIpOiZSDYPa24PDEc0tR4p6GJWxncMaS3mNBCItzo328SxR59ke4jz1nJiABUoQv33ZHVq7C3CmSGPc1FYeSDqbyrFHRcJzYdIVxAiGwckKQim3NubqfNsp6KZucYohz5Q7wH0OQMrXaG/T4rCVgq5FIgKcNP1SdhP84u3f6aNni9Ra5Ek82OI0vXF8xS7AEpQ8UoiuORhmlvU4Ghx72COUTgwRthwkzmSK3ZfzfGmbiFUQIz0mWAdtM0jrWF/y7v6cVnEkWapPEApxuN+LiGucP/ozBtq3X7KONBYoqvpo3JuamE+vwqiO0s8UBvZzKaHU+BvU2EjJNx0N00x7oZINExP99t9o2HrRJ3XAawsYVLMMhS7/cSsqh2MujljGU4UgB7q3tITKaFs0g89HGQJs8RDJPleeKSiewYsEdKHGD0pWTUsZnmo5iMOI2o7L+vQ3nU7zXW+mWJZaryrVY2tT5VWliLfi0/MFaHDL+jXqU1xnJyT+y18fElXta+0q341KtXqZoB7shgsDfVzMwC7bj0W8qk/QQN5Vawouj6Lpua3RuUaqnOnSsb70VbNsPGSVy761PQB1WGxH1stTVszG79DobcubN8x295Mvxu/LqWMGGuYCdAo9gqY3XzLcN6IgN8MuC4JhtFcpAbV+RbdpxmORXiKvABZ52rcoTu7n8uFYRlauLVB8QDHvxyZA12J4fv4mkh1momjnL6XGm9p5WwpQpXPygCRGn3NU7RC8xosivobQzveAcu7KpYi7zEDuadkJs+3VFrcpfYgyvQHY1Hj7IQzANzLKYWX/bUijEQcuINmirQsAwLHbsgIF45UtGCeLKZko3Sm5QtOofdVmK5885q4B0m3jTMVfILBce+4UsA9a2zlguWtaBYYWVy0huE3/VySrdhxRs28drBrDb4ihgZojquEK+mCkzQB+foM=ff";
 
-    // DOM Elements
-    const gateView = document.getElementById("gateView");
-    const deckView = document.getElementById("deckView");
+    const loaderOverlay = document.getElementById("loaderOverlay");
+    const loaderText = document.getElementById("loaderText");
+    const gatePage = document.getElementById("gatePage");
+    const deckPage = document.getElementById("deckPage");
     const licenseInput = document.getElementById("licenseInput");
     const unlockBtn = document.getElementById("unlockBtn");
     const errorMsg = document.getElementById("errorMsg");
@@ -1054,34 +1047,32 @@
     const routeCard = document.getElementById("routeCard");
     const pingDisplay = document.getElementById("pingDisplay");
     const connectTunnelBtn = document.getElementById("connectTunnelBtn");
-    const copySubBtn = document.getElementById("copySubBtn");
     const toast = document.getElementById("toast");
 
+    let sessionEndTime = null;
     let countdownInterval = null;
     let pingInterval = null;
+    let toastTimeout = null;
+    let isTransitioning = false;
 
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2800);
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
     }
 
     function getDeviceInfo() {
-      let devId = localStorage.getItem("02modz_dev_id");
-      if (!devId) {
-        devId = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-          const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
-          return v.toString(16);
-        });
-        localStorage.setItem("02modz_dev_id", devId);
-      }
-      deviceIdDisplay.textContent = devId;
+      const hex = () => Math.floor(Math.random() * 0xffff).toString(16).padStart(4, "0");
+      deviceIdDisplay.textContent = `${hex()}${hex()}-becc-4223-92c7-${hex()}${hex()}`;
 
-      const ua = navigator.userAgent;
+      const ua = navigator.userAgent || "";
       const match = ua.match(/\(([^)]+)\)/);
       if (match && match[1]) {
         const parts = match[1].split(";").map(s => s.trim());
-        const model = parts[parts.length - 1] || "MOBILE-CLIENT";
+        const model = parts[parts.length - 1] || "ANDROID-NODE";
         deviceNameDisplay.textContent = model.toUpperCase();
       } else {
         deviceNameDisplay.textContent = "02MODZ-CLIENT";
@@ -1110,23 +1101,18 @@
           div.innerHTML = `<span class="log-time">${baseTime}</span> › <span class="${line.ok ? 'log-ok' : ''}">${line.text}</span>`;
           terminalLogs.appendChild(div);
           terminalLogs.scrollTop = terminalLogs.scrollHeight;
-        }, idx * 180);
+        }, idx * 140);
       });
     }
 
     function startSessionTimer() {
-      let endTime = localStorage.getItem("02modz_session_end");
-      if (!endTime || Number(endTime) <= Date.now()) {
-        endTime = Date.now() + 24 * 60 * 60 * 1000;
-        localStorage.setItem("02modz_session_end", endTime);
-      }
-
-      const expDate = new Date(Number(endTime));
+      sessionEndTime = Date.now() + 24 * 60 * 60 * 1000;
+      const expDate = new Date(sessionEndTime);
       expiryDateNote.textContent = `License verified. Session open until ${expDate.toISOString().replace("T", " ").substring(0, 19)} UTC.`;
 
       if (countdownInterval) clearInterval(countdownInterval);
       function tick() {
-        const diff = Math.max(0, Number(endTime) - Date.now());
+        const diff = Math.max(0, sessionEndTime - Date.now());
         const hrs = Math.floor(diff / (1000 * 60 * 60));
         const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const secs = Math.floor((diff % (1000 * 60)) / 1000);
@@ -1145,44 +1131,70 @@
       }, 2500);
     }
 
-    function unlockDeck(keyUsed) {
-      localStorage.setItem("02modz_unlocked_key", keyUsed);
-      activeKeyDisplay.textContent = keyUsed;
-      gateView.classList.add("hidden");
-      deckView.classList.remove("hidden");
+    function goToDeckPageWithSpinner() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      activeKeyDisplay.textContent = "02-MODZ-XP-V1";
       errorMsg.style.display = "none";
-      getDeviceInfo();
-      startSessionTimer();
-      runTerminalSequence();
-      startLivePing();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      loaderText.textContent = "VALIDATING KEY...";
+      loaderOverlay.classList.remove("is-hidden");
+
+      setTimeout(() => {
+        gatePage.classList.add("is-hidden");
+        deckPage.classList.remove("is-hidden");
+        window.scrollTo(0, 0);
+
+        getDeviceInfo();
+        startSessionTimer();
+        runTerminalSequence();
+        startLivePing();
+
+        loaderOverlay.classList.add("is-hidden");
+        isTransitioning = false;
+        showToast("Session validated!");
+      }, 1200);
     }
 
-    function handleUnlock() {
-      const entered = licenseInput.value.trim().toUpperCase();
-      if (VALID_KEYS.includes(entered)) {
-        unlockDeck(entered === "02XP-V1" ? "02-MODZ-XP-V1" : entered);
-        showToast("Session validated!");
+    function goToGatePage() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      if (pingInterval) clearInterval(pingInterval);
+
+      licenseInput.value = "";
+      errorMsg.style.display = "none";
+
+      deckPage.classList.add("is-hidden");
+      gatePage.classList.remove("is-hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function attemptUnlock() {
+      const cleaned = (licenseInput.value || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+      if (VALID_NORMALIZED_KEYS.includes(cleaned)) {
+        goToDeckPageWithSpinner();
       } else {
         errorMsg.style.display = "block";
         licenseInput.focus();
       }
     }
 
-    unlockBtn.addEventListener("click", handleUnlock);
+    unlockBtn.addEventListener("click", attemptUnlock);
+
     licenseInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleUnlock();
-      else errorMsg.style.display = "none";
+      if (e.key === "Enter" || e.keyCode === 13) {
+        e.preventDefault();
+        attemptUnlock();
+      } else {
+        errorMsg.style.display = "none";
+      }
+    });
+
+    licenseInput.addEventListener("input", () => {
+      errorMsg.style.display = "none";
     });
 
     logoutBtn.addEventListener("click", () => {
-      localStorage.removeItem("02modz_unlocked_key");
-      localStorage.removeItem("02modz_session_end");
-      if (countdownInterval) clearInterval(countdownInterval);
-      if (pingInterval) clearInterval(pingInterval);
-      licenseInput.value = "";
-      deckView.classList.add("hidden");
-      gateView.classList.remove("hidden");
+      goToGatePage();
       showToast("Session closed.");
     });
 
@@ -1192,38 +1204,9 @@
       showToast("Server 1 manifest refreshed");
     });
 
-    function copyToClipboard(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-    }
-
     connectTunnelBtn.addEventListener("click", () => {
-      copyToClipboard(HAPP_URI);
-      showToast("Pushing tunnel to Happ & copied URI...");
-      setTimeout(() => {
-        window.location.href = HAPP_URI;
-      }, 300);
-    });
-
-    copySubBtn.addEventListener("click", () => {
-      copyToClipboard(HAPP_URI);
-      showToast("Happ URI copied to clipboard!");
-    });
-
-    // Auto-restore active session on reload
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedKey = localStorage.getItem("02modz_unlocked_key");
-      if (savedKey && VALID_KEYS.includes(savedKey)) {
-        unlockDeck(savedKey);
-      }
+      showToast("Pushing tunnel to Happ...");
+      window.location.href = HAPP_URI;
     });
   </script>
 </body>
