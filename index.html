@@ -670,13 +670,26 @@
       line-height: 1.4;
     }
 
+    .server-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .server-card {
-      background: linear-gradient(180deg, rgba(225, 29, 72, 0.1) 0%, rgba(12, 7, 9, 0.95) 100%);
-      border: 1.5px solid var(--crimson);
+      background: linear-gradient(180deg, rgba(22, 13, 16, 0.92) 0%, rgba(12, 7, 9, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
       padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .server-card.is-selected {
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.1) 0%, rgba(12, 7, 9, 0.95) 100%);
+      border: 1.5px solid var(--crimson);
       box-shadow: 0 0 24px rgba(225, 29, 72, 0.14);
-      margin-bottom: 14px;
     }
 
     .server-top {
@@ -710,6 +723,18 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--crimson-bright);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .available-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
       text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -978,31 +1003,51 @@
         </p>
       </div>
 
-      <!-- 02 ROUTE SELECTION (SERVER 1 ONLY) -->
+      <!-- 02 ROUTE SELECTION (SERVER 1 & SERVER 2) -->
       <div id="routeCard" class="card">
         <div class="section-tag">
           <span class="num-badge">02</span>
           <span class="section-title">ROUTE SELECTION</span>
         </div>
 
-        <div class="server-card">
-          <div class="server-top">
-            <div class="server-name font-display">Server 1</div>
-            <div id="pingDisplay" class="ping-badge">24 ms</div>
+        <div class="server-grid">
+          <!-- Server 1 -->
+          <div id="server1Card" class="server-card is-selected" data-server="1">
+            <div class="server-top">
+              <div class="server-name font-display">Server 1</div>
+              <div id="ping1Display" class="ping-badge">24 ms</div>
+            </div>
+
+            <div id="status1Tag" class="selected-tag">
+              <span class="pill-dot"></span> SELECTED
+            </div>
+
+            <div class="func-label">FUNCTIONS</div>
+            <div class="func-pills">
+              <span class="func-chip">Aim Bot 90%</span>
+            </div>
           </div>
 
-          <div class="selected-tag">
-            <span class="pill-dot"></span> SELECTED
-          </div>
+          <!-- Server 2 -->
+          <div id="server2Card" class="server-card" data-server="2">
+            <div class="server-top">
+              <div class="server-name font-display">Server 2</div>
+              <div id="ping2Display" class="ping-badge">27 ms</div>
+            </div>
 
-          <div class="func-label">FUNCTIONS</div>
-          <div class="func-pills">
-            <span class="func-chip">Aim Bot 90%</span>
+            <div id="status2Tag" class="available-tag">
+              ○ AVAILABLE
+            </div>
+
+            <div class="func-label">FUNCTIONS</div>
+            <div class="func-pills">
+              <span class="func-chip">Aim bot 91 %</span>
+            </div>
           </div>
         </div>
 
         <div class="selected-route-bar">
-          <span>SELECTED ROUTE: SERVER 1</span>
+          <span id="selectedRouteLabel">SELECTED ROUTE: SERVER 1</span>
           <span style="color: var(--crimson-bright);">READY</span>
         </div>
 
@@ -1027,7 +1072,12 @@
   <script>
     const VALID_NORMALIZED_KEYS = ["02MODZXPV1", "02XPV1"];
 
-    const HAPP_URI = "happ://crypt5/fzvdp1wXrnDdsUIpOiZSDYPa24PDEc0tR4p6GJWxncMaS3mNBCItzo328SxR59ke4jz1nJiABUoQv33ZHVq7C3CmSGPc1FYeSDqbyrFHRcJzYdIVxAiGwckKQim3NubqfNsp6KZucYohz5Q7wH0OQMrXaG/T4rCVgq5FIgKcNP1SdhP84u3f6aNni9Ra5Ek82OI0vXF8xS7AEpQ8UoiuORhmlvU4Ghx72COUTgwRthwkzmSK3ZfzfGmbiFUQIz0mWAdtM0jrWF/y7v6cVnEkWapPEApxuN+LiGucP/ozBtq3X7KONBYoqvpo3JuamE+vwqiO0s8UBvZzKaHU+BvU2EjJNx0N00x7oZINExP99t9o2HrRJ3XAawsYVLMMhS7/cSsqh2MujljGU4UgB7q3tITKaFs0g89HGQJs8RDJPleeKSiewYsEdKHGD0pWTUsZnmo5iMOI2o7L+vQ3nU7zXW+mWJZaryrVY2tT5VWliLfi0/MFaHDL+jXqU1xnJyT+y18fElXta+0q341KtXqZoB7shgsDfVzMwC7bj0W8qk/QQN5Vawouj6Lpua3RuUaqnOnSsb70VbNsPGSVy761PQB1WGxH1stTVszG79DobcubN8x295Mvxu/LqWMGGuYCdAo9gqY3XzLcN6IgN8MuC4JhtFcpAbV+RbdpxmORXiKvABZ52rcoTu7n8uFYRlauLVB8QDHvxyZA12J4fv4mkh1momjnL6XGm9p5WwpQpXPygCRGn3NU7RC8xosivobQzveAcu7KpYi7zEDuadkJs+3VFrcpfYgyvQHY1Hj7IQzANzLKYWX/bUijEQcuINmirQsAwLHbsgIF45UtGCeLKZko3Sm5QtOofdVmK5885q4B0m3jTMVfILBce+4UsA9a2zlguWtaBYYWVy0huE3/VySrdhxRs28drBrDb4ihgZojquEK+mCkzQB+foM=ff";
+    const SERVER_URIS = {
+      1: "happ://crypt5/fzvdp1wXrnDdsUIpOiZSDYPa24PDEc0tR4p6GJWxncMaS3mNBCItzo328SxR59ke4jz1nJiABUoQv33ZHVq7C3CmSGPc1FYeSDqbyrFHRcJzYdIVxAiGwckKQim3NubqfNsp6KZucYohz5Q7wH0OQMrXaG/T4rCVgq5FIgKcNP1SdhP84u3f6aNni9Ra5Ek82OI0vXF8xS7AEpQ8UoiuORhmlvU4Ghx72COUTgwRthwkzmSK3ZfzfGmbiFUQIz0mWAdtM0jrWF/y7v6cVnEkWapPEApxuN+LiGucP/ozBtq3X7KONBYoqvpo3JuamE+vwqiO0s8UBvZzKaHU+BvU2EjJNx0N00x7oZINExP99t9o2HrRJ3XAawsYVLMMhS7/cSsqh2MujljGU4UgB7q3tITKaFs0g89HGQJs8RDJPleeKSiewYsEdKHGD0pWTUsZnmo5iMOI2o7L+vQ3nU7zXW+mWJZaryrVY2tT5VWliLfi0/MFaHDL+jXqU1xnJyT+y18fElXta+0q341KtXqZoB7shgsDfVzMwC7bj0W8qk/QQN5Vawouj6Lpua3RuUaqnOnSsb70VbNsPGSVy761PQB1WGxH1stTVszG79DobcubN8x295Mvxu/LqWMGGuYCdAo9gqY3XzLcN6IgN8MuC4JhtFcpAbV+RbdpxmORXiKvABZ52rcoTu7n8uFYRlauLVB8QDHvxyZA12J4fv4mkh1momjnL6XGm9p5WwpQpXPygCRGn3NU7RC8xosivobQzveAcu7KpYi7zEDuadkJs+3VFrcpfYgyvQHY1Hj7IQzANzLKYWX/bUijEQcuINmirQsAwLHbsgIF45UtGCeLKZko3Sm5QtOofdVmK5885q4B0m3jTMVfILBce+4UsA9a2zlguWtaBYYWVy0huE3/VySrdhxRs28drBrDb4ihgZojquEK+mCkzQB+foM=ff",
+      2: "happ://crypt5/fzvdQIWsDIrfWkqpW2lTboHa24n67n0pc71Zr3JD/AetuAGMXvfMzd4hhe4JPl81RGKw1+FTHOpxDrnyZPrmUF7uIoNEEIOdKzKCoQU4Mbd/IyaCEy36NRSQU2SaurOmCVhOvOo1hQPEfSreLu3CRLmbT6Zw87mVoxZ10nE241W+v6biyp4pHPDy5Elcyz7SktxAD02oXmbCE/yyxEw7MFBTR0tYNAjiye6nBfua23EOModG/uugUmEsq0FmUxwMjAC93ukAWl2sxzDyICsNMuEc3T/INjoCoEtC6a5AA1UtRcH8EKVk5U6Wj1R+u1G3szTcgglfZvDBkoYT4Ai55wjfG4BbjwoU7cXY+TYDoleWQ3rSzHpg364m2qOCt+2+o7bJWtbOT4HdXd3ZhqxXkkMeIOjVMBW9uAtd7qOlONQtekzaIct7UuZLRgB5J8QyM4lPvzFZPWcJYQGErIM9XDawWsDCEYvH/YDFp6E1Ylkd8l2TDmYrM0/MpU9jCUGjs1T9hbOb5g/C2AbuRym4VOjGBA5Phj5B4Z3qfUTfmU7Y/+dAWC0jU9jakvSR7Y524QralwLsBTdoH6E6yj3fX8Zt1zxaX4L01ryENNYnCWUOSPvMYPZ/tcWQe6sq9WpStNR/UjjyTMJjb8nIwp+BuKu54Amx1PG3H53mJVvmR88XH4wkz6VHg02a5D7dgDl/CLydGj3wen02YEHO6jUHVHK9nZI6i3KXj9RSF9K38Xu6Q8AzgXJWg0RL+/q+ANMpE9Vd2BZz51NVcXddxahrlM86xvkEC2smE8cma+ovjPTGahs0gmbW5Va2fAcwmz9R2/nEjWzjaiQotQP9Iqx5yPpFeTrWa+Qtjfj2B3ibiBOMMQ6thQmoDtqn8On/7vLNLuwFuBkYzEeRWBwVlzVHRKXBjRnVJNNyCa9Vl8SCXNEE+3MpKF5v56Vffok=ff"
+    };
+
+    let selectedServer = 1;
 
     const loaderOverlay = document.getElementById("loaderOverlay");
     const loaderText = document.getElementById("loaderText");
@@ -1045,7 +1095,13 @@
     const expiryDateNote = document.getElementById("expiryDateNote");
     const loadServersBtn = document.getElementById("loadServersBtn");
     const routeCard = document.getElementById("routeCard");
-    const pingDisplay = document.getElementById("pingDisplay");
+    const server1Card = document.getElementById("server1Card");
+    const server2Card = document.getElementById("server2Card");
+    const status1Tag = document.getElementById("status1Tag");
+    const status2Tag = document.getElementById("status2Tag");
+    const selectedRouteLabel = document.getElementById("selectedRouteLabel");
+    const ping1Display = document.getElementById("ping1Display");
+    const ping2Display = document.getElementById("ping2Display");
     const connectTunnelBtn = document.getElementById("connectTunnelBtn");
     const toast = document.getElementById("toast");
 
@@ -1063,6 +1119,31 @@
         toast.classList.remove("show");
       }, 2500);
     }
+
+    function selectServer(num) {
+      selectedServer = num;
+      if (num === 1) {
+        server1Card.classList.add("is-selected");
+        server2Card.classList.remove("is-selected");
+        status1Tag.className = "selected-tag";
+        status1Tag.innerHTML = '<span class="pill-dot"></span> SELECTED';
+        status2Tag.className = "available-tag";
+        status2Tag.innerHTML = '○ AVAILABLE';
+        selectedRouteLabel.textContent = "SELECTED ROUTE: SERVER 1";
+      } else {
+        server2Card.classList.add("is-selected");
+        server1Card.classList.remove("is-selected");
+        status2Tag.className = "selected-tag";
+        status2Tag.innerHTML = '<span class="pill-dot"></span> SELECTED';
+        status1Tag.className = "available-tag";
+        status1Tag.innerHTML = '○ AVAILABLE';
+        selectedRouteLabel.textContent = "SELECTED ROUTE: SERVER 2";
+      }
+      showToast(`Server ${num} selected`);
+    }
+
+    server1Card.addEventListener("click", () => selectServer(1));
+    server2Card.addEventListener("click", () => selectServer(2));
 
     function getDeviceInfo() {
       const hex = () => Math.floor(Math.random() * 0xffff).toString(16).padStart(4, "0");
@@ -1091,7 +1172,7 @@
         { text: "tls handshake ... encrypted", ok: false },
         { text: "checking license signature ... valid", ok: false },
         { text: "requesting session token ... granted", ok: false },
-        { text: "syncing route manifest (Server 1) ...", ok: false },
+        { text: `syncing route manifest (Server ${selectedServer}) ...`, ok: false },
         { text: "[ok] session validated // edge access granted", ok: true }
       ];
 
@@ -1126,8 +1207,10 @@
     function startLivePing() {
       if (pingInterval) clearInterval(pingInterval);
       pingInterval = setInterval(() => {
-        const ms = Math.floor(Math.random() * (34 - 18 + 1)) + 18;
-        pingDisplay.textContent = `${ms} ms`;
+        const ms1 = Math.floor(Math.random() * (32 - 18 + 1)) + 18;
+        const ms2 = Math.floor(Math.random() * (36 - 20 + 1)) + 20;
+        ping1Display.textContent = `${ms1} ms`;
+        ping2Display.textContent = `${ms2} ms`;
       }, 2500);
     }
 
@@ -1201,12 +1284,13 @@
     loadServersBtn.addEventListener("click", () => {
       runTerminalSequence();
       routeCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast("Server 1 manifest refreshed");
+      showToast("Servers manifest refreshed");
     });
 
     connectTunnelBtn.addEventListener("click", () => {
-      showToast("Pushing tunnel to Happ...");
-      window.location.href = HAPP_URI;
+      const targetUri = SERVER_URIS[selectedServer] || SERVER_URIS[1];
+      showToast(`Pushing Server ${selectedServer} tunnel to Happ...`);
+      window.location.href = targetUri;
     });
   </script>
 </body>
