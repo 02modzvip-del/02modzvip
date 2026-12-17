@@ -1,1356 +1,436 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="am">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>02 MODZ XP OFC — Control Deck</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-base: #000000;
-      --bg-card: #050506;
-      --bg-input: #030304;
-      --crimson: #e11d48;
-      --crimson-bright: #fb7185;
-      --border-subtle: rgba(225, 29, 72, 0.2);
-      --border-active: rgba(225, 29, 72, 0.7);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      background-color: #000000;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.12) 0%, transparent 52%),
-        radial-gradient(circle at 85% 95%, rgba(159, 18, 57, 0.08) 0%, transparent 48%);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    .page-screen {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 14px;
-    }
-
-    .page-screen.is-hidden {
-      display: none;
-    }
-
-    /* Spinning Loader Overlay */
-    .loader-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.96);
-      backdrop-filter: blur(6px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      z-index: 1000;
-    }
-
-    .loader-overlay.is-hidden {
-      display: none;
-    }
-
-    .spinner-ring {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 3.5px solid rgba(225, 29, 72, 0.18);
-      border-top-color: var(--crimson);
-      border-right-color: var(--crimson-bright);
-      animation: spinLoader 0.75s linear infinite;
-      box-shadow: 0 0 24px rgba(225, 29, 72, 0.35);
-    }
-
-    .loader-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--crimson-bright);
-    }
-
-    @keyframes spinLoader {
-      to { transform: rotate(360deg); }
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-bottom: 28px;
-    }
-
-    .font-display {
-      font-family: 'Chakra Petch', sans-serif;
-      letter-spacing: 0.04em;
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(10, 10, 12, 0.98) 0%, rgba(3, 3, 4, 0.99) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: rgba(0, 0, 0, 0.75);
-      border: 1px solid var(--border-subtle);
-      color: #cbd5e1;
-    }
-
-    .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--crimson);
-      box-shadow: 0 0 8px var(--crimson);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    .logo-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f43f5e 0%, #9f1239 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.4);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      flex-shrink: 0;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .hero-card {
-      padding: 0;
-      background: #000000;
-    }
-
-    .hero-banner {
-      position: relative;
-      padding: 18px;
-      background: 
-        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.94) 74%, #000000 100%),
-        url('./ic_launcher_round.png') center / cover no-repeat,
-        repeating-linear-gradient(45deg, rgba(225, 29, 72, 0.03) 0px, rgba(225, 29, 72, 0.03) 2px, transparent 2px, transparent 10px),
-        radial-gradient(circle at 75% 25%, rgba(225, 29, 72, 0.2), transparent 60%);
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 34px;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--crimson-bright);
-      margin-bottom: 8px;
-    }
-
-    .eyebrow::before {
-      content: '';
-      width: 14px;
-      height: 1.5px;
-      background: var(--crimson);
-      display: inline-block;
-    }
-
-    .hero-title {
-      font-size: 34px;
-      line-height: 0.98;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-title span {
-      color: var(--crimson-bright);
-      display: block;
-    }
-
-    .hero-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      background: #000000;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .online-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #f8fafc;
-      font-weight: 600;
-    }
-
-    .gate-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
-    .brand-stack {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .brand-name {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .gate-title {
-      font-size: 28px;
-      line-height: 1.05;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .gate-title span {
-      color: var(--crimson-bright);
-      display: block;
-    }
-
-    .gate-desc {
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .gate-desc strong {
-      color: #f8fafc;
-      font-weight: 600;
-    }
-
-    .input-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .key-box-wrapper {
-      background: #020203;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .key-input-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 4px 12px 4px 6px;
-      transition: border-color 0.2s;
-    }
-
-    .key-input-row:focus-within {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.15);
-    }
-
-    .key-icon-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: rgba(225, 29, 72, 0.12);
-      border: 1px solid rgba(225, 29, 72, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--crimson-bright);
-      flex-shrink: 0;
-    }
-
-    .key-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13.5px;
-      letter-spacing: 0.08em;
-      padding: 8px 0;
-      text-transform: uppercase;
-    }
-
-    .key-input::placeholder {
-      color: #475569;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(90deg, #e11d48 0%, #be123c 100%);
-      color: #fff;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
-      transition: transform 0.15s, filter 0.15s;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-      filter: brightness(1.1);
-    }
-
-    .error-msg {
-      color: #fb7185;
-      font-size: 11px;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 6px 10px;
-      background: rgba(225, 29, 72, 0.12);
-      border: 1px solid rgba(225, 29, 72, 0.3);
-      border-radius: 8px;
-      display: none;
-    }
-
-    .gate-meta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 14px;
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .gate-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .gate-links {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .need-key {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .need-key a {
-      color: var(--crimson-bright);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .social-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .social-row a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .social-row a:hover {
-      color: var(--crimson-bright);
-    }
-
-    .footer-legal {
-      text-align: center;
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      color: #475569;
-      text-transform: uppercase;
-      line-height: 1.5;
-      padding: 4px 8px;
-    }
-
-    .top-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: #040405;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-brand {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .nav-brand span {
-      color: var(--crimson-bright);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .deck-hero {
-      padding: 16px 18px;
-    }
-
-    .deck-hero h1 {
-      font-size: 26px;
-      font-weight: 700;
-      text-transform: uppercase;
-      line-height: 1.05;
-      margin-bottom: 6px;
-    }
-
-    .deck-hero h1 span {
-      color: var(--crimson-bright);
-    }
-
-    .deck-hero p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .section-tag {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .num-badge {
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(225, 29, 72, 0.35);
-      color: var(--crimson-bright);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
-    }
-
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #f8fafc;
-    }
-
-    .info-field {
-      background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-
-    .info-field-label {
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .info-field-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      color: #f1f5f9;
-      word-break: break-all;
-    }
-
-    .timer-box {
-      border-color: rgba(225, 29, 72, 0.3);
-      background: rgba(225, 29, 72, 0.05);
-    }
-
-    .timer-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--crimson-bright);
-      letter-spacing: 0.06em;
-    }
-
-    .terminal-card {
-      background: #000000;
-      border: 1px solid rgba(225, 29, 72, 0.32);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-
-    .terminal-bar {
-      background: rgba(225, 29, 72, 0.09);
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(225, 29, 72, 0.2);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
-    }
-
-    .term-dots {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--text-muted);
-    }
-
-    .term-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #334155;
-    }
-
-    .term-dot.red {
-      background: var(--crimson);
-      box-shadow: 0 0 6px var(--crimson);
-    }
-
-    .term-status {
-      color: var(--crimson-bright);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .terminal-logs {
-      padding: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      line-height: 1.65;
-      color: #cbd5e1;
-      max-height: 175px;
-      overflow-y: auto;
-    }
-
-    .log-time {
-      color: #64748b;
-      margin-right: 6px;
-    }
-
-    .log-ok {
-      color: #fb7185;
-      font-weight: 600;
-    }
-
-    .terminal-banner {
-      padding: 10px;
-      text-align: center;
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.06), rgba(225, 29, 72, 0.2), rgba(225, 29, 72, 0.06));
-      border-top: 1px solid rgba(225, 29, 72, 0.25);
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      color: #cbd5e1;
-    }
-
-    .terminal-banner strong {
-      color: #fff;
-      font-size: 15px;
-    }
-
-    .session-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 10px;
-      line-height: 1.4;
-    }
-
-    .server-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .server-card {
-      background: linear-gradient(180deg, rgba(12, 12, 14, 0.96) 0%, rgba(3, 3, 4, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 16px;
-      cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .server-card.is-selected {
-      background: linear-gradient(180deg, rgba(225, 29, 72, 0.09) 0%, rgba(2, 2, 3, 0.99) 100%);
-      border: 1.5px solid var(--crimson);
-      box-shadow: 0 0 24px rgba(225, 29, 72, 0.14);
-    }
-
-    .server-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .server-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .ping-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.25);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .selected-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--crimson-bright);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .available-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .func-label {
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .func-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .func-chip {
-      background: rgba(225, 29, 72, 0.12);
-      border: 1px solid rgba(225, 29, 72, 0.35);
-      color: #f8fafc;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-      letter-spacing: 0.03em;
-    }
-
-    .selected-route-bar {
-      background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: #cbd5e1;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .ping-footnote {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
-
-    .bottom-brand {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 4px;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .bottom-brand a {
-      color: var(--crimson-bright);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #09090b;
-      border: 1px solid var(--crimson);
-      color: #fff;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
-      z-index: 999;
-      opacity: 0;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 MODZ XP OFC — VIP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0b0b0e;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+        /* Banner Card */
+        .banner-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #2b141a;
+            margin-bottom: 20px;
+            background: #14080b;
+        }
+        .banner-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: brightness(0.45) contrast(1.2);
+            display: block;
+        }
+        .banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,11,14,0.98) 15%, rgba(160,15,45,0.2) 100%);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .badge {
+            align-self: flex-end;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #ddd;
+        }
+        .banner-title {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        .banner-title span {
+            color: #e62e5c;
+        }
+        .banner-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: #111116;
+            border-top: 1px solid #222;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #888;
+        }
+        .online-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #e62e5c;
+            border-radius: 50%;
+            margin-right: 5px;
+            box-shadow: 0 0 8px #e62e5c;
+        }
+        /* Login Box */
+        .card {
+            background: #121217;
+            border: 1px solid #26262f;
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e62e5c;
+        }
+        .brand-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .brand-text p {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 0.5px;
+        }
+        .gate-pill {
+            font-size: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 1px solid #3a1922;
+            background: #1c0f13;
+            color: #ff6b8b;
+            letter-spacing: 1px;
+        }
+        .section-sub {
+            color: #e62e5c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .main-heading {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .desc {
+            font-size: 13px;
+            color: #9a9aa6;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .label {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            background: #09090c;
+            border: 1px solid #2b2b36;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #e62e5c;
+        }
+        .key-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e62e5c;
+            font-size: 18px;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #e62e5c, #c21844);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn:hover {
+            opacity: 0.92;
+        }
+        .status-msg {
+            margin-top: 12px;
+            font-size: 13px;
+            text-align: center;
+            min-height: 18px;
+        }
+        .error {
+            color: #ff4d6d;
+        }
+        .success {
+            color: #2ecc71;
+        }
+        .footer-checks {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #22222b;
+            font-size: 10px;
+            color: #777;
+            letter-spacing: 0.8px;
+        }
+        /* Dashboard / Download Cards */
+        #dashboard {
+            display: none;
+        }
+        .pack-card {
+            background: #121217;
+            border: 1px solid #26262f;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .pack-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 1px solid #26262f;
+        }
+        .pack-info {
+            padding: 16px;
+        }
+        .pack-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .pack-file {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 14px;
+        }
+        .logout-btn {
+            background: #23232c;
+            border: 1px solid #333340;
+            color: #ccc;
+            padding: 10px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
 </head>
 <body>
 
-  <div id="loaderOverlay" class="loader-overlay is-hidden">
-    <div class="spinner-ring"></div>
-    <div id="loaderText" class="loader-text">CHECKING ONLINE KEYS...</div>
-  </div>
-
-  <!-- SCREEN 1: KEY GATE -->
-  <section id="gatePage" class="page-screen">
-    <div class="app-container">
-      <div class="card hero-card">
-        <div class="hero-banner">
-          <div class="hero-top">
-            <div class="logo-box">
-              <img src="./ic_launcher_round.png" alt="02 MODZ Icon" onerror="this.style.display='none'; this.parentElement.textContent='02';" />
-            </div>
-            <div class="pill">OFC / XP / PREMIUM</div>
-          </div>
-          <div class="eyebrow">02 MODZ XP OFC</div>
-          <h1 class="hero-title font-display">
-            SILENT.
-            LETHAL.
-            <span>PREMIUM.</span>
-          </h1>
-        </div>
-        <div class="hero-footer">
-          <span>SECURE ACCESS NODE</span>
-          <span class="online-status"><span class="pill-dot"></span> ONLINE</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="gate-header">
-          <div class="brand-stack">
-            <div class="logo-box">
-              <img src="./ic_launcher_round.png" alt="02 MODZ Icon" onerror="this.style.display='none'; this.parentElement.textContent='02';" />
-            </div>
+<div class="container">
+    <!-- Top Banner -->
+    <div class="banner-card">
+        <img src="images (2).jpeg" alt="Banner" class="banner-img">
+        <div class="banner-overlay">
+            <div class="badge">OFC / XP / PREMIUM</div>
             <div>
-              <div class="brand-name font-display">02 MODZ</div>
-              <div class="brand-sub">XP OFC CONTROL</div>
+                <div class="section-sub">— 02 MODZ XP OFC</div>
+                <div class="banner-title">SILENT. LETHAL.<br><span>PREMIUM.</span></div>
             </div>
-          </div>
-          <div class="pill"><span class="pill-dot"></span> KEY GATE</div>
         </div>
-
-        <div class="eyebrow">PREMIUM ACCESS CONTROL</div>
-        <h2 class="gate-title font-display">
-          02 MODZ XP
-          <span>OFC PREMIUM</span>
-        </h2>
-
-        <p class="gate-desc">
-          Enter your license key to unlock the control deck.<br>
-          <strong>Discipline opens doors</strong> — stay focused, stay dangerous, and keep moving.
-        </p>
-
-        <label class="input-label" for="licenseInput">LICENSE KEY</label>
-        <div class="key-box-wrapper">
-          <div class="key-input-row">
-            <div class="key-icon-box">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="7.5" cy="15.5" r="5.5"/>
-                <path d="m21 2-9.6 9.6"/>
-                <path d="m15.5 7.5 3 3L22 7l-3-3"/>
-              </svg>
-            </div>
-            <input 
-              type="text" 
-              id="licenseInput" 
-              class="key-input" 
-              placeholder="XX-XXXX-XX-XX" 
-              autocomplete="off"
-              spellcheck="false"
-            />
-          </div>
-
-          <div id="errorMsg" class="error-msg">INVALID LICENSE KEY // ACCESS DENIED</div>
-
-          <button type="button" id="unlockBtn" class="btn-primary">
-            UNLOCK ↗
-          </button>
+        <div class="banner-footer">
+            <span>SECURE ACCESS NODE</span>
+            <span><span class="online-dot"></span>ONLINE</span>
         </div>
-
-        <div class="gate-meta">
-          <span><span class="pill-dot"></span> LIVE KEY VALIDATION</span>
-          <span><span class="pill-dot"></span> INSTANT EXPIRY CHECK</span>
-        </div>
-
-        <div class="gate-links">
-          <div class="need-key">
-            Need a key? <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">Get access</a>
-          </div>
-          <div class="social-row">
-            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">TELEGRAM</a>
-            <span>/</span>
-            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">02 MODZ XP OFC</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-legal">
-        PROTECTED BY 02 MODZ ACCESS CONTROL &nbsp;•&nbsp; UNAUTHORIZED KEYS ARE REJECTED
-      </div>
     </div>
-  </section>
 
-  <!-- SCREEN 2: CONTROL DECK -->
-  <section id="deckPage" class="page-screen is-hidden">
-    <div class="app-container">
-      <div class="top-nav">
-        <div class="nav-left">
-          <div class="logo-box" style="width: 28px; height: 28px; font-size: 11px;">
-            <img src="./ic_launcher_round.png" alt="02 MODZ Icon" onerror="this.style.display='none'; this.parentElement.textContent='02';" />
-          </div>
-          <div class="nav-brand font-display">02 MODZ <span>XP OFC</span></div>
-        </div>
-        <div class="nav-actions">
-          <div class="pill" style="padding: 4px 8px; font-size: 9px;">
-            <span class="pill-dot"></span> SESSION OPEN
-          </div>
-          <button type="button" id="logoutBtn" class="btn-ghost">LOGOUT</button>
-        </div>
-      </div>
-
-      <div class="card deck-hero">
-        <div class="eyebrow">02 MODZ // PROXY XP</div>
-        <h1 class="font-display">02 MODZ <span>PROXY XP</span></h1>
-        <p>Open a session and push the tunnel into Happ. No paywall. No client install.</p>
-      </div>
-
-      <div class="card">
-        <div class="section-tag">
-          <span class="num-badge">01</span>
-          <span class="section-title">SESSION</span>
-        </div>
-
-        <div class="info-field">
-          <div class="info-field-label">ACTIVE LICENSE</div>
-          <div id="activeKeyDisplay" class="info-field-val">---</div>
-        </div>
-
-        <div class="info-field timer-box">
-          <div class="info-field-label">EXPIRES IN</div>
-          <div id="countdownDisplay" class="timer-val">00:00:00</div>
-        </div>
-
-        <div class="info-field">
-          <div class="info-field-label">DEVICE ID</div>
-          <div id="deviceIdDisplay" class="info-field-val">945ae97d-becc-4223-92c7-c1fba9c2</div>
-        </div>
-
-        <div class="info-field" style="margin-bottom: 14px;">
-          <div class="info-field-label">DEVICE NAME</div>
-          <div id="deviceNameDisplay" class="info-field-val">ANDROID-NODE</div>
-        </div>
-
-        <button type="button" id="loadServersBtn" class="btn-primary">
-          LOAD SERVERS
-        </button>
-
-        <div class="terminal-card">
-          <div class="terminal-bar">
-            <div class="term-dots">
-              <span class="term-dot red"></span>
-              <span class="term-dot"></span>
-              <span class="term-dot"></span>
-              <span style="margin-left: 4px;">LOCAL@02MODZ:~/SESSION</span>
+    <!-- Login Section -->
+    <div id="login-section" class="card">
+        <div class="card-header">
+            <div class="brand">
+                <img src="images (2).jpeg" alt="Logo">
+                <div class="brand-text">
+                    <h3>02 MODZ</h3>
+                    <p>XP OFC CONTROL</p>
+                </div>
             </div>
-            <span class="term-status">VALIDATED</span>
-          </div>
-          <div id="terminalLogs" class="terminal-logs"></div>
-          <div class="terminal-banner">
-            SESSION <strong>VALIDATED</strong>
-          </div>
+            <div class="gate-pill"><span class="online-dot"></span>KEY GATE</div>
         </div>
 
-        <p id="expiryDateNote" class="session-note">
-          License verified.
-        </p>
-      </div>
+        <div class="section-sub">— PREMIUM ACCESS CONTROL</div>
+        <div class="main-heading">02 MODZ XP<br>OFC PREMIUM</div>
+        <p class="desc">Enter your license key to unlock the control deck. Discipline opens doors — stay focused and keep moving.</p>
 
-      <div id="routeCard" class="card">
-        <div class="section-tag">
-          <span class="num-badge">02</span>
-          <span class="section-title">ROUTE SELECTION</span>
+        <label class="label" for="keyInput">LICENSE KEY</label>
+        <div class="input-group">
+            <span class="key-icon">⚿</span>
+            <input type="text" id="keyInput" placeholder="XX-XXXX-XX-XX" autocomplete="off">
         </div>
 
-        <div class="server-grid">
-          <div id="server1Card" class="server-card is-selected" data-server="1">
-            <div class="server-top">
-              <div class="server-name font-display">Server 1</div>
-              <div id="ping1Display" class="ping-badge">24 ms</div>
-            </div>
+        <button class="btn" id="unlockBtn" onclick="verifyKey()">UNLOCK ↗</button>
+        <div id="statusMsg" class="status-msg"></div>
 
-            <div id="status1Tag" class="selected-tag">
-              <span class="pill-dot"></span> SELECTED
-            </div>
-
-            <div class="func-label">FUNCTIONS</div>
-            <div class="func-pills">
-              <span class="func-chip">Aim Bot 90%</span>
-            </div>
-          </div>
-
-          <div id="server2Card" class="server-card" data-server="2">
-            <div class="server-top">
-              <div class="server-name font-display">Server 2</div>
-              <div id="ping2Display" class="ping-badge">27 ms</div>
-            </div>
-
-            <div id="status2Tag" class="available-tag">
-              ○ AVAILABLE
-            </div>
-
-            <div class="func-label">FUNCTIONS</div>
-            <div class="func-pills">
-              <span class="func-chip">Aim bot 91 %</span>
-            </div>
-          </div>
+        <div class="footer-checks">
+            <span>● LIVE KEY VALIDATION</span>
+            <span>● INSTANT EXPIRY CHECK</span>
         </div>
-
-        <div class="selected-route-bar">
-          <span id="selectedRouteLabel">SELECTED ROUTE: SERVER 1</span>
-          <span style="color: var(--crimson-bright);">READY</span>
-        </div>
-
-        <button type="button" id="connectTunnelBtn" class="btn-primary">
-          CONNECT TUNNEL (HAPP)
-        </button>
-
-        <p class="ping-footnote">
-          Live ping is measured against the route. Clicking Connect Tunnel pushes the encrypted configuration directly into Happ.
-        </p>
-      </div>
-
-      <div class="bottom-brand">
-        <span>02 MODZ XP OFC // FF PROXY</span>
-        <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">TELEGRAM</a>
-      </div>
     </div>
-  </section>
 
-  <div id="toast" class="toast">Session validated!</div>
+    <!-- Dashboard Section (Hidden until unlocked) -->
+    <div id="dashboard">
+        <div class="card" style="padding: 16px 20px;">
+            <div class="section-sub" style="margin-bottom: 4px;">— ACCESS GRANTED</div>
+            <div style="font-size: 14px; color: #bbb;">እንኳን በደህና መጡ! የሚፈልጉትን ፋይል ከታች Download ያድርጉ።</div>
+        </div>
 
-  <script>
-    // ቁልፎች በሙሉ በ ./keys.json ውስጥ ብቻ ይተዳደራሉ (በኮዱ ውስጥ ቁልፍ የለም)
-    const KEYS_URL = "./keys.json";
+        <!-- Item 1: v3.jpg -->
+        <div class="pack-card">
+            <img src="v3.jpg" alt="Pack V3">
+            <div class="pack-info">
+                <div class="pack-title">VIP Pack — V3</div>
+                <div class="pack-file">File: com.dts.freefireth2.zip</div>
+                <a href="com.dts.freefireth2.zip" download="com.dts.freefireth2.zip" class="btn">Download</a>
+            </div>
+        </div>
 
-    const SERVER_URIS = {
-      1: "happ://crypt5/fzvdp1wXrnDdsUIpOiZSDYPa24PDEc0tR4p6GJWxncMaS3mNBCItzo328SxR59ke4jz1nJiABUoQv33ZHVq7C3CmSGPc1FYeSDqbyrFHRcJzYdIVxAiGwckKQim3NubqfNsp6KZucYohz5Q7wH0OQMrXaG/T4rCVgq5FIgKcNP1SdhP84u3f6aNni9Ra5Ek82OI0vXF8xS7AEpQ8UoiuORhmlvU4Ghx72COUTgwRthwkzmSK3ZfzfGmbiFUQIz0mWAdtM0jrWF/y7v6cVnEkWapPEApxuN+LiGucP/ozBtq3X7KONBYoqvpo3JuamE+vwqiO0s8UBvZzKaHU+BvU2EjJNx0N00x7oZINExP99t9o2HrRJ3XAawsYVLMMhS7/cSsqh2MujljGU4UgB7q3tITKaFs0g89HGQJs8RDJPleeKSiewYsEdKHGD0pWTUsZnmo5iMOI2o7L+vQ3nU7zXW+mWJZaryrVY2tT5VWliLfi0/MFaHDL+jXqU1xnJyT+y18fElXta+0q341KtXqZoB7shgsDfVzMwC7bj0W8qk/QQN5Vawouj6Lpua3RuUaqnOnSsb70VbNsPGSVy761PQB1WGxH1stTVszG79DobcubN8x295Mvxu/LqWMGGuYCdAo9gqY3XzLcN6IgN8MuC4JhtFcpAbV+RbdpxmORXiKvABZ52rcoTu7n8uFYRlauLVB8QDHvxyZA12J4fv4mkh1momjnL6XGm9p5WwpQpXPygCRGn3NU7RC8xosivobQzveAcu7KpYi7zEDuadkJs+3VFrcpfYgyvQHY1Hj7IQzANzLKYWX/bUijEQcuINmirQsAwLHbsgIF45UtGCeLKZko3Sm5QtOofdVmK5885q4B0m3jTMVfILBce+4UsA9a2zlguWtaBYYWVy0huE3/VySrdhxRs28drBrDb4ihgZojquEK+mCkzQB+foM=ff",
-      2: "happ://crypt5/fzvdQIWsDIrfWkqpW2lTboHa24n67n0pc71Zr3JD/AetuAGMXvfMzd4hhe4JPl81RGKw1+FTHOpxDrnyZPrmUF7uIoNEEIOdKzKCoQU4Mbd/IyaCEy36NRSQU2SaurOmCVhOvOo1hQPEfSreLu3CRLmbT6Zw87mVoxZ10nE241W+v6biyp4pHPDy5Elcyz7SktxAD02oXmbCE/yyxEw7MFBTR0tYNAjiye6nBfua23EOModG/uugUmEsq0FmUxwMjAC93ukAWl2sxzDyICsNMuEc3T/INjoCoEtC6a5AA1UtRcH8EKVk5U6Wj1R+u1G3szTcgglfZvDBkoYT4Ai55wjfG4BbjwoU7cXY+TYDoleWQ3rSzHpg364m2qOCt+2+o7bJWtbOT4HdXd3ZhqxXkkMeIOjVMBW9uAtd7qOlONQtekzaIct7UuZLRgB5J8QyM4lPvzFZPWcJYQGErIM9XDawWsDCEYvH/YDFp6E1Ylkd8l2TDmYrM0/MpU9jCUGjs1T9hbOb5g/C2AbuRym4VOjGBA5Phj5B4Z3qfUTfmU7Y/+dAWC0jU9jakvSR7Y524QralwLsBTdoH6E6yj3fX8Zt1zxaX4L01ryENNYnCWUOSPvMYPZ/tcWQe6sq9WpStNR/UjjyTMJjb8nIwp+BuKu54Amx1PG3H53mJVvmR88XH4wkz6VHg02a5D7dgDl/CLydGj3wen02YEHO6jUHVHK9nZI6i3KXj9RSF9K38Xu6Q8AzgXJWg0RL+/q+ANMpE9Vd2BZz51NVcXddxahrlM86xvkEC2smE8cma+ovjPTGahs0gmbW5Va2fAcwmz9R2/nEjWzjaiQotQP9Iqx5yPpFeTrWa+Qtjfj2B3ibiBOMMQ6thQmoDtqn8On/7vLNLuwFuBkYzEeRWBwVlzVHRKXBjRnVJNNyCa9Vl8SCXNEE+3MpKF5v56Vffok=ff"
-    };
+        <!-- Item 2: v2.jpg -->
+        <div class="pack-card">
+            <img src="v2.jpg" alt="Pack V2">
+            <div class="pack-info">
+                <div class="pack-title">VIP Pack — V2</div>
+                <div class="pack-file">File: com.dts.freefireth2.zip</div>
+                <a href="com.dts.freefireth2.zip" download="com.dts.freefireth2.zip" class="btn">Download</a>
+            </div>
+        </div>
 
-    let selectedServer = 1;
+        <!-- Item 3: v1.jpg -->
+        <div class="pack-card">
+            <img src="v1.jpg" alt="Pack V1">
+            <div class="pack-info">
+                <div class="pack-title">VIP Pack — V1</div>
+                <div class="pack-file">File: com.dts.freefireth1.zip</div>
+                <a href="com.dts.freefireth1.zip" download="com.dts.freefireth1.zip" class="btn">Download</a>
+            </div>
+        </div>
 
-    const loaderOverlay = document.getElementById("loaderOverlay");
-    const loaderText = document.getElementById("loaderText");
-    const gatePage = document.getElementById("gatePage");
-    const deckPage = document.getElementById("deckPage");
-    const licenseInput = document.getElementById("licenseInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const errorMsg = document.getElementById("errorMsg");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const activeKeyDisplay = document.getElementById("activeKeyDisplay");
-    const countdownDisplay = document.getElementById("countdownDisplay");
-    const deviceIdDisplay = document.getElementById("deviceIdDisplay");
-    const deviceNameDisplay = document.getElementById("deviceNameDisplay");
-    const terminalLogs = document.getElementById("terminalLogs");
-    const expiryDateNote = document.getElementById("expiryDateNote");
-    const loadServersBtn = document.getElementById("loadServersBtn");
-    const routeCard = document.getElementById("routeCard");
-    const server1Card = document.getElementById("server1Card");
-    const server2Card = document.getElementById("server2Card");
-    const status1Tag = document.getElementById("status1Tag");
-    const status2Tag = document.getElementById("status2Tag");
-    const selectedRouteLabel = document.getElementById("selectedRouteLabel");
-    const ping1Display = document.getElementById("ping1Display");
-    const ping2Display = document.getElementById("ping2Display");
-    const connectTunnelBtn = document.getElementById("connectTunnelBtn");
-    const toast = document.getElementById("toast");
+        <button class="logout-btn" onclick="logout()">🔒 Log Out</button>
+    </div>
+</div>
 
-    let sessionEndTime = null;
-    let countdownInterval = null;
-    let pingInterval = null;
-    let toastTimeout = null;
-    let isTransitioning = false;
+<script>
+    async function verifyKey() {
+        const input = document.getElementById('keyInput').value.trim();
+        const statusMsg = document.getElementById('statusMsg');
+        const btn = document.getElementById('unlockBtn');
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2500);
-    }
-
-    function selectServer(num) {
-      selectedServer = num;
-      if (num === 1) {
-        server1Card.classList.add("is-selected");
-        server2Card.classList.remove("is-selected");
-        status1Tag.className = "selected-tag";
-        status1Tag.innerHTML = '<span class="pill-dot"></span> SELECTED';
-        status2Tag.className = "available-tag";
-        status2Tag.innerHTML = '○ AVAILABLE';
-        selectedRouteLabel.textContent = "SELECTED ROUTE: SERVER 1";
-      } else {
-        server2Card.classList.add("is-selected");
-        server1Card.classList.remove("is-selected");
-        status2Tag.className = "selected-tag";
-        status2Tag.innerHTML = '<span class="pill-dot"></span> SELECTED';
-        status1Tag.className = "available-tag";
-        status1Tag.innerHTML = '○ AVAILABLE';
-        selectedRouteLabel.textContent = "SELECTED ROUTE: SERVER 2";
-      }
-      showToast(`Server ${num} selected`);
-    }
-
-    server1Card.addEventListener("click", () => selectServer(1));
-    server2Card.addEventListener("click", () => selectServer(2));
-
-    function getDeviceInfo() {
-      const hex = () => Math.floor(Math.random() * 0xffff).toString(16).padStart(4, "0");
-      deviceIdDisplay.textContent = `${hex()}${hex()}-becc-4223-92c7-${hex()}${hex()}`;
-
-      const ua = navigator.userAgent || "";
-      const match = ua.match(/\(([^)]+)\)/);
-      if (match && match[1]) {
-        const parts = match[1].split(";").map(s => s.trim());
-        const model = parts[parts.length - 1] || "ANDROID-NODE";
-        deviceNameDisplay.textContent = model.toUpperCase();
-      } else {
-        deviceNameDisplay.textContent = "02MODZ-CLIENT";
-      }
-    }
-
-    function runTerminalSequence() {
-      terminalLogs.innerHTML = "";
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      const baseTime = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
-      const lines = [
-        { text: "reading device fingerprint ... locked", ok: false },
-        { text: "resolving edge gateway ... reachable", ok: false },
-        { text: "tls handshake ... encrypted", ok: false },
-        { text: "checking license signature ... valid", ok: false },
-        { text: "requesting session token ... granted", ok: false },
-        { text: `syncing route manifest (Server ${selectedServer}) ...`, ok: false },
-        { text: "[ok] session validated // edge access granted", ok: true }
-      ];
-
-      lines.forEach((line, idx) => {
-        setTimeout(() => {
-          const div = document.createElement("div");
-          div.innerHTML = `<span class="log-time">${baseTime}</span> › <span class="${line.ok ? 'log-ok' : ''}">${line.text}</span>`;
-          terminalLogs.appendChild(div);
-          terminalLogs.scrollTop = terminalLogs.scrollHeight;
-        }, idx * 140);
-      });
-    }
-
-    function startSessionTimer(expiresAtUnixSec) {
-      sessionEndTime = expiresAtUnixSec
-        ? Number(expiresAtUnixSec) * 1000
-        : Date.now() + 24 * 60 * 60 * 1000;
-      const expDate = new Date(sessionEndTime);
-      expiryDateNote.textContent = `License verified. Session open until ${expDate.toISOString().replace("T", " ").substring(0, 19)} UTC.`;
-
-      if (countdownInterval) clearInterval(countdownInterval);
-      function tick() {
-        const diff = Math.max(0, sessionEndTime - Date.now());
-        const hrs = Math.floor(diff / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const secs = Math.floor((diff % (1000 * 60)) / 1000);
-        const pad = n => String(n).padStart(2, "0");
-        countdownDisplay.textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
-      }
-      tick();
-      countdownInterval = setInterval(tick, 1000);
-    }
-
-    function startLivePing() {
-      if (pingInterval) clearInterval(pingInterval);
-      pingInterval = setInterval(() => {
-        const ms1 = Math.floor(Math.random() * (32 - 18 + 1)) + 18;
-        const ms2 = Math.floor(Math.random() * (36 - 20 + 1)) + 20;
-        ping1Display.textContent = `${ms1} ms`;
-        ping2Display.textContent = `${ms2} ms`;
-      }, 2500);
-    }
-
-    function openDeckPageWithSpinner(keyLabel, expiresAtUnixSec) {
-      if (isTransitioning) return;
-      isTransitioning = true;
-
-      activeKeyDisplay.textContent = keyLabel;
-      errorMsg.style.display = "none";
-      loaderText.textContent = "VALIDATING KEY...";
-      loaderOverlay.classList.remove("is-hidden");
-
-      setTimeout(() => {
-        gatePage.classList.add("is-hidden");
-        deckPage.classList.remove("is-hidden");
-        window.scrollTo(0, 0);
-
-        getDeviceInfo();
-        startSessionTimer(expiresAtUnixSec);
-        runTerminalSequence();
-        startLivePing();
-
-        loaderOverlay.classList.add("is-hidden");
-        isTransitioning = false;
-        showToast("Session validated!");
-      }, 1200);
-    }
-
-    function goToGatePage() {
-      if (countdownInterval) clearInterval(countdownInterval);
-      if (pingInterval) clearInterval(pingInterval);
-
-      licenseInput.value = "";
-      errorMsg.style.display = "none";
-
-      deckPage.classList.add("is-hidden");
-      gatePage.classList.remove("is-hidden");
-      window.scrollTo(0, 0);
-    }
-
-    async function attemptUnlock() {
-      if (isTransitioning) return;
-
-      const rawKey = (licenseInput.value || "").trim();
-      const cleaned = rawKey.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
-
-      if (!cleaned) {
-        errorMsg.textContent = "ENTER A LICENSE KEY // REQUIRED";
-        errorMsg.style.display = "block";
-        licenseInput.focus();
-        return;
-      }
-
-      loaderText.textContent = "CHECKING ONLINE KEYS...";
-      loaderOverlay.classList.remove("is-hidden");
-
-      try {
-        const res = await fetch(`${KEYS_URL}?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("Failed to fetch keys.json");
-
-        const keysMap = await res.json();
-        const record = keysMap[cleaned];
-        const nowSec = Math.floor(Date.now() / 1000);
-
-        const isValid =
-          record &&
-          record.active === true &&
-          (!record.expires_at || Number(record.expires_at) > nowSec);
-
-        loaderOverlay.classList.add("is-hidden");
-
-        if (isValid) {
-          openDeckPageWithSpinner(record.label || rawKey.toUpperCase(), record.expires_at);
-        } else {
-          errorMsg.textContent = "INVALID OR EXPIRED KEY // ACCESS DENIED";
-          errorMsg.style.display = "block";
-          licenseInput.focus();
+        if (!input) {
+            statusMsg.textContent = "እባክህ License Key አስገባ!";
+            statusMsg.className = "status-msg error";
+            return;
         }
-      } catch (err) {
-        loaderOverlay.classList.add("is-hidden");
-        errorMsg.textContent = "ONLINE KEY LIST UNREACHABLE";
-        errorMsg.style.display = "block";
-      }
+
+        btn.disabled = true;
+        btn.textContent = "CHECKING...";
+        statusMsg.textContent = "";
+
+        try {
+            // Add timestamp to avoid browser caching of keys.json
+            const response = await fetch('keys.json?t=' + new Date().getTime());
+            if (!response.ok) throw new Error("keys.json ፋይሉ አልተገኘም");
+
+            const data = await response.json();
+            const found = data.keys.find(item => item.key === input);
+
+            if (!found) {
+                statusMsg.textContent = "ያስገባኸው Key የተሳሳተ ነው!";
+                statusMsg.className = "status-msg error";
+            } else {
+                const today = new Date().toISOString().split('T')[0];
+                if (found.expiry && today > found.expiry) {
+                    statusMsg.textContent = "ይህ Key ጊዜው አልፎበታል!";
+                    statusMsg.className = "status-msg error";
+                } else {
+                    statusMsg.textContent = "ተሳክቷል! ወደ ውስጥ እየገባ ነው...";
+                    statusMsg.className = "status-msg success";
+                    setTimeout(() => {
+                        document.getElementById('login-section').style.display = 'none';
+                        document.getElementById('dashboard').style.display = 'block';
+                    }, 600);
+                }
+            }
+        } catch (err) {
+            statusMsg.textContent = "ስህተት: " + err.message;
+            statusMsg.className = "status-msg error";
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "UNLOCK ↗";
+        }
     }
 
-    unlockBtn.addEventListener("click", attemptUnlock);
+    function logout() {
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('login-section').style.display = 'block';
+        document.getElementById('keyInput').value = '';
+        document.getElementById('statusMsg').textContent = '';
+    }
 
-    licenseInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.keyCode === 13) {
-        e.preventDefault();
-        attemptUnlock();
-      } else {
-        errorMsg.style.display = "none";
-      }
+    // Allow pressing Enter to submit
+    document.getElementById('keyInput').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') verifyKey();
     });
+</script>
 
-    licenseInput.addEventListener("input", () => {
-      errorMsg.style.display = "none";
-    });
-
-    logoutBtn.addEventListener("click", () => {
-      goToGatePage();
-      showToast("Session closed.");
-    });
-
-    loadServersBtn.addEventListener("click", () => {
-      runTerminalSequence();
-      routeCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast("Servers manifest refreshed");
-    });
-
-    connectTunnelBtn.addEventListener("click", () => {
-      const targetUri = SERVER_URIS[selectedServer] || SERVER_URIS[1];
-      showToast(`Pushing Server ${selectedServer} tunnel to Happ...`);
-      window.location.href = targetUri;
-    });
-  </script>
 </body>
 </html>
