@@ -470,7 +470,6 @@
       padding: 4px 8px;
     }
 
-    /* ================= CONTROL DECK PAGE ================= */
     .top-nav {
       display: flex;
       justify-content: space-between;
@@ -848,13 +847,12 @@
 </head>
 <body>
 
-  <!-- ==================== SPINNING LOADER OVERLAY ==================== -->
   <div id="loaderOverlay" class="loader-overlay is-hidden">
     <div class="spinner-ring"></div>
-    <div id="loaderText" class="loader-text">VERIFYING KEY...</div>
+    <div id="loaderText" class="loader-text">CHECKING ONLINE KEYS...</div>
   </div>
 
-  <!-- ==================== SCREEN 1: KEY GATE ==================== -->
+  <!-- SCREEN 1: KEY GATE -->
   <section id="gatePage" class="page-screen">
     <div class="app-container">
       <div class="card hero-card">
@@ -953,7 +951,7 @@
     </div>
   </section>
 
-  <!-- ==================== SCREEN 2: CONTROL DECK ==================== -->
+  <!-- SCREEN 2: CONTROL DECK -->
   <section id="deckPage" class="page-screen is-hidden">
     <div class="app-container">
       <div class="top-nav">
@@ -977,7 +975,6 @@
         <p>Open a session and push the tunnel into Happ. No paywall. No client install.</p>
       </div>
 
-      <!-- 01 SESSION SECTION -->
       <div class="card">
         <div class="section-tag">
           <span class="num-badge">01</span>
@@ -1025,11 +1022,10 @@
         </div>
 
         <p id="expiryDateNote" class="session-note">
-          License verified. Session open until 2026-12-15 14:53:00 UTC.
+          License verified.
         </p>
       </div>
 
-      <!-- 02 ROUTE SELECTION (SERVER 1 & SERVER 2) -->
       <div id="routeCard" class="card">
         <div class="section-tag">
           <span class="num-badge">02</span>
@@ -1037,7 +1033,6 @@
         </div>
 
         <div class="server-grid">
-          <!-- Server 1 -->
           <div id="server1Card" class="server-card is-selected" data-server="1">
             <div class="server-top">
               <div class="server-name font-display">Server 1</div>
@@ -1054,7 +1049,6 @@
             </div>
           </div>
 
-          <!-- Server 2 -->
           <div id="server2Card" class="server-card" data-server="2">
             <div class="server-top">
               <div class="server-name font-display">Server 2</div>
@@ -1096,7 +1090,8 @@
   <div id="toast" class="toast">Session validated!</div>
 
   <script>
-    const VALID_NORMALIZED_KEYS = ["02MODZXPV1", "02XPV1"];
+    // በ GitHub repo ውስጥ ያለው keys.json ፋይል
+    const KEYS_URL = "./keys.json";
 
     const SERVER_URIS = {
       1: "happ://crypt5/fzvdp1wXrnDdsUIpOiZSDYPa24PDEc0tR4p6GJWxncMaS3mNBCItzo328SxR59ke4jz1nJiABUoQv33ZHVq7C3CmSGPc1FYeSDqbyrFHRcJzYdIVxAiGwckKQim3NubqfNsp6KZucYohz5Q7wH0OQMrXaG/T4rCVgq5FIgKcNP1SdhP84u3f6aNni9Ra5Ek82OI0vXF8xS7AEpQ8UoiuORhmlvU4Ghx72COUTgwRthwkzmSK3ZfzfGmbiFUQIz0mWAdtM0jrWF/y7v6cVnEkWapPEApxuN+LiGucP/ozBtq3X7KONBYoqvpo3JuamE+vwqiO0s8UBvZzKaHU+BvU2EjJNx0N00x7oZINExP99t9o2HrRJ3XAawsYVLMMhS7/cSsqh2MujljGU4UgB7q3tITKaFs0g89HGQJs8RDJPleeKSiewYsEdKHGD0pWTUsZnmo5iMOI2o7L+vQ3nU7zXW+mWJZaryrVY2tT5VWliLfi0/MFaHDL+jXqU1xnJyT+y18fElXta+0q341KtXqZoB7shgsDfVzMwC7bj0W8qk/QQN5Vawouj6Lpua3RuUaqnOnSsb70VbNsPGSVy761PQB1WGxH1stTVszG79DobcubN8x295Mvxu/LqWMGGuYCdAo9gqY3XzLcN6IgN8MuC4JhtFcpAbV+RbdpxmORXiKvABZ52rcoTu7n8uFYRlauLVB8QDHvxyZA12J4fv4mkh1momjnL6XGm9p5WwpQpXPygCRGn3NU7RC8xosivobQzveAcu7KpYi7zEDuadkJs+3VFrcpfYgyvQHY1Hj7IQzANzLKYWX/bUijEQcuINmirQsAwLHbsgIF45UtGCeLKZko3Sm5QtOofdVmK5885q4B0m3jTMVfILBce+4UsA9a2zlguWtaBYYWVy0huE3/VySrdhxRs28drBrDb4ihgZojquEK+mCkzQB+foM=ff",
@@ -1212,8 +1207,10 @@
       });
     }
 
-    function startSessionTimer() {
-      sessionEndTime = Date.now() + 24 * 60 * 60 * 1000;
+    function startSessionTimer(expiresAtUnixSec) {
+      sessionEndTime = expiresAtUnixSec
+        ? Number(expiresAtUnixSec) * 1000
+        : Date.now() + 24 * 60 * 60 * 1000;
       const expDate = new Date(sessionEndTime);
       expiryDateNote.textContent = `License verified. Session open until ${expDate.toISOString().replace("T", " ").substring(0, 19)} UTC.`;
 
@@ -1240,11 +1237,11 @@
       }, 2500);
     }
 
-    function goToDeckPageWithSpinner() {
+    function openDeckPageWithSpinner(keyLabel, expiresAtUnixSec) {
       if (isTransitioning) return;
       isTransitioning = true;
 
-      activeKeyDisplay.textContent = "02-MODZ-XP-V1";
+      activeKeyDisplay.textContent = keyLabel;
       errorMsg.style.display = "none";
       loaderText.textContent = "VALIDATING KEY...";
       loaderOverlay.classList.remove("is-hidden");
@@ -1255,7 +1252,7 @@
         window.scrollTo(0, 0);
 
         getDeviceInfo();
-        startSessionTimer();
+        startSessionTimer(expiresAtUnixSec);
         runTerminalSequence();
         startLivePing();
 
@@ -1277,13 +1274,48 @@
       window.scrollTo(0, 0);
     }
 
-    function attemptUnlock() {
-      const cleaned = (licenseInput.value || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
-      if (VALID_NORMALIZED_KEYS.includes(cleaned)) {
-        goToDeckPageWithSpinner();
-      } else {
+    async function attemptUnlock() {
+      if (isTransitioning) return;
+
+      const rawKey = (licenseInput.value || "").trim();
+      const cleaned = rawKey.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+
+      if (!cleaned) {
+        errorMsg.textContent = "ENTER A LICENSE KEY // REQUIRED";
         errorMsg.style.display = "block";
         licenseInput.focus();
+        return;
+      }
+
+      loaderText.textContent = "CHECKING ONLINE KEYS...";
+      loaderOverlay.classList.remove("is-hidden");
+
+      try {
+        const res = await fetch(`${KEYS_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to fetch keys.json");
+
+        const keysMap = await res.json();
+        const record = keysMap[cleaned];
+        const nowSec = Math.floor(Date.now() / 1000);
+
+        const isValid =
+          record &&
+          record.active === true &&
+          (!record.expires_at || Number(record.expires_at) > nowSec);
+
+        loaderOverlay.classList.add("is-hidden");
+
+        if (isValid) {
+          openDeckPageWithSpinner(record.label || rawKey.toUpperCase(), record.expires_at);
+        } else {
+          errorMsg.textContent = "INVALID OR EXPIRED KEY // ACCESS DENIED";
+          errorMsg.style.display = "block";
+          licenseInput.focus();
+        }
+      } catch (err) {
+        loaderOverlay.classList.add("is-hidden");
+        errorMsg.textContent = "ONLINE KEY LIST UNREACHABLE";
+        errorMsg.style.display = "block";
       }
     }
 
