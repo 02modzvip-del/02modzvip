@@ -12,39 +12,99 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background-color: #09090c;
+            background-color: #08080b;
             color: #ffffff;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 18px 14px;
+            padding: 18px 14px 36px;
+            overflow-x: hidden;
         }
+
+        /* Opening / Loading Spinner Screen */
+        #loader-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1b080e 0%, #07070a 75%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        #loader-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .spinner-ring {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 46, 92, 0.15);
+            border-top-color: #ff2e5c;
+            border-right-color: #ff7593;
+            animation: spin360 0.85s linear infinite;
+            box-shadow: 0 0 25px rgba(255, 46, 92, 0.45);
+            margin-bottom: 18px;
+        }
+        .loader-brand {
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .loader-brand span {
+            color: #ff2e5c;
+        }
+        .loader-sub {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #9898a8;
+            text-transform: uppercase;
+            animation: pulseText 1.2s ease-in-out infinite;
+        }
+        @keyframes spin360 {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 1; }
+        }
+
         .container {
             width: 100%;
             max-width: 440px;
+            animation: fadeInUp 0.55s ease;
         }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         /* Banner Card */
         .banner-card {
             position: relative;
             border-radius: 20px;
             overflow: hidden;
-            border: 1px solid #2a1319;
+            border: 1px solid #2e141c;
             margin-bottom: 18px;
             background: #12070a;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
         }
         .banner-img {
             width: 100%;
             height: 210px;
             object-fit: cover;
-            filter: brightness(0.55) contrast(1.15);
+            filter: brightness(0.52) contrast(1.18);
             display: block;
         }
         .banner-overlay {
             position: absolute;
             inset: 0 0 40px 0;
-            background: linear-gradient(to top, rgba(9,9,12,0.96) 5%, rgba(180,20,55,0.25) 100%);
+            background: linear-gradient(to top, rgba(8,8,11,0.97) 5%, rgba(190,22,58,0.28) 100%);
             padding: 18px 20px;
             display: flex;
             flex-direction: column;
@@ -52,20 +112,19 @@
         }
         .badge {
             align-self: flex-end;
-            background: rgba(15, 15, 20, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(15, 15, 22, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 5px 12px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.8px;
-            color: #e2e2ea;
-            backdrop-filter: blur(4px);
+            color: #e6e6f0;
         }
         .section-sub {
             color: #ff2e5c;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 1.4px;
             margin-bottom: 6px;
             text-transform: uppercase;
@@ -85,12 +144,12 @@
             justify-content: space-between;
             align-items: center;
             padding: 11px 20px;
-            background: #101015;
-            border-top: 1px solid #22222b;
+            background: #101016;
+            border-top: 1px solid #23232e;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 1px;
-            color: #8c8c9a;
+            color: #9090a0;
         }
         .online-dot {
             display: inline-block;
@@ -99,16 +158,22 @@
             background: #ff2e5c;
             border-radius: 50%;
             margin-right: 6px;
-            box-shadow: 0 0 8px #ff2e5c;
+            box-shadow: 0 0 10px #ff2e5c;
+            animation: dotBlink 1.5s infinite;
         }
-        /* Login / Main Card */
+        @keyframes dotBlink {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.65; }
+        }
+
+        /* Cards */
         .card {
-            background: #111116;
-            border: 1px solid #24242e;
+            background: #111117;
+            border: 1px solid #242430;
             border-radius: 20px;
             padding: 22px 20px;
             margin-bottom: 18px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
         }
         .card-header {
             display: flex;
@@ -127,6 +192,7 @@
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #ff2e5c;
+            box-shadow: 0 0 12px rgba(255, 46, 92, 0.35);
         }
         .brand-text h3 {
             font-size: 16px;
@@ -135,17 +201,17 @@
         }
         .brand-text p {
             font-size: 11px;
-            color: #8c8c9a;
+            color: #8e8e9e;
             letter-spacing: 0.7px;
             margin-top: 2px;
         }
         .gate-pill {
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
             padding: 6px 11px;
             border-radius: 999px;
-            border: 1px solid #3c1822;
-            background: #1c0d12;
+            border: 1px solid #421824;
+            background: #1d0d13;
             color: #ff6b8b;
             letter-spacing: 1px;
             display: flex;
@@ -160,14 +226,14 @@
         }
         .desc {
             font-size: 13.5px;
-            color: #a2a2b0;
+            color: #a4a4b4;
             line-height: 1.55;
             margin-bottom: 20px;
         }
         .label {
             font-size: 11px;
             font-weight: 700;
-            color: #8c8c9a;
+            color: #9090a0;
             letter-spacing: 1px;
             margin-bottom: 8px;
             display: block;
@@ -180,8 +246,8 @@
         .input-group input {
             width: 100%;
             padding: 15px 15px 15px 46px;
-            background: #08080b;
-            border: 1px solid #292935;
+            background: #08080c;
+            border: 1px solid #2a2a38;
             border-radius: 13px;
             color: #ffffff;
             font-size: 15px;
@@ -192,7 +258,7 @@
         }
         .input-group input:focus {
             border-color: #ff2e5c;
-            box-shadow: 0 0 0 3px rgba(255, 46, 92, 0.15);
+            box-shadow: 0 0 0 3px rgba(255, 46, 92, 0.18);
         }
         .key-icon {
             position: absolute;
@@ -202,6 +268,7 @@
             color: #ff2e5c;
             font-size: 18px;
         }
+
         .btn {
             width: 100%;
             padding: 15px;
@@ -213,27 +280,30 @@
             font-weight: 800;
             letter-spacing: 1.4px;
             cursor: pointer;
-            transition: opacity 0.2s, transform 0.1s;
+            transition: opacity 0.2s, transform 0.12s, box-shadow 0.2s;
             text-transform: uppercase;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 46, 92, 0.3);
         }
         .btn:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
         .btn:hover {
-            opacity: 0.94;
+            opacity: 0.95;
+            box-shadow: 0 8px 24px rgba(255, 46, 92, 0.45);
         }
+
         /* Telegram Join Button */
         .tg-btn {
             margin-top: 12px;
             width: 100%;
             padding: 13px 15px;
             border-radius: 13px;
-            background: #132232;
+            background: #122233;
             border: 1px solid #229ED9;
             color: #4cc2ff;
             font-size: 14px;
@@ -245,14 +315,17 @@
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            transition: background 0.2s, transform 0.1s;
+            transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
+            box-shadow: 0 0 15px rgba(34, 158, 217, 0.18);
         }
         .tg-btn:hover {
-            background: #182e45;
+            background: #172e46;
+            box-shadow: 0 0 20px rgba(34, 158, 217, 0.32);
         }
         .tg-btn:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
+
         .status-msg {
             margin-top: 12px;
             font-size: 13px;
@@ -266,63 +339,147 @@
         .success {
             color: #2ecc71;
         }
+
         .footer-checks {
             display: flex;
             justify-content: space-between;
             margin-top: 18px;
             padding-top: 14px;
-            border-top: 1px solid #202029;
+            border-top: 1px solid #20202b;
             font-size: 10px;
-            font-weight: 600;
-            color: #787886;
+            font-weight: 700;
+            color: #7c7c8e;
             letter-spacing: 0.8px;
         }
-        /* Dashboard / Download Cards */
+
+        /* Dashboard */
         #dashboard {
             display: none;
         }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: #0c0c11;
+            border: 1px solid #23232f;
+            border-radius: 13px;
+            padding: 11px 12px;
+        }
+        .stat-label {
+            font-size: 10px;
+            color: #88889a;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+        .stat-val {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ff5c7f;
+            word-break: break-all;
+        }
+
         .pack-card {
-            background: #111116;
-            border: 1px solid #24242e;
+            background: #111117;
+            border: 1px solid #242430;
             border-radius: 18px;
             overflow: hidden;
             margin-bottom: 18px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .pack-card:hover {
+            border-color: #3d1925;
+            transform: translateY(-2px);
         }
         .pack-card img {
             width: 100%;
             height: auto;
             display: block;
-            border-bottom: 1px solid #24242e;
+            border-bottom: 1px solid #242430;
         }
         .pack-info {
             padding: 16px;
         }
+        .pack-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
         .pack-title {
             font-size: 16px;
             font-weight: 800;
-            margin-bottom: 4px;
+        }
+        .pack-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 46, 92, 0.15);
+            color: #ff5c7f;
+            border: 1px solid rgba(255, 46, 92, 0.35);
         }
         .pack-file {
             font-size: 12px;
-            color: #8c8c9a;
+            color: #8e8e9e;
             margin-bottom: 14px;
         }
+
+        /* Glowing Animated Log out Button */
         .logout-btn {
-            background: #1b1b22;
-            border: 1px solid #2e2e3a;
-            color: #c7c7d4;
-            padding: 12px;
+            position: relative;
+            background: linear-gradient(90deg, #ff2e5c, #ff5c7f, #c9143e);
+            background-size: 200% 200%;
+            border: 1px solid #ff85a1;
+            color: #ffffff;
+            padding: 14px;
             width: 100%;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             cursor: pointer;
-            margin-top: 8px;
+            margin-top: 12px;
+            box-shadow: 0 0 18px rgba(255, 46, 92, 0.65), 0 0 35px rgba(255, 46, 92, 0.35);
+            animation: glowPulse 1.8s ease-in-out infinite, gradientShift 3s ease infinite;
+            transition: transform 0.15s ease;
+        }
+        .logout-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 24px rgba(255, 46, 92, 0.9), 0 0 45px rgba(255, 46, 92, 0.5);
+        }
+        .logout-btn:active {
+            transform: scale(0.97);
+        }
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(255, 46, 92, 0.55), 0 0 28px rgba(255, 46, 92, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 24px rgba(255, 46, 92, 0.95), 0 0 48px rgba(255, 46, 92, 0.55);
+            }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
     </style>
 </head>
 <body>
+
+<!-- Spinning Splash Screen on Open -->
+<div id="loader-screen">
+    <div class="spinner-ring"></div>
+    <div class="loader-brand">02 MODZ <span>XP OFC</span></div>
+    <div class="loader-sub">LOADING SECURE SYSTEM...</div>
+</div>
 
 <div class="container">
     <!-- Top Banner -->
@@ -356,7 +513,7 @@
 
         <div class="section-sub">— PREMIUM ACCESS CONTROL</div>
         <div class="main-heading">02 MODZ XP<br>OFC PREMIUM</div>
-        <p class="desc">ወደ ሲስተሙ ለመግባት License Key ያስገቡ። ትኩረት አድርገው ይቀጥሉ — አዳዲስ ፋይሎችን ለማግኘት የቴሌግራም ቻናላችንን ይቀላቀሉ።</p>
+        <p class="desc">ወደ ሲስተሙ ለመግባት License Key ያስገቡ። ትኩረት አድርገው ይቀጥሉ — አዳዲስ ፋይሎችን እና ኪዮችን ለማግኘት የቴሌግራም ቻናላችንን ይቀላቀሉ።</p>
 
         <label class="label" for="keyInput">LICENSE KEY</label>
         <div class="input-group">
@@ -383,9 +540,21 @@
     <div id="dashboard">
         <div class="card" style="padding: 18px 20px;">
             <div class="section-sub" style="margin-bottom: 6px;">— ACCESS GRANTED</div>
-            <div style="font-size: 14.5px; color: #dcdce6; line-height: 1.5; margin-bottom: 12px;">
+            <div style="font-size: 14.5px; color: #dcdce6; line-height: 1.5;">
                 እንኳን በደህና መጡ! የሚፈልጉትን ፋይል ከታች Download ያድርጉ።
             </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">ACTIVE KEY</div>
+                    <div class="stat-val" id="activeKeyDisplay">—</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">EXPIRY DATE</div>
+                    <div class="stat-val" id="expiryDisplay">—</div>
+                </div>
+            </div>
+
             <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="tg-btn" style="margin-top: 0;">
                 ✈ TELEGRAM CHANNEL — Z4xbanmodz
             </a>
@@ -395,7 +564,10 @@
         <div class="pack-card">
             <img src="v3.jpg" alt="Pack V3">
             <div class="pack-info">
-                <div class="pack-title">VIP Pack — V3</div>
+                <div class="pack-top">
+                    <div class="pack-title">VIP Pack — V3</div>
+                    <div class="pack-tag">LATEST V3</div>
+                </div>
                 <div class="pack-file">File: com.dts.freefireth2.zip</div>
                 <a href="com.dts.freefireth2.zip" download="com.dts.freefireth2.zip" class="btn">Download</a>
             </div>
@@ -405,7 +577,10 @@
         <div class="pack-card">
             <img src="v2.jpg" alt="Pack V2">
             <div class="pack-info">
-                <div class="pack-title">VIP Pack — V2</div>
+                <div class="pack-top">
+                    <div class="pack-title">VIP Pack — V2</div>
+                    <div class="pack-tag">VIP V2</div>
+                </div>
                 <div class="pack-file">File: com.dts.freefireth2.zip</div>
                 <a href="com.dts.freefireth2.zip" download="com.dts.freefireth2.zip" class="btn">Download</a>
             </div>
@@ -415,24 +590,36 @@
         <div class="pack-card">
             <img src="v1.jpg" alt="Pack V1">
             <div class="pack-info">
-                <div class="pack-title">VIP Pack — V1</div>
+                <div class="pack-top">
+                    <div class="pack-title">VIP Pack — V1</div>
+                    <div class="pack-tag">CLASSIC V1</div>
+                </div>
                 <div class="pack-file">File: com.dts.freefireth1.zip</div>
                 <a href="com.dts.freefireth1.zip" download="com.dts.freefireth1.zip" class="btn">Download</a>
             </div>
         </div>
 
-        <button class="logout-btn" onclick="logout()">🔒 Log Out</button>
+        <!-- Glowing Log out Button -->
+        <button class="logout-btn" onclick="logout()">✦ Log out ✦</button>
     </div>
 </div>
 
 <script>
+    // Hide spinning loader shortly after page opens
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('loader-screen');
+            loader.classList.add('fade-out');
+        }, 700);
+    });
+
     async function verifyKey() {
         const input = document.getElementById('keyInput').value.trim();
         const statusMsg = document.getElementById('statusMsg');
         const btn = document.getElementById('unlockBtn');
 
         if (!input) {
-            statusMsg.textContent = "እባክህ License Key አስገባ!";
+            statusMsg.textContent = "Error: Please enter a license key!";
             statusMsg.className = "status-msg error";
             return;
         }
@@ -443,30 +630,34 @@
 
         try {
             const response = await fetch('keys.json?t=' + new Date().getTime());
-            if (!response.ok) throw new Error("keys.json ፋይሉ አልተገኘም");
+            if (!response.ok) throw new Error("keys.json file not found");
 
             const data = await response.json();
             const found = data.keys.find(item => item.key === input);
 
             if (!found) {
-                statusMsg.textContent = "ያስገባኸው Key የተሳሳተ ነው!";
+                statusMsg.textContent = "Error: Invalid license key!";
                 statusMsg.className = "status-msg error";
             } else {
                 const today = new Date().toISOString().split('T')[0];
                 if (found.expiry && today > found.expiry) {
-                    statusMsg.textContent = "ይህ Key ጊዜው አልፎበታል!";
+                    statusMsg.textContent = "Error: This license key has expired!";
                     statusMsg.className = "status-msg error";
                 } else {
-                    statusMsg.textContent = "ተሳክቷል! ወደ ውስጥ እየገባ ነው...";
+                    statusMsg.textContent = "Success! Entering dashboard...";
                     statusMsg.className = "status-msg success";
+                    document.getElementById('activeKeyDisplay').textContent = found.key;
+                    document.getElementById('expiryDisplay').textContent = found.expiry || "Unlimited";
+
                     setTimeout(() => {
                         document.getElementById('login-section').style.display = 'none';
                         document.getElementById('dashboard').style.display = 'block';
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
                     }, 600);
                 }
             }
         } catch (err) {
-            statusMsg.textContent = "ስህተት: " + err.message;
+            statusMsg.textContent = "Error: " + err.message;
             statusMsg.className = "status-msg error";
         } finally {
             btn.disabled = false;
@@ -479,6 +670,7 @@
         document.getElementById('login-section').style.display = 'block';
         document.getElementById('keyInput').value = '';
         document.getElementById('statusMsg').textContent = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.getElementById('keyInput').addEventListener('keypress', function (e) {
