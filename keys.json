@@ -1,12 +1,16 @@
 {
-  "V1": {
-    "label": "02-MODZ-XP-V4",
-    "active": true,
-    "expires_at": 1797583260
-  },
-  "02XPV1": {
-    "label": "02-XP-V1",
-    "active": true,
-    "expires_at": 1797583260
-  }
+  "keys": [
+    {
+      "key": "02-MODZ-2026-VIP",
+      "expiry": "2027-12-31"
+    },
+    {
+      "key": "FF-FREE-11-22",
+      "expiry": "2026-12-31"
+    },
+    {
+      "key": "TEST-KEY-01",
+      "expiry": "2027-01-01"
+    }
+  ]
 }
