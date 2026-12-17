@@ -438,6 +438,8 @@
         }
 
         .pack-card {
+            display: flex;
+            flex-direction: column;
             background: #111117;
             border: 1px solid #242430;
             border-radius: 18px;
@@ -450,13 +452,19 @@
             border-color: #3d1925;
             transform: translateY(-2px);
         }
-        .pack-card img {
+        .pack-media {
+            order: 1;
+            width: 100%;
+            background: #0c0c11;
+            border-bottom: 1px solid #242430;
+        }
+        .pack-media img {
             width: 100%;
             height: auto;
             display: block;
-            border-bottom: 1px solid #242430;
         }
         .pack-info {
+            order: 2;
             padding: 16px;
         }
         .pack-top {
@@ -621,7 +629,9 @@
 
         <!-- Item 1: v3.jpg -->
         <div class="pack-card">
-            <img src="v3.jpg" alt="Pack V3">
+            <div class="pack-media">
+                <img src="v3.jpg" alt="Pack V3" onerror="this.parentElement.style.display='none'">
+            </div>
             <div class="pack-info">
                 <div class="pack-top">
                     <div class="pack-title">VIP Pack — V3</div>
@@ -634,7 +644,9 @@
 
         <!-- Item 2: v2.jpg -->
         <div class="pack-card">
-            <img src="v2.jpg" alt="Pack V2">
+            <div class="pack-media">
+                <img src="v2.jpg" alt="Pack V2" onerror="this.parentElement.style.display='none'">
+            </div>
             <div class="pack-info">
                 <div class="pack-top">
                     <div class="pack-title">VIP Pack — V2</div>
@@ -647,7 +659,9 @@
 
         <!-- Item 3: p2.jpg -->
         <div class="pack-card">
-            <img src="p2.jpg" alt="Pack P2">
+            <div class="pack-media">
+                <img src="p2.jpg" alt="Pack P2" onerror="this.parentElement.style.display='none'">
+            </div>
             <div class="pack-info">
                 <div class="pack-top">
                     <div class="pack-title">VIP Pack — P2</div>
@@ -660,7 +674,9 @@
 
         <!-- Item 4: p1.png -->
         <div class="pack-card">
-            <img src="p1.png" alt="Pack P1">
+            <div class="pack-media">
+                <img src="p1.png" alt="Pack P1" onerror="this.parentElement.style.display='none'">
+            </div>
             <div class="pack-info">
                 <div class="pack-top">
                     <div class="pack-title">VIP Pack — P1</div>
