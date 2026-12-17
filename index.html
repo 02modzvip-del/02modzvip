@@ -409,30 +409,6 @@
             box-shadow: 0 8px 26px rgba(0, 229, 255, 0.45);
         }
 
-        .secondary-action-btn {
-            margin-top: 12px;
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 13px;
-            background: linear-gradient(90deg, rgba(0, 229, 255, 0.14), rgba(0, 150, 199, 0.24));
-            border: 1px solid rgba(0, 229, 255, 0.45);
-            color: #a8f8ff;
-            font-size: 13.5px;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: transform 0.12s ease, box-shadow 0.2s ease;
-        }
-        .secondary-action-btn:hover {
-            transform: scale(1.01);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-        }
-
         .dev-box {
             margin-top: 14px;
             padding: 11px 14px;
@@ -710,7 +686,7 @@
         </div>
     </div>
 
-    <!-- Home Tab (Dashboard) -->
+    <!-- Home Tab (Dashboard - No Setup Video button in front) -->
     <div id="dashboard">
         <div class="card">
             <div class="top-mini-bar">
@@ -737,10 +713,6 @@
                 <span>Developer</span>
                 <strong>@AmarRex10</strong>
             </div>
-
-            <button type="button" class="secondary-action-btn" onclick="openHologramWithVideo()">
-                Setup Video & Hologram ▼
-            </button>
         </div>
 
         <!-- Bundle Packs -->
@@ -801,7 +773,7 @@
         </div>
     </div>
 
-    <!-- Separate Hologram + Setup Video Tab -->
+    <!-- Separate Hologram Tab with Set up vid bundel -->
     <div id="hologram-page">
         <div class="pack-card">
             <div class="pack-media">
@@ -819,11 +791,11 @@
 
         <div class="card">
             <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— SETUP VIDEO</div>
+                <div class="section-sub" style="margin-bottom: 0;">— SET UP VID BUNDEL</div>
                 <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
             </div>
-            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">SETUP GUIDE VIDEO</div>
-            <p class="desc" style="margin-bottom: 8px;">Watch the setup video right here next to Hologram.</p>
+            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">SET UP VID BUNDEL</div>
+            <p class="desc" style="margin-bottom: 8px;">Watch the setup video here.</p>
 
             <div class="video-wrapper">
                 <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
@@ -986,14 +958,6 @@
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openHologramWithVideo() {
-        switchTab('hologram');
-        setTimeout(() => {
-            const vidBox = document.getElementById('setupVideo');
-            if (vidBox) vidBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 120);
     }
 
     function formatRemaining(msLeft) {
