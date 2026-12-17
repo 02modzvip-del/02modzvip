@@ -327,6 +327,46 @@
         .setup-video-btn:active {
             transform: scale(0.97);
         }
+
+        /* Glowing Separate HOLOGRAM Button */
+        .holo-btn {
+            margin-top: 12px;
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 13px;
+            background: linear-gradient(90deg, #1b0c2e, #36124d, #1b0c2e);
+            background-size: 200% 200%;
+            border: 1px solid #c259ff;
+            color: #e0aaff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 0 16px rgba(194, 89, 255, 0.55), 0 0 32px rgba(194, 89, 255, 0.28);
+            animation: holoGlow 1.9s ease-in-out infinite, gradientShift 3.2s ease infinite;
+            transition: transform 0.12s ease;
+        }
+        .holo-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 24px rgba(194, 89, 255, 0.88), 0 0 45px rgba(194, 89, 255, 0.48);
+        }
+        .holo-btn:active {
+            transform: scale(0.97);
+        }
+        @keyframes holoGlow {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(194, 89, 255, 0.5), 0 0 28px rgba(194, 89, 255, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 24px rgba(194, 89, 255, 0.9), 0 0 44px rgba(194, 89, 255, 0.5);
+            }
+        }
+
         @keyframes setupGlow {
             0%, 100% {
                 box-shadow: 0 0 14px rgba(255, 46, 92, 0.5), 0 0 28px rgba(255, 46, 92, 0.25);
@@ -391,8 +431,8 @@
             letter-spacing: 0.8px;
         }
 
-        /* Dashboard & Separate Setup Video Page */
-        #dashboard, #setup-page {
+        /* Dashboard, Separate Setup Video Page & Separate Hologram Page */
+        #dashboard, #setup-page, #hologram-page {
             display: none;
         }
         .stats-grid {
@@ -625,6 +665,11 @@
             <button type="button" class="setup-video-btn" onclick="openSetupPage()">
                 Set up video ▼
             </button>
+
+            <!-- Separate Glowing HOLOGRAM Button -->
+            <button type="button" class="holo-btn" onclick="openHologramPage()">
+                HOLOGRAM ▼
+            </button>
         </div>
 
         <!-- Item 1: v3.jpg -->
@@ -691,6 +736,24 @@
         <button class="logout-btn" onclick="logout()">✦ Log out ✦</button>
     </div>
 
+    <!-- Separate Page for HOLOGRAM Only -->
+    <div id="hologram-page">
+        <div class="pack-card">
+            <div class="pack-media">
+                <img src="holo.png" alt="Hologram" onerror="this.parentElement.style.display='none'">
+            </div>
+            <div class="pack-info">
+                <div class="pack-top">
+                    <div class="pack-title">HOLOGRAM</div>
+                    <div class="pack-tag">HOLO.PNG</div>
+                </div>
+                <div class="pack-file">File: holograms .zip</div>
+                <a href="holograms%20.zip" download="holograms .zip" class="btn" style="margin-bottom: 12px;">Download</a>
+                <button type="button" class="btn" style="background: #1b1b22; box-shadow: none;" onclick="backToDashboard()">← Back to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Separate Page for Setup Video Only -->
     <div id="setup-page">
         <div class="card">
@@ -726,6 +789,7 @@
 
     function openSetupPage() {
         document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('hologram-page').style.display = 'none';
         document.getElementById('setup-page').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const video = document.getElementById('setupVideo');
@@ -734,10 +798,20 @@
         }
     }
 
+    function openHologramPage() {
+        const video = document.getElementById('setupVideo');
+        if (video) video.pause();
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('setup-page').style.display = 'none';
+        document.getElementById('hologram-page').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function backToDashboard() {
         const video = document.getElementById('setupVideo');
         if (video) video.pause();
         document.getElementById('setup-page').style.display = 'none';
+        document.getElementById('hologram-page').style.display = 'none';
         document.getElementById('dashboard').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -822,6 +896,7 @@
                     setTimeout(() => {
                         document.getElementById('login-section').style.display = 'none';
                         document.getElementById('setup-page').style.display = 'none';
+                        document.getElementById('hologram-page').style.display = 'none';
                         document.getElementById('dashboard').style.display = 'block';
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                     }, 600);
@@ -841,6 +916,7 @@
         const video = document.getElementById('setupVideo');
         if (video) video.pause();
         document.getElementById('setup-page').style.display = 'none';
+        document.getElementById('hologram-page').style.display = 'none';
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('login-section').style.display = 'block';
         document.getElementById('keyInput').value = '';
