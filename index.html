@@ -10,7 +10,7 @@
             --aqua-soft: rgba(0, 229, 255, 0.22);
             --red: #ff2e5c;
             --bg-dark: #060a10;
-            --card-bg: rgba(11, 18, 28, 0.86);
+            --card-bg: rgba(11, 18, 28, 0.84);
             --border-aqua: rgba(0, 229, 255, 0.28);
         }
 
@@ -33,6 +33,16 @@
             position: relative;
         }
 
+        /* Water Rain Canvas */
+        #rain-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
         /* Rotating Watery Background Orb */
         .bg-spinner-wrap {
             position: fixed;
@@ -41,45 +51,36 @@
             overflow: hidden;
             pointer-events: none;
             background:
-                radial-gradient(circle at 18% 15%, rgba(0, 229, 255, 0.14), transparent 42%),
-                radial-gradient(circle at 85% 80%, rgba(255, 46, 92, 0.12), transparent 45%),
-                linear-gradient(180deg, #050911 0%, #07111d 55%, #05080e 100%);
+                radial-gradient(circle at 18% 15%, rgba(0, 229, 255, 0.16), transparent 44%),
+                radial-gradient(circle at 85% 80%, rgba(0, 180, 216, 0.14), transparent 45%),
+                linear-gradient(180deg, #050911 0%, #071320 55%, #05080e 100%);
         }
 
         .rotating-ring {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 540px;
-            height: 540px;
-            margin-left: -270px;
-            margin-top: -270px;
+            width: 560px;
+            height: 560px;
+            margin-left: -280px;
+            margin-top: -280px;
             border-radius: 50%;
-            border: 2px dashed rgba(0, 229, 255, 0.18);
+            border: 2px dashed rgba(0, 229, 255, 0.24);
             box-shadow:
-                inset 0 0 60px rgba(0, 229, 255, 0.08),
-                0 0 70px rgba(0, 229, 255, 0.07);
-            animation: slowSpin 26s linear infinite;
+                inset 0 0 65px rgba(0, 229, 255, 0.1),
+                0 0 80px rgba(0, 229, 255, 0.08);
+            animation: slowSpin 24s linear infinite;
         }
 
         .rotating-ring::before {
             content: "";
             position: absolute;
-            inset: 38px;
+            inset: 42px;
             border-radius: 50%;
             border: 2px solid transparent;
-            border-top-color: rgba(0, 229, 255, 0.45);
-            border-right-color: rgba(255, 46, 92, 0.35);
-            animation: slowSpinReverse 15s linear infinite;
-        }
-
-        .water-glow {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background: radial-gradient(circle at 50% 35%, rgba(0, 229, 255, 0.08), transparent 65%);
-            animation: waterPulse 5s ease-in-out infinite;
+            border-top-color: rgba(0, 229, 255, 0.55);
+            border-right-color: rgba(0, 180, 216, 0.45);
+            animation: slowSpinReverse 14s linear infinite;
         }
 
         @keyframes slowSpin {
@@ -88,9 +89,25 @@
         @keyframes slowSpinReverse {
             to { transform: rotate(-360deg); }
         }
-        @keyframes waterPulse {
-            0%, 100% { opacity: 0.65; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.04); }
+
+        /* Small Mute / Unmute Button */
+        #audio-toggle-btn {
+            display: none;
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 950;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(7, 17, 29, 0.9);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            color: var(--aqua);
+            font-size: 15px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
         }
 
         /* Opening / Loading Spinner Screen */
@@ -247,6 +264,29 @@
             margin-bottom: 18px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         }
+        .top-mini-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .small-logout-link {
+            background: transparent;
+            border: 1px solid rgba(255, 46, 92, 0.45);
+            color: #ff7b97;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .small-logout-link:hover {
+            background: rgba(255, 46, 92, 0.16);
+            color: #ffffff;
+        }
+
         .card-header {
             display: flex;
             justify-content: space-between;
@@ -369,7 +409,7 @@
             box-shadow: 0 8px 26px rgba(0, 229, 255, 0.45);
         }
 
-        .setup-video-btn {
+        .secondary-action-btn {
             margin-top: 12px;
             width: 100%;
             padding: 13px 16px;
@@ -388,34 +428,9 @@
             gap: 8px;
             transition: transform 0.12s ease, box-shadow 0.2s ease;
         }
-        .setup-video-btn:hover {
+        .secondary-action-btn:hover {
             transform: scale(1.01);
             box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-        }
-
-        .tg-btn {
-            margin-top: 12px;
-            width: 100%;
-            padding: 13px 15px;
-            border-radius: 13px;
-            background: rgba(18, 34, 51, 0.9);
-            border: 1px solid #229ED9;
-            color: #4cc2ff;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
-            box-shadow: 0 0 15px rgba(34, 158, 217, 0.18);
-        }
-        .tg-btn:hover {
-            background: #172e46;
-            box-shadow: 0 0 20px rgba(34, 158, 217, 0.32);
         }
 
         .dev-box {
@@ -458,7 +473,7 @@
         }
 
         /* Views */
-        #dashboard, #hologram-page, #setup-page {
+        #dashboard, #hologram-page, #setup-page, #bundle-setup-page {
             display: none;
         }
 
@@ -471,22 +486,29 @@
         }
         .stat-box {
             background: rgba(5, 11, 18, 0.85);
-            border: 1px solid rgba(0, 229, 255, 0.22);
+            border: 1px solid rgba(0, 229, 255, 0.25);
             border-radius: 13px;
-            padding: 11px 12px;
+            padding: 12px;
         }
         .stat-label {
             font-size: 10px;
             color: #87a8bc;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
         .stat-val {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 800;
             color: var(--aqua);
             word-break: break-all;
+        }
+        .timer-big {
+            font-size: 20px;
+            font-weight: 900;
+            color: #7ef9ff;
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
         }
 
         .pack-card {
@@ -560,20 +582,12 @@
             outline: none;
         }
 
-        .logout-btn {
-            background: linear-gradient(90deg, #ff2e5c, #c9143e);
-            border: 1px solid #ff85a1;
-            color: #ffffff;
-            padding: 14px;
-            width: 100%;
-            border-radius: 14px;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            margin-top: 8px;
-            box-shadow: 0 0 18px rgba(255, 46, 92, 0.45);
+        .step-list {
+            margin: 12px 0 16px;
+            padding-left: 18px;
+            color: #c2dfef;
+            font-size: 13.5px;
+            line-height: 1.7;
         }
 
         /* YouTube-Style Bottom Navigation Bar */
@@ -630,11 +644,17 @@
 </head>
 <body>
 
-<!-- Rotating Watery Background -->
+<!-- Background Song (amar.mp3) -->
+<audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
+
+<!-- Small Mute / Unmute Button -->
+<button type="button" id="audio-toggle-btn" title="Mute / Unmute Music" onclick="toggleAudio()">🔊</button>
+
+<!-- Rotating Watery Background & Rain Canvas -->
 <div class="bg-spinner-wrap">
     <div class="rotating-ring"></div>
 </div>
-<div class="water-glow"></div>
+<canvas id="rain-canvas"></canvas>
 
 <!-- Spinning Splash Screen on Open -->
 <div id="loader-screen">
@@ -660,7 +680,7 @@
         </div>
     </div>
 
-    <!-- Login Section -->
+    <!-- Login Section (No Telegram Join button here) -->
     <div id="login-section" class="card">
         <div class="card-header">
             <div class="brand">
@@ -685,10 +705,6 @@
 
         <button class="btn" id="unlockBtn" onclick="verifyKey()">UNLOCK ↗</button>
 
-        <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="tg-btn">
-            ✈ Telegram Join
-        </a>
-
         <div class="dev-box">
             <span>Developer</span>
             <strong>@AmarRex10</strong>
@@ -705,7 +721,11 @@
     <!-- Home Tab (Dashboard) -->
     <div id="dashboard">
         <div class="card">
-            <div class="section-sub" style="margin-bottom: 6px;">— HOME</div>
+            <div class="top-mini-bar">
+                <div class="section-sub" style="margin-bottom: 0;">— HOME</div>
+                <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
+            </div>
+
             <div style="font-size: 14.5px; color: #dff6ff; line-height: 1.5;">
                 Welcome! Use the bottom bar to switch between Home, Bundle, Hologram, and Telegram.
             </div>
@@ -717,27 +737,26 @@
                 </div>
                 <div class="stat-box">
                     <div class="stat-label">2-DAY TIMER LEFT</div>
-                    <div class="stat-val" id="expiryDisplay">—</div>
+                    <div class="timer-big" id="expiryDisplay">—</div>
                 </div>
             </div>
-
-            <button type="button" class="setup-video-btn" onclick="openSetupPage()">
-                Set up video ▼
-            </button>
-
-            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="tg-btn">
-                ✈ Telegram Join
-            </a>
 
             <div class="dev-box">
                 <span>Developer</span>
                 <strong>@AmarRex10</strong>
             </div>
 
-            <button class="logout-btn" onclick="logout()">✦ Log out ✦</button>
+            <!-- Set up at the bottom, followed by Bundle Set up -->
+            <button type="button" class="secondary-action-btn" onclick="openSetupPage()">
+                Set up ▼
+            </button>
+
+            <button type="button" class="secondary-action-btn" onclick="openBundleSetupPage()">
+                Bundle Set up ▼
+            </button>
         </div>
 
-        <!-- Bundle Packs under Home too -->
+        <!-- Bundle Packs -->
         <div class="pack-card">
             <div class="pack-media">
                 <img src="v3.jpg" alt="Pack V3" onerror="this.parentElement.style.display='none'">
@@ -819,11 +838,11 @@
     <!-- Separate Setup Video Page -->
     <div id="setup-page">
         <div class="card">
-            <div class="pack-top">
-                <div class="section-sub" style="margin-bottom: 0;">— SETUP VIDEO PAGE</div>
-                <div class="pack-tag">SETUP.MP4</div>
+            <div class="top-mini-bar">
+                <div class="section-sub" style="margin-bottom: 0;">— SET UP</div>
+                <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
             </div>
-            <div class="main-heading" style="font-size: 20px; margin-top: 8px;">SETUP GUIDE</div>
+            <div class="main-heading" style="font-size: 20px; margin-top: 6px;">SET UP GUIDE</div>
             <p class="desc" style="margin-bottom: 8px;">Watch the setup video directly here.</p>
 
             <div class="video-wrapper">
@@ -834,6 +853,30 @@
             </div>
 
             <button type="button" class="btn" onclick="switchTab('home')">← Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Separate Bundle Set up Page -->
+    <div id="bundle-setup-page">
+        <div class="card">
+            <div class="top-mini-bar">
+                <div class="section-sub" style="margin-bottom: 0;">— BUNDLE SET UP</div>
+                <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
+            </div>
+            <div class="main-heading" style="font-size: 20px; margin-top: 6px;">BUNDLE SET UP STEPS</div>
+            <ol class="step-list">
+                <li>Download your selected VIP pack zip file (<code>com.dts.freefireth2.zip</code>, <code>th3.zip</code>, <code>th4.zip</code>, or <code>th5.zip</code>).</li>
+                <li>Open your file manager (such as MT Manager or ZArchiver) and extract the downloaded zip.</li>
+                <li>Place the extracted files in the required game folder carefully.</li>
+                <li>Open the game and check your bundle inside the lobby.</li>
+            </ol>
+
+            <div class="dev-box" style="margin-top: 0; margin-bottom: 14px;">
+                <span>Developer</span>
+                <strong>@AmarRex10</strong>
+            </div>
+
+            <button type="button" class="btn" onclick="switchTab('bundle')">Go to Bundle Packs →</button>
         </div>
     </div>
 </div>
@@ -862,6 +905,83 @@
 
 <script>
     let countdownInterval = null;
+    let isMuted = false;
+
+    /* Water Rain Animation */
+    (function initWaterRain() {
+        const canvas = document.getElementById('rain-canvas');
+        const ctx = canvas.getContext('2d');
+        let drops = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const count = Math.min(95, Math.floor(canvas.width / 5));
+            drops = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                len: 10 + Math.random() * 18,
+                speed: 3.5 + Math.random() * 5.5,
+                alpha: 0.16 + Math.random() * 0.34,
+                width: 1 + Math.random() * 1.1
+            }));
+        }
+
+        function drawRain() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const d of drops) {
+                const grad = ctx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
+                grad.addColorStop(0, 'rgba(0, 229, 255, 0)');
+                grad.addColorStop(1, `rgba(0, 229, 255, ${d.alpha})`);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = d.width;
+                ctx.beginPath();
+                ctx.moveTo(d.x, d.y);
+                ctx.lineTo(d.x, d.y + d.len);
+                ctx.stroke();
+
+                d.y += d.speed;
+                if (d.y > canvas.height) {
+                    d.y = -d.len;
+                    d.x = Math.random() * canvas.width;
+                }
+            }
+            requestAnimationFrame(drawRain);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        drawRain();
+    })();
+
+    function playBgMusic() {
+        const audio = document.getElementById('bgMusic');
+        const btn = document.getElementById('audio-toggle-btn');
+        if (!audio) return;
+        audio.muted = isMuted;
+        audio.play().catch(() => {});
+        if (btn) btn.style.display = 'flex';
+    }
+
+    function stopBgMusic() {
+        const audio = document.getElementById('bgMusic');
+        const btn = document.getElementById('audio-toggle-btn');
+        if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+        if (btn) btn.style.display = 'none';
+    }
+
+    function toggleAudio() {
+        const audio = document.getElementById('bgMusic');
+        const btn = document.getElementById('audio-toggle-btn');
+        if (!audio) return;
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+        if (!isMuted) audio.play().catch(() => {});
+        if (btn) btn.textContent = isMuted ? '🔇' : '🔊';
+    }
 
     window.addEventListener('load', () => {
         setTimeout(() => {
@@ -876,15 +996,21 @@
         if (activeBtn) activeBtn.classList.add('active');
     }
 
+    function hideAllMainViews() {
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('setup-page').style.display = 'none';
+        document.getElementById('hologram-page').style.display = 'none';
+        document.getElementById('bundle-setup-page').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'none';
+    }
+
     function switchTab(tabName) {
         const video = document.getElementById('setupVideo');
         if (video) video.pause();
 
-        document.getElementById('login-section').style.display = 'none';
-        document.getElementById('setup-page').style.display = 'none';
-        document.getElementById('hologram-page').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'none';
+        hideAllMainViews();
         document.getElementById('yt-bottom-nav').style.display = 'block';
+        playBgMusic();
 
         if (tabName === 'home') {
             document.getElementById('dashboard').style.display = 'block';
@@ -906,13 +1032,21 @@
     }
 
     function openSetupPage() {
-        document.getElementById('dashboard').style.display = 'none';
-        document.getElementById('hologram-page').style.display = 'none';
+        hideAllMainViews();
         document.getElementById('setup-page').style.display = 'block';
         document.querySelectorAll('.yt-nav-btn').forEach(btn => btn.classList.remove('active'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const video = document.getElementById('setupVideo');
         if (video) video.play().catch(() => {});
+    }
+
+    function openBundleSetupPage() {
+        const video = document.getElementById('setupVideo');
+        if (video) video.pause();
+        hideAllMainViews();
+        document.getElementById('bundle-setup-page').style.display = 'block';
+        setActiveNav('bundle');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function formatRemaining(msLeft) {
@@ -991,6 +1125,7 @@
                     statusMsg.className = "status-msg success";
                     document.getElementById('activeKeyDisplay').textContent = found.key;
                     startTwoDayCounter(endTime);
+                    playBgMusic();
 
                     setTimeout(() => {
                         switchTab('home');
@@ -1010,10 +1145,9 @@
         if (countdownInterval) clearInterval(countdownInterval);
         const video = document.getElementById('setupVideo');
         if (video) video.pause();
+        stopBgMusic();
         document.getElementById('yt-bottom-nav').style.display = 'none';
-        document.getElementById('setup-page').style.display = 'none';
-        document.getElementById('hologram-page').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'none';
+        hideAllMainViews();
         document.getElementById('login-section').style.display = 'block';
         document.getElementById('keyInput').value = '';
         document.getElementById('statusMsg').textContent = '';
