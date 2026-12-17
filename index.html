@@ -5,28 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>02 MODZ XP OFC — VIP</title>
     <style>
+        :root {
+            --aqua: #00e5ff;
+            --aqua-soft: rgba(0, 229, 255, 0.22);
+            --red: #ff2e5c;
+            --bg-dark: #060a10;
+            --card-bg: rgba(11, 18, 28, 0.86);
+            --border-aqua: rgba(0, 229, 255, 0.28);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         body {
-            background-color: #08080b;
+            background-color: var(--bg-dark);
             color: #ffffff;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 18px 14px 36px;
+            padding: 18px 14px 96px;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Rotating Watery Background Orb */
+        .bg-spinner-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 15%, rgba(0, 229, 255, 0.14), transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(255, 46, 92, 0.12), transparent 45%),
+                linear-gradient(180deg, #050911 0%, #07111d 55%, #05080e 100%);
+        }
+
+        .rotating-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 540px;
+            height: 540px;
+            margin-left: -270px;
+            margin-top: -270px;
+            border-radius: 50%;
+            border: 2px dashed rgba(0, 229, 255, 0.18);
+            box-shadow:
+                inset 0 0 60px rgba(0, 229, 255, 0.08),
+                0 0 70px rgba(0, 229, 255, 0.07);
+            animation: slowSpin 26s linear infinite;
+        }
+
+        .rotating-ring::before {
+            content: "";
+            position: absolute;
+            inset: 38px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: rgba(0, 229, 255, 0.45);
+            border-right-color: rgba(255, 46, 92, 0.35);
+            animation: slowSpinReverse 15s linear infinite;
+        }
+
+        .water-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 35%, rgba(0, 229, 255, 0.08), transparent 65%);
+            animation: waterPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes slowSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes slowSpinReverse {
+            to { transform: rotate(-360deg); }
+        }
+        @keyframes waterPulse {
+            0%, 100% { opacity: 0.65; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
         }
 
         /* Opening / Loading Spinner Screen */
         #loader-screen {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, #1b080e 0%, #07070a 75%);
+            background: radial-gradient(circle at center, #082230 0%, #05080d 78%);
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -42,11 +113,11 @@
             width: 78px;
             height: 78px;
             border-radius: 50%;
-            border: 4px solid rgba(255, 46, 92, 0.15);
-            border-top-color: #ff2e5c;
-            border-right-color: #ff7593;
+            border: 4px solid rgba(0, 229, 255, 0.16);
+            border-top-color: var(--aqua);
+            border-right-color: var(--red);
             animation: spin360 0.85s linear infinite;
-            box-shadow: 0 0 25px rgba(255, 46, 92, 0.45);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
             margin-bottom: 18px;
         }
         .loader-brand {
@@ -57,12 +128,12 @@
             margin-bottom: 6px;
         }
         .loader-brand span {
-            color: #ff2e5c;
+            color: var(--aqua);
         }
         .loader-sub {
             font-size: 11px;
             letter-spacing: 2px;
-            color: #9898a8;
+            color: #96b4c4;
             text-transform: uppercase;
             animation: pulseText 1.2s ease-in-out infinite;
         }
@@ -77,7 +148,7 @@
         .container {
             width: 100%;
             max-width: 440px;
-            animation: fadeInUp 0.55s ease;
+            animation: fadeInUp 0.5s ease;
         }
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(14px); }
@@ -89,22 +160,22 @@
             position: relative;
             border-radius: 20px;
             overflow: hidden;
-            border: 1px solid #2e141c;
+            border: 1px solid var(--border-aqua);
             margin-bottom: 18px;
-            background: #12070a;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            background: #08131d;
+            box-shadow: 0 12px 32px rgba(0, 229, 255, 0.12);
         }
         .banner-img {
             width: 100%;
-            height: 210px;
+            height: 200px;
             object-fit: cover;
-            filter: brightness(0.52) contrast(1.18);
+            filter: brightness(0.5) contrast(1.18);
             display: block;
         }
         .banner-overlay {
             position: absolute;
             inset: 0 0 40px 0;
-            background: linear-gradient(to top, rgba(8,8,11,0.97) 5%, rgba(190,22,58,0.28) 100%);
+            background: linear-gradient(to top, rgba(6, 12, 20, 0.96) 5%, rgba(0, 229, 255, 0.16) 100%);
             padding: 18px 20px;
             display: flex;
             flex-direction: column;
@@ -112,17 +183,17 @@
         }
         .badge {
             align-self: flex-end;
-            background: rgba(15, 15, 22, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(8, 22, 34, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.35);
             padding: 5px 12px;
             border-radius: 999px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.8px;
-            color: #e6e6f0;
+            color: #9ef6ff;
         }
         .section-sub {
-            color: #ff2e5c;
+            color: var(--aqua);
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 1.4px;
@@ -130,35 +201,35 @@
             text-transform: uppercase;
         }
         .banner-title {
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 900;
             line-height: 1.08;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
         .banner-title span {
-            color: #ff2e5c;
+            color: var(--aqua);
         }
         .banner-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 11px 20px;
-            background: #101016;
-            border-top: 1px solid #23232e;
+            background: rgba(8, 15, 24, 0.95);
+            border-top: 1px solid rgba(0, 229, 255, 0.16);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1px;
-            color: #9090a0;
+            color: #93b3c4;
         }
         .online-dot {
             display: inline-block;
             width: 7px;
             height: 7px;
-            background: #ff2e5c;
+            background: var(--aqua);
             border-radius: 50%;
             margin-right: 6px;
-            box-shadow: 0 0 10px #ff2e5c;
+            box-shadow: 0 0 10px var(--aqua);
             animation: dotBlink 1.5s infinite;
         }
         @keyframes dotBlink {
@@ -168,18 +239,19 @@
 
         /* Cards */
         .card {
-            background: #111117;
-            border: 1px solid #242430;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-aqua);
             border-radius: 20px;
-            padding: 22px 20px;
+            padding: 20px;
             margin-bottom: 18px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         }
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .brand {
             display: flex;
@@ -191,8 +263,8 @@
             height: 46px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid #ff2e5c;
-            box-shadow: 0 0 12px rgba(255, 46, 92, 0.35);
+            border: 2px solid var(--aqua);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
         }
         .brand-text h3 {
             font-size: 16px;
@@ -201,7 +273,7 @@
         }
         .brand-text p {
             font-size: 11px;
-            color: #8e8e9e;
+            color: #8fb0c2;
             letter-spacing: 0.7px;
             margin-top: 2px;
         }
@@ -210,15 +282,15 @@
             font-weight: 800;
             padding: 6px 11px;
             border-radius: 999px;
-            border: 1px solid #421824;
-            background: #1d0d13;
-            color: #ff6b8b;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--aqua);
             letter-spacing: 1px;
             display: flex;
             align-items: center;
         }
         .main-heading {
-            font-size: 24px;
+            font-size: 23px;
             font-weight: 900;
             margin-bottom: 10px;
             line-height: 1.15;
@@ -226,14 +298,14 @@
         }
         .desc {
             font-size: 13.5px;
-            color: #a4a4b4;
+            color: #a7c1d1;
             line-height: 1.55;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .label {
             font-size: 11px;
             font-weight: 700;
-            color: #9090a0;
+            color: #8fb0c2;
             letter-spacing: 1px;
             margin-bottom: 8px;
             display: block;
@@ -246,8 +318,8 @@
         .input-group input {
             width: 100%;
             padding: 15px 15px 15px 46px;
-            background: #08080c;
-            border: 1px solid #2a2a38;
+            background: rgba(5, 11, 18, 0.9);
+            border: 1px solid rgba(0, 229, 255, 0.25);
             border-radius: 13px;
             color: #ffffff;
             font-size: 15px;
@@ -257,28 +329,28 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         .input-group input:focus {
-            border-color: #ff2e5c;
-            box-shadow: 0 0 0 3px rgba(255, 46, 92, 0.18);
+            border-color: var(--aqua);
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18);
         }
         .key-icon {
             position: absolute;
             left: 15px;
             top: 50%;
             transform: translateY(-50%);
-            color: #ff2e5c;
+            color: var(--aqua);
             font-size: 18px;
         }
 
         .btn {
             width: 100%;
-            padding: 15px;
+            padding: 14px;
             border: none;
             border-radius: 13px;
-            background: linear-gradient(90deg, #ff2e5c, #c9143e);
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
+            background: linear-gradient(90deg, #00b4d8, #00e5ff);
+            color: #041018;
+            font-size: 14.5px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
             cursor: pointer;
             transition: opacity 0.2s, transform 0.12s, box-shadow 0.2s;
             text-transform: uppercase;
@@ -287,27 +359,25 @@
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            box-shadow: 0 6px 20px rgba(255, 46, 92, 0.3);
+            box-shadow: 0 6px 22px rgba(0, 229, 255, 0.28);
         }
         .btn:active {
             transform: scale(0.97);
         }
         .btn:hover {
-            opacity: 0.95;
-            box-shadow: 0 8px 24px rgba(255, 46, 92, 0.45);
+            opacity: 0.96;
+            box-shadow: 0 8px 26px rgba(0, 229, 255, 0.45);
         }
 
-        /* Glowing Separate Set up video Button with Down Arrow */
         .setup-video-btn {
             margin-top: 12px;
             width: 100%;
-            padding: 14px 16px;
+            padding: 13px 16px;
             border-radius: 13px;
-            background: linear-gradient(90deg, #2a0c15, #471122, #2a0c15);
-            background-size: 200% 200%;
-            border: 1px solid #ff4d73;
-            color: #ff85a1;
-            font-size: 14px;
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.14), rgba(0, 150, 199, 0.24));
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            color: #a8f8ff;
+            font-size: 13.5px;
             font-weight: 800;
             letter-spacing: 0.8px;
             text-transform: uppercase;
@@ -316,73 +386,19 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 0 16px rgba(255, 46, 92, 0.55), 0 0 32px rgba(255, 46, 92, 0.28);
-            animation: setupGlow 1.9s ease-in-out infinite, gradientShift 3.2s ease infinite;
-            transition: transform 0.12s ease;
+            transition: transform 0.12s ease, box-shadow 0.2s ease;
         }
         .setup-video-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 24px rgba(255, 46, 92, 0.88), 0 0 45px rgba(255, 46, 92, 0.48);
-        }
-        .setup-video-btn:active {
-            transform: scale(0.97);
+            transform: scale(1.01);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
         }
 
-        /* Glowing Separate HOLOGRAM Button */
-        .holo-btn {
-            margin-top: 12px;
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 13px;
-            background: linear-gradient(90deg, #1b0c2e, #36124d, #1b0c2e);
-            background-size: 200% 200%;
-            border: 1px solid #c259ff;
-            color: #e0aaff;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 0 16px rgba(194, 89, 255, 0.55), 0 0 32px rgba(194, 89, 255, 0.28);
-            animation: holoGlow 1.9s ease-in-out infinite, gradientShift 3.2s ease infinite;
-            transition: transform 0.12s ease;
-        }
-        .holo-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 24px rgba(194, 89, 255, 0.88), 0 0 45px rgba(194, 89, 255, 0.48);
-        }
-        .holo-btn:active {
-            transform: scale(0.97);
-        }
-        @keyframes holoGlow {
-            0%, 100% {
-                box-shadow: 0 0 14px rgba(194, 89, 255, 0.5), 0 0 28px rgba(194, 89, 255, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 24px rgba(194, 89, 255, 0.9), 0 0 44px rgba(194, 89, 255, 0.5);
-            }
-        }
-
-        @keyframes setupGlow {
-            0%, 100% {
-                box-shadow: 0 0 14px rgba(255, 46, 92, 0.5), 0 0 28px rgba(255, 46, 92, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 24px rgba(255, 46, 92, 0.9), 0 0 44px rgba(255, 46, 92, 0.5);
-            }
-        }
-
-        /* Telegram Join Button */
         .tg-btn {
             margin-top: 12px;
             width: 100%;
             padding: 13px 15px;
             border-radius: 13px;
-            background: #122233;
+            background: rgba(18, 34, 51, 0.9);
             border: 1px solid #229ED9;
             color: #4cc2ff;
             font-size: 14px;
@@ -401,8 +417,22 @@
             background: #172e46;
             box-shadow: 0 0 20px rgba(34, 158, 217, 0.32);
         }
-        .tg-btn:active {
-            transform: scale(0.97);
+
+        .dev-box {
+            margin-top: 14px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: rgba(0, 229, 255, 0.07);
+            border: 1px dashed rgba(0, 229, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: #bceeff;
+        }
+        .dev-box strong {
+            color: var(--aqua);
+            letter-spacing: 0.4px;
         }
 
         .status-msg {
@@ -412,29 +442,26 @@
             text-align: center;
             min-height: 18px;
         }
-        .error {
-            color: #ff4d6d;
-        }
-        .success {
-            color: #2ecc71;
-        }
+        .error { color: #ff4d6d; }
+        .success { color: #2ecc71; }
 
         .footer-checks {
             display: flex;
             justify-content: space-between;
-            margin-top: 18px;
-            padding-top: 14px;
-            border-top: 1px solid #20202b;
+            margin-top: 16px;
+            padding-top: 13px;
+            border-top: 1px solid rgba(0, 229, 255, 0.14);
             font-size: 10px;
             font-weight: 700;
-            color: #7c7c8e;
+            color: #7ea3b8;
             letter-spacing: 0.8px;
         }
 
-        /* Dashboard, Separate Setup Video Page & Separate Hologram Page */
-        #dashboard, #setup-page, #hologram-page {
+        /* Views */
+        #dashboard, #hologram-page, #setup-page {
             display: none;
         }
+
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -443,14 +470,14 @@
             margin-bottom: 14px;
         }
         .stat-box {
-            background: #0c0c11;
-            border: 1px solid #23232f;
+            background: rgba(5, 11, 18, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.22);
             border-radius: 13px;
             padding: 11px 12px;
         }
         .stat-label {
             font-size: 10px;
-            color: #88889a;
+            color: #87a8bc;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             margin-bottom: 4px;
@@ -458,45 +485,31 @@
         .stat-val {
             font-size: 13px;
             font-weight: 800;
-            color: #ff5c7f;
+            color: var(--aqua);
             word-break: break-all;
-        }
-
-        .video-wrapper {
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid #2e141c;
-            background: #000000;
-            margin-top: 12px;
-            margin-bottom: 14px;
-        }
-        .video-wrapper video {
-            width: 100%;
-            display: block;
-            max-height: 440px;
-            outline: none;
         }
 
         .pack-card {
             display: flex;
             flex-direction: column;
-            background: #111117;
-            border: 1px solid #242430;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-aqua);
             border-radius: 18px;
             overflow: hidden;
             margin-bottom: 18px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
             transition: transform 0.2s, border-color 0.2s;
         }
         .pack-card:hover {
-            border-color: #3d1925;
+            border-color: var(--aqua);
             transform: translateY(-2px);
         }
         .pack-media {
             order: 1;
             width: 100%;
-            background: #0c0c11;
-            border-bottom: 1px solid #242430;
+            background: rgba(5, 11, 18, 0.9);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.18);
         }
         .pack-media img {
             width: 100%;
@@ -522,21 +535,33 @@
             font-weight: 800;
             padding: 3px 9px;
             border-radius: 999px;
-            background: rgba(255, 46, 92, 0.15);
-            color: #ff5c7f;
-            border: 1px solid rgba(255, 46, 92, 0.35);
+            background: rgba(0, 229, 255, 0.14);
+            color: var(--aqua);
+            border: 1px solid rgba(0, 229, 255, 0.35);
         }
         .pack-file {
             font-size: 12px;
-            color: #8e8e9e;
+            color: #93b4c7;
             margin-bottom: 14px;
         }
 
-        /* Glowing Animated Log out Button */
+        .video-wrapper {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-aqua);
+            background: #000000;
+            margin-top: 12px;
+            margin-bottom: 14px;
+        }
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            max-height: 440px;
+            outline: none;
+        }
+
         .logout-btn {
-            position: relative;
-            background: linear-gradient(90deg, #ff2e5c, #ff5c7f, #c9143e);
-            background-size: 200% 200%;
+            background: linear-gradient(90deg, #ff2e5c, #c9143e);
             border: 1px solid #ff85a1;
             color: #ffffff;
             padding: 14px;
@@ -547,40 +572,75 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
-            margin-top: 12px;
-            box-shadow: 0 0 18px rgba(255, 46, 92, 0.65), 0 0 35px rgba(255, 46, 92, 0.35);
-            animation: glowPulse 1.8s ease-in-out infinite, gradientShift 3s ease infinite;
-            transition: transform 0.15s ease;
+            margin-top: 8px;
+            box-shadow: 0 0 18px rgba(255, 46, 92, 0.45);
         }
-        .logout-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 24px rgba(255, 46, 92, 0.9), 0 0 45px rgba(255, 46, 92, 0.5);
+
+        /* YouTube-Style Bottom Navigation Bar */
+        #yt-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            background: rgba(6, 12, 20, 0.96);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid rgba(0, 229, 255, 0.25);
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.65);
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
         }
-        .logout-btn:active {
-            transform: scale(0.97);
+        .yt-nav-inner {
+            max-width: 440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
         }
-        @keyframes glowPulse {
-            0%, 100% {
-                box-shadow: 0 0 14px rgba(255, 46, 92, 0.55), 0 0 28px rgba(255, 46, 92, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 24px rgba(255, 46, 92, 0.95), 0 0 48px rgba(255, 46, 92, 0.55);
-            }
+        .yt-nav-btn, .yt-nav-link {
+            background: transparent;
+            border: none;
+            color: #82a3b8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 4px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            transition: color 0.18s, background 0.18s;
         }
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        .yt-nav-icon {
+            font-size: 17px;
+            line-height: 1;
+        }
+        .yt-nav-btn.active {
+            color: var(--aqua);
+            background: rgba(0, 229, 255, 0.12);
+        }
+        .yt-nav-link {
+            color: #4cc2ff;
         }
     </style>
 </head>
 <body>
 
+<!-- Rotating Watery Background -->
+<div class="bg-spinner-wrap">
+    <div class="rotating-ring"></div>
+</div>
+<div class="water-glow"></div>
+
 <!-- Spinning Splash Screen on Open -->
 <div id="loader-screen">
     <div class="spinner-ring"></div>
     <div class="loader-brand">02 MODZ <span>XP OFC</span></div>
-    <div class="loader-sub">LOADING SECURE SYSTEM...</div>
+    <div class="loader-sub">LOADING WATER SYSTEM...</div>
 </div>
 
 <div class="container">
@@ -595,7 +655,7 @@
             </div>
         </div>
         <div class="banner-footer">
-            <span>SECURE ACCESS NODE</span>
+            <span>DEVELOPER : @AMARREX10</span>
             <span><span class="online-dot"></span>ONLINE</span>
         </div>
     </div>
@@ -615,7 +675,7 @@
 
         <div class="section-sub">— PREMIUM ACCESS CONTROL</div>
         <div class="main-heading">02 MODZ XP<br>OFC PREMIUM</div>
-        <p class="desc">Enter your license key to unlock the control deck. Stay focused and join our Telegram channel for updates.</p>
+        <p class="desc">Enter your license key to unlock Home, Bundle, and Hologram tabs.</p>
 
         <label class="label" for="keyInput">LICENSE KEY</label>
         <div class="input-group">
@@ -625,10 +685,14 @@
 
         <button class="btn" id="unlockBtn" onclick="verifyKey()">UNLOCK ↗</button>
 
-        <!-- Telegram Join Button -->
         <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="tg-btn">
-            ✈ Join Channel
+            ✈ Telegram Join
         </a>
+
+        <div class="dev-box">
+            <span>Developer</span>
+            <strong>@AmarRex10</strong>
+        </div>
 
         <div id="statusMsg" class="status-msg"></div>
 
@@ -638,12 +702,12 @@
         </div>
     </div>
 
-    <!-- Dashboard Section (Hidden until unlocked) -->
+    <!-- Home Tab (Dashboard) -->
     <div id="dashboard">
-        <div class="card" style="padding: 18px 20px;">
-            <div class="section-sub" style="margin-bottom: 6px;">— ACCESS GRANTED</div>
-            <div style="font-size: 14.5px; color: #dcdce6; line-height: 1.5;">
-                Welcome! Download your file below.
+        <div class="card">
+            <div class="section-sub" style="margin-bottom: 6px;">— HOME</div>
+            <div style="font-size: 14.5px; color: #dff6ff; line-height: 1.5;">
+                Welcome! Use the bottom bar to switch between Home, Bundle, Hologram, and Telegram.
             </div>
 
             <div class="stats-grid">
@@ -657,22 +721,23 @@
                 </div>
             </div>
 
-            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="tg-btn" style="margin-top: 0;">
-                ✈ Join Channel
-            </a>
-
-            <!-- Separate Glowing Set up video Button with Down Symbol -->
             <button type="button" class="setup-video-btn" onclick="openSetupPage()">
                 Set up video ▼
             </button>
 
-            <!-- Separate Glowing HOLOGRAM Button -->
-            <button type="button" class="holo-btn" onclick="openHologramPage()">
-                HOLOGRAM ▼
-            </button>
+            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="tg-btn">
+                ✈ Telegram Join
+            </a>
+
+            <div class="dev-box">
+                <span>Developer</span>
+                <strong>@AmarRex10</strong>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">✦ Log out ✦</button>
         </div>
 
-        <!-- Item 1: v3.jpg -->
+        <!-- Bundle Packs under Home too -->
         <div class="pack-card">
             <div class="pack-media">
                 <img src="v3.jpg" alt="Pack V3" onerror="this.parentElement.style.display='none'">
@@ -687,7 +752,6 @@
             </div>
         </div>
 
-        <!-- Item 2: v2.jpg -->
         <div class="pack-card">
             <div class="pack-media">
                 <img src="v2.jpg" alt="Pack V2" onerror="this.parentElement.style.display='none'">
@@ -702,7 +766,6 @@
             </div>
         </div>
 
-        <!-- Item 3: p2.jpg -->
         <div class="pack-card">
             <div class="pack-media">
                 <img src="p2.jpg" alt="Pack P2" onerror="this.parentElement.style.display='none'">
@@ -717,7 +780,6 @@
             </div>
         </div>
 
-        <!-- Item 4: p1.jpg -->
         <div class="pack-card">
             <div class="pack-media">
                 <img src="p1.jpg" alt="Pack P1" onerror="this.parentElement.style.display='none'">
@@ -731,12 +793,9 @@
                 <a href="com.dts.freefireth5.zip" download="com.dts.freefireth5.zip" class="btn">Download</a>
             </div>
         </div>
-
-        <!-- Glowing Log out Button -->
-        <button class="logout-btn" onclick="logout()">✦ Log out ✦</button>
     </div>
 
-    <!-- Separate Page for HOLOGRAM Only -->
+    <!-- Separate Hologram Tab -->
     <div id="hologram-page">
         <div class="pack-card">
             <div class="pack-media">
@@ -748,13 +807,16 @@
                     <div class="pack-tag">HOLO.PNG</div>
                 </div>
                 <div class="pack-file">File: holograms .zip</div>
-                <a href="holograms%20.zip" download="holograms .zip" class="btn" style="margin-bottom: 12px;">Download</a>
-                <button type="button" class="btn" style="background: #1b1b22; box-shadow: none;" onclick="backToDashboard()">← Back to Dashboard</button>
+                <a href="holograms%20.zip" download="holograms .zip" class="btn">Download</a>
+                <div class="dev-box">
+                    <span>Developer</span>
+                    <strong>@AmarRex10</strong>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Separate Page for Setup Video Only -->
+    <!-- Separate Setup Video Page -->
     <div id="setup-page">
         <div class="card">
             <div class="pack-top">
@@ -771,15 +833,36 @@
                 </video>
             </div>
 
-            <button type="button" class="btn" onclick="backToDashboard()">← Back to Dashboard</button>
+            <button type="button" class="btn" onclick="switchTab('home')">← Back to Home</button>
         </div>
     </div>
 </div>
 
+<!-- YouTube-Style Bottom Navigation Bar -->
+<nav id="yt-bottom-nav" aria-label="Bottom Navigation">
+    <div class="yt-nav-inner">
+        <button type="button" class="yt-nav-btn active" id="nav-home" onclick="switchTab('home')">
+            <span class="yt-nav-icon">🏠</span>
+            <span>Home</span>
+        </button>
+        <button type="button" class="yt-nav-btn" id="nav-bundle" onclick="switchTab('bundle')">
+            <span class="yt-nav-icon">📦</span>
+            <span>Bundle</span>
+        </button>
+        <button type="button" class="yt-nav-btn" id="nav-hologram" onclick="switchTab('hologram')">
+            <span class="yt-nav-icon">🔮</span>
+            <span>Hologram</span>
+        </button>
+        <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="yt-nav-link">
+            <span class="yt-nav-icon">✈</span>
+            <span>Telegram</span>
+        </a>
+    </div>
+</nav>
+
 <script>
     let countdownInterval = null;
 
-    // Hide spinning loader shortly after page opens
     window.addEventListener('load', () => {
         setTimeout(() => {
             const loader = document.getElementById('loader-screen');
@@ -787,33 +870,49 @@
         }, 700);
     });
 
+    function setActiveNav(tabName) {
+        document.querySelectorAll('.yt-nav-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById('nav-' + tabName);
+        if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function switchTab(tabName) {
+        const video = document.getElementById('setupVideo');
+        if (video) video.pause();
+
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('setup-page').style.display = 'none';
+        document.getElementById('hologram-page').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('yt-bottom-nav').style.display = 'block';
+
+        if (tabName === 'home') {
+            document.getElementById('dashboard').style.display = 'block';
+            setActiveNav('home');
+        } else if (tabName === 'bundle') {
+            document.getElementById('dashboard').style.display = 'block';
+            setActiveNav('bundle');
+            setTimeout(() => {
+                const cards = document.querySelectorAll('#dashboard .pack-card');
+                if (cards[0]) cards[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+            return;
+        } else if (tabName === 'hologram') {
+            document.getElementById('hologram-page').style.display = 'block';
+            setActiveNav('hologram');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function openSetupPage() {
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('hologram-page').style.display = 'none';
         document.getElementById('setup-page').style.display = 'block';
+        document.querySelectorAll('.yt-nav-btn').forEach(btn => btn.classList.remove('active'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const video = document.getElementById('setupVideo');
-        if (video) {
-            video.play().catch(() => {});
-        }
-    }
-
-    function openHologramPage() {
-        const video = document.getElementById('setupVideo');
-        if (video) video.pause();
-        document.getElementById('dashboard').style.display = 'none';
-        document.getElementById('setup-page').style.display = 'none';
-        document.getElementById('hologram-page').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function backToDashboard() {
-        const video = document.getElementById('setupVideo');
-        if (video) video.pause();
-        document.getElementById('setup-page').style.display = 'none';
-        document.getElementById('hologram-page').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (video) video.play().catch(() => {});
     }
 
     function formatRemaining(msLeft) {
@@ -894,11 +993,7 @@
                     startTwoDayCounter(endTime);
 
                     setTimeout(() => {
-                        document.getElementById('login-section').style.display = 'none';
-                        document.getElementById('setup-page').style.display = 'none';
-                        document.getElementById('hologram-page').style.display = 'none';
-                        document.getElementById('dashboard').style.display = 'block';
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        switchTab('home');
                     }, 600);
                 }
             }
@@ -915,6 +1010,7 @@
         if (countdownInterval) clearInterval(countdownInterval);
         const video = document.getElementById('setupVideo');
         if (video) video.pause();
+        document.getElementById('yt-bottom-nav').style.display = 'none';
         document.getElementById('setup-page').style.display = 'none';
         document.getElementById('hologram-page').style.display = 'none';
         document.getElementById('dashboard').style.display = 'none';
