@@ -9,13 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #070506;
-      --bg-card: #110b0d;
-      --bg-input: #0b0708;
+      --bg-base: #000000;
+      --bg-card: #050506;
+      --bg-input: #030304;
       --crimson: #e11d48;
       --crimson-bright: #fb7185;
-      --border-subtle: rgba(225, 29, 72, 0.18);
-      --border-active: rgba(225, 29, 72, 0.65);
+      --border-subtle: rgba(225, 29, 72, 0.2);
+      --border-active: rgba(225, 29, 72, 0.7);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -31,10 +31,10 @@
     html, body {
       width: 100%;
       min-height: 100vh;
-      background-color: var(--bg-base);
+      background-color: #000000;
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.16) 0%, transparent 55%),
-        radial-gradient(circle at 85% 90%, rgba(159, 18, 57, 0.12) 0%, transparent 50%);
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.12) 0%, transparent 52%),
+        radial-gradient(circle at 85% 95%, rgba(159, 18, 57, 0.08) 0%, transparent 48%);
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
@@ -56,7 +56,7 @@
     .loader-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(7, 5, 6, 0.94);
+      background: rgba(0, 0, 0, 0.96);
       backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
@@ -108,11 +108,11 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(22, 13, 16, 0.96) 0%, rgba(13, 8, 10, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(10, 10, 12, 0.98) 0%, rgba(3, 3, 4, 0.99) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.03);
       position: relative;
       overflow: hidden;
     }
@@ -127,7 +127,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      background: rgba(225, 29, 72, 0.08);
+      background: rgba(0, 0, 0, 0.75);
       border: 1px solid var(--border-subtle);
       color: #cbd5e1;
     }
@@ -175,17 +175,17 @@
 
     .hero-card {
       padding: 0;
-      background: #0d0709;
+      background: #000000;
     }
 
     .hero-banner {
       position: relative;
       padding: 18px;
       background: 
-        linear-gradient(180deg, rgba(10, 6, 8, 0.45) 0%, rgba(13, 7, 9, 0.92) 72%, #0d0709 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.94) 74%, #000000 100%),
         url('./ic_launcher_round.png') center / cover no-repeat,
-        repeating-linear-gradient(45deg, rgba(225, 29, 72, 0.04) 0px, rgba(225, 29, 72, 0.04) 2px, transparent 2px, transparent 10px),
-        radial-gradient(circle at 75% 25%, rgba(225, 29, 72, 0.25), transparent 60%);
+        repeating-linear-gradient(45deg, rgba(225, 29, 72, 0.03) 0px, rgba(225, 29, 72, 0.03) 2px, transparent 2px, transparent 10px),
+        radial-gradient(circle at 75% 25%, rgba(225, 29, 72, 0.2), transparent 60%);
     }
 
     .hero-top {
@@ -233,6 +233,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 18px;
+      background: #000000;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 10px;
       letter-spacing: 0.12em;
@@ -311,7 +312,7 @@
     }
 
     .key-box-wrapper {
-      background: rgba(10, 6, 7, 0.85);
+      background: #020203;
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 10px;
@@ -475,7 +476,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 14px;
-      background: rgba(17, 11, 13, 0.92);
+      background: #040405;
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
     }
@@ -600,7 +601,7 @@
     }
 
     .terminal-card {
-      background: #080405;
+      background: #000000;
       border: 1px solid rgba(225, 29, 72, 0.32);
       border-radius: 12px;
       overflow: hidden;
@@ -608,7 +609,7 @@
     }
 
     .terminal-bar {
-      background: rgba(225, 29, 72, 0.1);
+      background: rgba(225, 29, 72, 0.09);
       padding: 8px 12px;
       display: flex;
       justify-content: space-between;
@@ -666,7 +667,7 @@
     .terminal-banner {
       padding: 10px;
       text-align: center;
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.08), rgba(225, 29, 72, 0.22), rgba(225, 29, 72, 0.08));
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.06), rgba(225, 29, 72, 0.2), rgba(225, 29, 72, 0.06));
       border-top: 1px solid rgba(225, 29, 72, 0.25);
       font-family: 'Chakra Petch', sans-serif;
       font-size: 13px;
@@ -694,8 +695,8 @@
     }
 
     .server-card {
-      background: linear-gradient(180deg, rgba(22, 13, 16, 0.92) 0%, rgba(12, 7, 9, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(180deg, rgba(12, 12, 14, 0.96) 0%, rgba(3, 3, 4, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
       padding: 16px;
       cursor: pointer;
@@ -703,7 +704,7 @@
     }
 
     .server-card.is-selected {
-      background: linear-gradient(180deg, rgba(225, 29, 72, 0.1) 0%, rgba(12, 7, 9, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.09) 0%, rgba(2, 2, 3, 0.99) 100%);
       border: 1.5px solid var(--crimson);
       box-shadow: 0 0 24px rgba(225, 29, 72, 0.14);
     }
@@ -824,14 +825,14 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: #180c10;
+      background: #09090b;
       border: 1px solid var(--crimson);
       color: #fff;
       padding: 11px 18px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 500;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
       z-index: 999;
       opacity: 0;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -983,12 +984,12 @@
 
         <div class="info-field">
           <div class="info-field-label">ACTIVE LICENSE</div>
-          <div id="activeKeyDisplay" class="info-field-val">02-MODZ-XP-V1</div>
+          <div id="activeKeyDisplay" class="info-field-val">---</div>
         </div>
 
         <div class="info-field timer-box">
           <div class="info-field-label">EXPIRES IN</div>
-          <div id="countdownDisplay" class="timer-val">23:59:59</div>
+          <div id="countdownDisplay" class="timer-val">00:00:00</div>
         </div>
 
         <div class="info-field">
@@ -1090,7 +1091,7 @@
   <div id="toast" class="toast">Session validated!</div>
 
   <script>
-    // በ GitHub repo ውስጥ ያለው keys.json ፋይል
+    // ቁልፎች በሙሉ በ ./keys.json ውስጥ ብቻ ይተዳደራሉ (በኮዱ ውስጥ ቁልፍ የለም)
     const KEYS_URL = "./keys.json";
 
     const SERVER_URIS = {
