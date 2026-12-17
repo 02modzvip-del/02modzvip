@@ -682,11 +682,11 @@
 
         <div class="footer-checks">
             <span>● LIVE KEY VALIDATION</span>
-            <span>● 2-DAY KEY COUNTER</span>
+            <span>● VIP ACCESS ACTIVE</span>
         </div>
     </div>
 
-    <!-- Home Tab (Dashboard - No Setup Video button in front) -->
+    <!-- Home & Bundle Tab -->
     <div id="dashboard">
         <div class="card">
             <div class="top-mini-bar">
@@ -771,9 +771,26 @@
                 <a href="com.dts.freefireth5.zip" download="com.dts.freefireth5.zip" class="btn">Download</a>
             </div>
         </div>
+
+        <!-- Separate Setup Video Card under Bundle -->
+        <div class="card">
+            <div class="top-mini-bar">
+                <div class="section-sub" style="margin-bottom: 0;">— SET UP VID BUNDEL</div>
+                <div class="pack-tag">SETUP.MP4</div>
+            </div>
+            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">SET UP VID BUNDEL</div>
+            <p class="desc" style="margin-bottom: 8px;">Watch the bundle setup video here.</p>
+
+            <div class="video-wrapper">
+                <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
+                    <source src="setup.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
+            </div>
+        </div>
     </div>
 
-    <!-- Separate Hologram Tab with Set up vid bundel -->
+    <!-- Separate Hologram Tab (Video removed from here) -->
     <div id="hologram-page">
         <div class="pack-card">
             <div class="pack-media">
@@ -786,27 +803,10 @@
                 </div>
                 <div class="pack-file">File: holograms .zip</div>
                 <a href="holograms%20.zip" download="holograms .zip" class="btn">Download</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— SET UP VID BUNDEL</div>
-                <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
-            </div>
-            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">SET UP VID BUNDEL</div>
-            <p class="desc" style="margin-bottom: 8px;">Watch the setup video here.</p>
-
-            <div class="video-wrapper">
-                <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
-                    <source src="setup.mp4" type="video/mp4">
-                    Your browser does not support HTML5 video.
-                </video>
-            </div>
-
-            <div class="dev-box">
-                <span>Developer</span>
-                <strong>@AmarRex10</strong>
+                <div class="dev-box">
+                    <span>Developer</span>
+                    <strong>@AmarRex10</strong>
+                </div>
             </div>
         </div>
     </div>
@@ -935,7 +935,7 @@
 
     function switchTab(tabName) {
         const video = document.getElementById('setupVideo');
-        if (video && tabName !== 'hologram') video.pause();
+        if (video && tabName === 'hologram') video.pause();
 
         hideAllMainViews();
         document.getElementById('yt-bottom-nav').style.display = 'block';
