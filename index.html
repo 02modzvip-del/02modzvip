@@ -448,8 +448,8 @@
             letter-spacing: 0.8px;
         }
 
-        /* Views */
-        #dashboard, #hologram-page {
+        /* Separate Pages */
+        #dashboard, #hologram-page, #setup-video-page {
             display: none;
         }
 
@@ -549,7 +549,7 @@
             border: 1px solid var(--border-aqua);
             background: #000000;
             margin-top: 10px;
-            margin-bottom: 4px;
+            margin-bottom: 14px;
         }
         .video-wrapper video {
             width: 100%;
@@ -663,7 +663,7 @@
 
         <div class="section-sub">— PREMIUM ACCESS CONTROL</div>
         <div class="main-heading">02 MODZ XP<br>OFC PREMIUM</div>
-        <p class="desc">Enter your license key to unlock Home, set up video, and Hologram tabs.</p>
+        <p class="desc">Enter your license key to unlock Home, set up vid, and Hologram tabs.</p>
 
         <label class="label" for="keyInput">LICENSE KEY</label>
         <div class="input-group">
@@ -767,14 +767,16 @@
                 <a href="com.dts.freefireth5.zip" download="com.dts.freefireth5.zip" class="btn">Download</a>
             </div>
         </div>
+    </div>
 
-        <!-- Standalone Video Set Up at the Very Bottom -->
-        <div id="video-setup-bottom" class="card">
+    <!-- Separate Page for set up vid Only -->
+    <div id="setup-video-page">
+        <div class="card">
             <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— VIDEO SET UP</div>
+                <div class="section-sub" style="margin-bottom: 0;">— SET UP VID PAGE</div>
                 <div class="pack-tag">SETUP.MP4</div>
             </div>
-            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">video set up</div>
+            <div class="main-heading" style="font-size: 20px; margin-top: 6px;">set up vid</div>
 
             <div class="video-wrapper">
                 <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
@@ -782,6 +784,13 @@
                     Your browser does not support HTML5 video.
                 </video>
             </div>
+
+            <div class="dev-box" style="margin-top: 0; margin-bottom: 14px;">
+                <span>Developer</span>
+                <strong>@AmarRex10</strong>
+            </div>
+
+            <button type="button" class="btn" onclick="switchTab('home')">← Back to Home</button>
         </div>
     </div>
 
@@ -816,7 +825,7 @@
         </button>
         <button type="button" class="yt-nav-btn" id="nav-setup-video" onclick="switchTab('setup-video')">
             <span class="yt-nav-icon">🎬</span>
-            <span>set up video</span>
+            <span>set up vid</span>
         </button>
         <button type="button" class="yt-nav-btn" id="nav-hologram" onclick="switchTab('hologram')">
             <span class="yt-nav-icon">🔮</span>
@@ -925,6 +934,7 @@
     function hideAllMainViews() {
         document.getElementById('login-section').style.display = 'none';
         document.getElementById('hologram-page').style.display = 'none';
+        document.getElementById('setup-video-page').style.display = 'none';
         document.getElementById('dashboard').style.display = 'none';
     }
 
@@ -939,19 +949,16 @@
         if (tabName === 'home') {
             document.getElementById('dashboard').style.display = 'block';
             setActiveNav('home');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (tabName === 'setup-video') {
-            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('setup-video-page').style.display = 'block';
             setActiveNav('setup-video');
-            setTimeout(() => {
-                const vidSection = document.getElementById('video-setup-bottom');
-                if (vidSection) vidSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 60);
+            if (video) video.play().catch(() => {});
         } else if (tabName === 'hologram') {
             document.getElementById('hologram-page').style.display = 'block';
             setActiveNav('hologram');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function formatRemaining(msLeft) {
