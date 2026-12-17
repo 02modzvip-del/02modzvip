@@ -297,15 +297,16 @@
             box-shadow: 0 8px 24px rgba(255, 46, 92, 0.45);
         }
 
-        /* Setup Button */
-        .setup-btn {
+        /* Glowing Separate Set up video Button with Down Arrow */
+        .setup-video-btn {
             margin-top: 12px;
             width: 100%;
-            padding: 13px 15px;
+            padding: 14px 16px;
             border-radius: 13px;
-            background: #1b0e13;
-            border: 1px solid #ff2e5c;
-            color: #ff6b8b;
+            background: linear-gradient(90deg, #2a0c15, #471122, #2a0c15);
+            background-size: 200% 200%;
+            border: 1px solid #ff4d73;
+            color: #ff85a1;
             font-size: 14px;
             font-weight: 800;
             letter-spacing: 0.8px;
@@ -315,15 +316,24 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
-            box-shadow: 0 0 14px rgba(255, 46, 92, 0.22);
+            box-shadow: 0 0 16px rgba(255, 46, 92, 0.55), 0 0 32px rgba(255, 46, 92, 0.28);
+            animation: setupGlow 1.9s ease-in-out infinite, gradientShift 3.2s ease infinite;
+            transition: transform 0.12s ease;
         }
-        .setup-btn:hover {
-            background: #28121a;
-            box-shadow: 0 0 20px rgba(255, 46, 92, 0.38);
+        .setup-video-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 24px rgba(255, 46, 92, 0.88), 0 0 45px rgba(255, 46, 92, 0.48);
         }
-        .setup-btn:active {
+        .setup-video-btn:active {
             transform: scale(0.97);
+        }
+        @keyframes setupGlow {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(255, 46, 92, 0.5), 0 0 28px rgba(255, 46, 92, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 24px rgba(255, 46, 92, 0.9), 0 0 44px rgba(255, 46, 92, 0.5);
+            }
         }
 
         /* Telegram Join Button */
@@ -381,8 +391,8 @@
             letter-spacing: 0.8px;
         }
 
-        /* Dashboard */
-        #dashboard {
+        /* Dashboard & Separate Setup Video Page */
+        #dashboard, #setup-page {
             display: none;
         }
         .stats-grid {
@@ -412,21 +422,18 @@
             word-break: break-all;
         }
 
-        /* Hidden until Set up button is clicked */
-        #setup-video-box {
-            display: none;
-            margin-top: 14px;
-        }
         .video-wrapper {
             border-radius: 14px;
             overflow: hidden;
             border: 1px solid #2e141c;
             background: #000000;
+            margin-top: 12px;
+            margin-bottom: 14px;
         }
         .video-wrapper video {
             width: 100%;
             display: block;
-            max-height: 420px;
+            max-height: 440px;
             outline: none;
         }
 
@@ -579,7 +586,7 @@
 
         <div class="footer-checks">
             <span>● LIVE KEY VALIDATION</span>
-            <span>● INSTANT EXPIRY CHECK</span>
+            <span>● 2-DAY KEY COUNTER</span>
         </div>
     </div>
 
@@ -597,7 +604,7 @@
                     <div class="stat-val" id="activeKeyDisplay">—</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-label">EXPIRY DATE</div>
+                    <div class="stat-label">2-DAY TIMER LEFT</div>
                     <div class="stat-val" id="expiryDisplay">—</div>
                 </div>
             </div>
@@ -606,20 +613,10 @@
                 ✈ Join Channel
             </a>
 
-            <!-- Set up Button Only -->
-            <button type="button" class="setup-btn" id="setupToggleBtn" onclick="toggleSetupVideo()">
-                ▶ Set up
+            <!-- Separate Glowing Set up video Button with Down Symbol -->
+            <button type="button" class="setup-video-btn" onclick="openSetupPage()">
+                Set up video ▼
             </button>
-
-            <!-- Video Opens Inside This Container When Set up Is Clicked -->
-            <div id="setup-video-box">
-                <div class="video-wrapper">
-                    <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
-                        <source src="setup.mp4" type="video/mp4">
-                        Your browser does not support HTML5 video.
-                    </video>
-                </div>
-            </div>
         </div>
 
         <!-- Item 1: v3.jpg -->
@@ -628,7 +625,7 @@
             <div class="pack-info">
                 <div class="pack-top">
                     <div class="pack-title">VIP Pack — V3</div>
-                    <div class="pack-tag">LATEST V3</div>
+                    <div class="pack-tag">VIP V3</div>
                 </div>
                 <div class="pack-file">File: com.dts.freefireth3.zip</div>
                 <a href="com.dts.freefireth3.zip" download="com.dts.freefireth3.zip" class="btn">Download</a>
@@ -648,12 +645,61 @@
             </div>
         </div>
 
+        <!-- Item 3: p2.jpg -->
+        <div class="pack-card">
+            <img src="p2.jpg" alt="Pack P2">
+            <div class="pack-info">
+                <div class="pack-top">
+                    <div class="pack-title">VIP Pack — P2</div>
+                    <div class="pack-tag">PACK P2</div>
+                </div>
+                <div class="pack-file">File: com.dts.freefireth4.zip</div>
+                <a href="com.dts.freefireth4.zip" download="com.dts.freefireth4.zip" class="btn">Download</a>
+            </div>
+        </div>
+
+        <!-- Item 4: p1.png -->
+        <div class="pack-card">
+            <img src="p1.png" alt="Pack P1">
+            <div class="pack-info">
+                <div class="pack-top">
+                    <div class="pack-title">VIP Pack — P1</div>
+                    <div class="pack-tag">LATEST P1</div>
+                </div>
+                <div class="pack-file">File: com.dts.freefireth5.zip</div>
+                <a href="com.dts.freefireth5.zip" download="com.dts.freefireth5.zip" class="btn">Download</a>
+            </div>
+        </div>
+
         <!-- Glowing Log out Button -->
         <button class="logout-btn" onclick="logout()">✦ Log out ✦</button>
+    </div>
+
+    <!-- Separate Page for Setup Video Only -->
+    <div id="setup-page">
+        <div class="card">
+            <div class="pack-top">
+                <div class="section-sub" style="margin-bottom: 0;">— SETUP VIDEO PAGE</div>
+                <div class="pack-tag">SETUP.MP4</div>
+            </div>
+            <div class="main-heading" style="font-size: 20px; margin-top: 8px;">SETUP GUIDE</div>
+            <p class="desc" style="margin-bottom: 8px;">Watch the setup video directly here.</p>
+
+            <div class="video-wrapper">
+                <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
+                    <source src="setup.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
+            </div>
+
+            <button type="button" class="btn" onclick="backToDashboard()">← Back to Dashboard</button>
+        </div>
     </div>
 </div>
 
 <script>
+    let countdownInterval = null;
+
     // Hide spinning loader shortly after page opens
     window.addEventListener('load', () => {
         setTimeout(() => {
@@ -662,25 +708,52 @@
         }, 700);
     });
 
-    function toggleSetupVideo() {
-        const box = document.getElementById('setup-video-box');
+    function openSetupPage() {
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('setup-page').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         const video = document.getElementById('setupVideo');
-        const btn = document.getElementById('setupToggleBtn');
-
-        const isHidden = box.style.display === 'none' || box.style.display === '';
-        if (isHidden) {
-            box.style.display = 'block';
-            btn.innerHTML = '■ Hide Set up';
-            if (video) {
-                video.play().catch(() => {});
-            }
-        } else {
-            if (video) {
-                video.pause();
-            }
-            box.style.display = 'none';
-            btn.innerHTML = '▶ Set up';
+        if (video) {
+            video.play().catch(() => {});
         }
+    }
+
+    function backToDashboard() {
+        const video = document.getElementById('setupVideo');
+        if (video) video.pause();
+        document.getElementById('setup-page').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatRemaining(msLeft) {
+        if (msLeft <= 0) return "EXPIRED";
+        const totalSec = Math.floor(msLeft / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hrs = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        return `${days}d ${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    }
+
+    function startTwoDayCounter(endTimeMs) {
+        if (countdownInterval) clearInterval(countdownInterval);
+        const displayEl = document.getElementById('expiryDisplay');
+
+        function tick() {
+            const left = endTimeMs - Date.now();
+            if (left <= 0) {
+                clearInterval(countdownInterval);
+                displayEl.textContent = "EXPIRED";
+                alert("Your 2-day key has expired!");
+                logout();
+                return;
+            }
+            displayEl.textContent = formatRemaining(left);
+        }
+
+        tick();
+        countdownInterval = setInterval(tick, 1000);
     }
 
     async function verifyKey() {
@@ -709,18 +782,30 @@
                 statusMsg.textContent = "Error: Invalid license key!";
                 statusMsg.className = "status-msg error";
             } else {
-                const today = new Date().toISOString().split('T')[0];
-                if (found.expiry && today > found.expiry) {
+                const twoDaysMs = (found.days || 2) * 24 * 60 * 60 * 1000;
+                const storageKey = "key_end_" + found.key;
+                let endTime = Number(localStorage.getItem(storageKey));
+
+                if (!endTime) {
+                    endTime = Date.now() + twoDaysMs;
+                    localStorage.setItem(storageKey, String(endTime));
+                }
+
+                if (Date.now() > endTime) {
+                    statusMsg.textContent = "Error: This 2-day license key has expired!";
+                    statusMsg.className = "status-msg error";
+                } else if (found.expiry && new Date().toISOString().split('T')[0] > found.expiry) {
                     statusMsg.textContent = "Error: This license key has expired!";
                     statusMsg.className = "status-msg error";
                 } else {
                     statusMsg.textContent = "Success! Entering dashboard...";
                     statusMsg.className = "status-msg success";
                     document.getElementById('activeKeyDisplay').textContent = found.key;
-                    document.getElementById('expiryDisplay').textContent = found.expiry || "Unlimited";
+                    startTwoDayCounter(endTime);
 
                     setTimeout(() => {
                         document.getElementById('login-section').style.display = 'none';
+                        document.getElementById('setup-page').style.display = 'none';
                         document.getElementById('dashboard').style.display = 'block';
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                     }, 600);
@@ -736,12 +821,10 @@
     }
 
     function logout() {
+        if (countdownInterval) clearInterval(countdownInterval);
         const video = document.getElementById('setupVideo');
-        const box = document.getElementById('setup-video-box');
-        const btn = document.getElementById('setupToggleBtn');
         if (video) video.pause();
-        if (box) box.style.display = 'none';
-        if (btn) btn.innerHTML = '▶ Set up';
+        document.getElementById('setup-page').style.display = 'none';
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('login-section').style.display = 'block';
         document.getElementById('keyInput').value = '';
