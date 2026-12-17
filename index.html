@@ -94,13 +94,13 @@
         #audio-toggle-btn {
             display: none;
             position: fixed;
-            top: 14px;
+            bottom: 78px;
             right: 14px;
             z-index: 950;
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: rgba(7, 17, 29, 0.9);
+            background: rgba(7, 17, 29, 0.92);
             border: 1px solid rgba(0, 229, 255, 0.45);
             color: var(--aqua);
             font-size: 15px;
@@ -473,7 +473,7 @@
         }
 
         /* Views */
-        #dashboard, #hologram-page, #setup-page, #bundle-setup-page {
+        #dashboard, #hologram-page {
             display: none;
         }
 
@@ -573,21 +573,13 @@
             border: 1px solid var(--border-aqua);
             background: #000000;
             margin-top: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 6px;
         }
         .video-wrapper video {
             width: 100%;
             display: block;
             max-height: 440px;
             outline: none;
-        }
-
-        .step-list {
-            margin: 12px 0 16px;
-            padding-left: 18px;
-            color: #c2dfef;
-            font-size: 13.5px;
-            line-height: 1.7;
         }
 
         /* YouTube-Style Bottom Navigation Bar */
@@ -680,7 +672,7 @@
         </div>
     </div>
 
-    <!-- Login Section (No Telegram Join button here) -->
+    <!-- Login Section -->
     <div id="login-section" class="card">
         <div class="card-header">
             <div class="brand">
@@ -746,13 +738,8 @@
                 <strong>@AmarRex10</strong>
             </div>
 
-            <!-- Set up at the bottom, followed by Bundle Set up -->
-            <button type="button" class="secondary-action-btn" onclick="openSetupPage()">
-                Set up ▼
-            </button>
-
-            <button type="button" class="secondary-action-btn" onclick="openBundleSetupPage()">
-                Bundle Set up ▼
+            <button type="button" class="secondary-action-btn" onclick="openHologramWithVideo()">
+                Setup Video & Hologram ▼
             </button>
         </div>
 
@@ -814,7 +801,7 @@
         </div>
     </div>
 
-    <!-- Separate Hologram Tab -->
+    <!-- Separate Hologram + Setup Video Tab -->
     <div id="hologram-page">
         <div class="pack-card">
             <div class="pack-media">
@@ -827,23 +814,16 @@
                 </div>
                 <div class="pack-file">File: holograms .zip</div>
                 <a href="holograms%20.zip" download="holograms .zip" class="btn">Download</a>
-                <div class="dev-box">
-                    <span>Developer</span>
-                    <strong>@AmarRex10</strong>
-                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Separate Setup Video Page -->
-    <div id="setup-page">
         <div class="card">
             <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— SET UP</div>
+                <div class="section-sub" style="margin-bottom: 0;">— SETUP VIDEO</div>
                 <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
             </div>
-            <div class="main-heading" style="font-size: 20px; margin-top: 6px;">SET UP GUIDE</div>
-            <p class="desc" style="margin-bottom: 8px;">Watch the setup video directly here.</p>
+            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">SETUP GUIDE VIDEO</div>
+            <p class="desc" style="margin-bottom: 8px;">Watch the setup video right here next to Hologram.</p>
 
             <div class="video-wrapper">
                 <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
@@ -852,31 +832,10 @@
                 </video>
             </div>
 
-            <button type="button" class="btn" onclick="switchTab('home')">← Back to Home</button>
-        </div>
-    </div>
-
-    <!-- Separate Bundle Set up Page -->
-    <div id="bundle-setup-page">
-        <div class="card">
-            <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— BUNDLE SET UP</div>
-                <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
-            </div>
-            <div class="main-heading" style="font-size: 20px; margin-top: 6px;">BUNDLE SET UP STEPS</div>
-            <ol class="step-list">
-                <li>Download your selected VIP pack zip file (<code>com.dts.freefireth2.zip</code>, <code>th3.zip</code>, <code>th4.zip</code>, or <code>th5.zip</code>).</li>
-                <li>Open your file manager (such as MT Manager or ZArchiver) and extract the downloaded zip.</li>
-                <li>Place the extracted files in the required game folder carefully.</li>
-                <li>Open the game and check your bundle inside the lobby.</li>
-            </ol>
-
-            <div class="dev-box" style="margin-top: 0; margin-bottom: 14px;">
+            <div class="dev-box">
                 <span>Developer</span>
                 <strong>@AmarRex10</strong>
             </div>
-
-            <button type="button" class="btn" onclick="switchTab('bundle')">Go to Bundle Packs →</button>
         </div>
     </div>
 </div>
@@ -998,15 +957,13 @@
 
     function hideAllMainViews() {
         document.getElementById('login-section').style.display = 'none';
-        document.getElementById('setup-page').style.display = 'none';
         document.getElementById('hologram-page').style.display = 'none';
-        document.getElementById('bundle-setup-page').style.display = 'none';
         document.getElementById('dashboard').style.display = 'none';
     }
 
     function switchTab(tabName) {
         const video = document.getElementById('setupVideo');
-        if (video) video.pause();
+        if (video && tabName !== 'hologram') video.pause();
 
         hideAllMainViews();
         document.getElementById('yt-bottom-nav').style.display = 'block';
@@ -1031,22 +988,12 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openSetupPage() {
-        hideAllMainViews();
-        document.getElementById('setup-page').style.display = 'block';
-        document.querySelectorAll('.yt-nav-btn').forEach(btn => btn.classList.remove('active'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const video = document.getElementById('setupVideo');
-        if (video) video.play().catch(() => {});
-    }
-
-    function openBundleSetupPage() {
-        const video = document.getElementById('setupVideo');
-        if (video) video.pause();
-        hideAllMainViews();
-        document.getElementById('bundle-setup-page').style.display = 'block';
-        setActiveNav('bundle');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openHologramWithVideo() {
+        switchTab('hologram');
+        setTimeout(() => {
+            const vidBox = document.getElementById('setupVideo');
+            if (vidBox) vidBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
     }
 
     function formatRemaining(msLeft) {
