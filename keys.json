@@ -1,12 +1,12 @@
 {
   "keys": [
     {
-      "key": "02-MODZ-2026-VIP",
-      "expiry": "2027-12-31"
+      "key": "02-MODZ-2D-VIP",
+      "days": 2
     },
     {
-      "key": "FF-FREE-11-22",
-      "expiry": "2026-12-31"
+      "key": "FF-2DAYS-01",
+      "days": 2
     },
     {
       "key": "TEST-KEY-01",
