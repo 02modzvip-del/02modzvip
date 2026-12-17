@@ -548,8 +548,8 @@
             overflow: hidden;
             border: 1px solid var(--border-aqua);
             background: #000000;
-            margin-top: 12px;
-            margin-bottom: 6px;
+            margin-top: 10px;
+            margin-bottom: 4px;
         }
         .video-wrapper video {
             width: 100%;
@@ -663,7 +663,7 @@
 
         <div class="section-sub">— PREMIUM ACCESS CONTROL</div>
         <div class="main-heading">02 MODZ XP<br>OFC PREMIUM</div>
-        <p class="desc">Enter your license key to unlock Home, Bundle, and Hologram tabs.</p>
+        <p class="desc">Enter your license key to unlock Home, set up video, and Hologram tabs.</p>
 
         <label class="label" for="keyInput">LICENSE KEY</label>
         <div class="input-group">
@@ -686,16 +686,12 @@
         </div>
     </div>
 
-    <!-- Home & Bundle Tab -->
+    <!-- Home Tab -->
     <div id="dashboard">
         <div class="card">
             <div class="top-mini-bar">
                 <div class="section-sub" style="margin-bottom: 0;">— HOME</div>
                 <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
-            </div>
-
-            <div style="font-size: 14.5px; color: #dff6ff; line-height: 1.5;">
-                Welcome! Use the bottom bar to switch between Home, Bundle, Hologram, and Telegram.
             </div>
 
             <div class="stats-grid">
@@ -715,7 +711,7 @@
             </div>
         </div>
 
-        <!-- Bundle Packs -->
+        <!-- Packs -->
         <div class="pack-card">
             <div class="pack-media">
                 <img src="v3.jpg" alt="Pack V3" onerror="this.parentElement.style.display='none'">
@@ -772,14 +768,13 @@
             </div>
         </div>
 
-        <!-- Separate Setup Video Card under Bundle -->
-        <div class="card">
+        <!-- Standalone Video Set Up at the Very Bottom -->
+        <div id="video-setup-bottom" class="card">
             <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— SET UP VID BUNDEL</div>
+                <div class="section-sub" style="margin-bottom: 0;">— VIDEO SET UP</div>
                 <div class="pack-tag">SETUP.MP4</div>
             </div>
-            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">SET UP VID BUNDEL</div>
-            <p class="desc" style="margin-bottom: 8px;">Watch the bundle setup video here.</p>
+            <div class="main-heading" style="font-size: 19px; margin-top: 4px;">video set up</div>
 
             <div class="video-wrapper">
                 <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
@@ -790,7 +785,7 @@
         </div>
     </div>
 
-    <!-- Separate Hologram Tab (Video removed from here) -->
+    <!-- Separate Hologram Tab -->
     <div id="hologram-page">
         <div class="pack-card">
             <div class="pack-media">
@@ -819,9 +814,9 @@
             <span class="yt-nav-icon">🏠</span>
             <span>Home</span>
         </button>
-        <button type="button" class="yt-nav-btn" id="nav-bundle" onclick="switchTab('bundle')">
-            <span class="yt-nav-icon">📦</span>
-            <span>Bundle</span>
+        <button type="button" class="yt-nav-btn" id="nav-setup-video" onclick="switchTab('setup-video')">
+            <span class="yt-nav-icon">🎬</span>
+            <span>set up video</span>
         </button>
         <button type="button" class="yt-nav-btn" id="nav-hologram" onclick="switchTab('hologram')">
             <span class="yt-nav-icon">🔮</span>
@@ -935,7 +930,7 @@
 
     function switchTab(tabName) {
         const video = document.getElementById('setupVideo');
-        if (video && tabName === 'hologram') video.pause();
+        if (video && tabName !== 'setup-video') video.pause();
 
         hideAllMainViews();
         document.getElementById('yt-bottom-nav').style.display = 'block';
@@ -944,20 +939,19 @@
         if (tabName === 'home') {
             document.getElementById('dashboard').style.display = 'block';
             setActiveNav('home');
-        } else if (tabName === 'bundle') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (tabName === 'setup-video') {
             document.getElementById('dashboard').style.display = 'block';
-            setActiveNav('bundle');
+            setActiveNav('setup-video');
             setTimeout(() => {
-                const cards = document.querySelectorAll('#dashboard .pack-card');
-                if (cards[0]) cards[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const vidSection = document.getElementById('video-setup-bottom');
+                if (vidSection) vidSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 60);
-            return;
         } else if (tabName === 'hologram') {
             document.getElementById('hologram-page').style.display = 'block';
             setActiveNav('hologram');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function formatRemaining(msLeft) {
