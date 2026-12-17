@@ -383,6 +383,21 @@
             word-break: break-all;
         }
 
+        /* Video Player Card */
+        .video-wrapper {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #2e141c;
+            background: #000000;
+            margin-top: 10px;
+        }
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            max-height: 420px;
+            outline: none;
+        }
+
         .pack-card {
             background: #111117;
             border: 1px solid #242430;
@@ -560,6 +575,20 @@
             </a>
         </div>
 
+        <!-- Setup Video Section (Stream Directly without Download) -->
+        <div class="card" style="padding: 16px;">
+            <div class="pack-top">
+                <div class="section-sub" style="margin-bottom: 0;">— SETUP TUTORIAL</div>
+                <div class="pack-tag">WATCH VIDEO</div>
+            </div>
+            <div class="video-wrapper">
+                <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
+                    <source src="setup.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
+            </div>
+        </div>
+
         <!-- Item 1: v3.jpg -->
         <div class="pack-card">
             <img src="v3.jpg" alt="Pack V3">
@@ -653,6 +682,8 @@
     }
 
     function logout() {
+        const video = document.getElementById('setupVideo');
+        if (video) video.pause();
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('login-section').style.display = 'block';
         document.getElementById('keyInput').value = '';
