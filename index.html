@@ -1,17 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>02 MODZ XP OFC — VIP</title>
+    <title>02 MODZ XP OFC — Launcher</title>
     <style>
         :root {
-            --aqua: #00e5ff;
-            --aqua-soft: rgba(0, 229, 255, 0.22);
-            --red: #ff2e5c;
-            --bg-dark: #060a10;
-            --card-bg: rgba(11, 18, 28, 0.84);
-            --border-aqua: rgba(0, 229, 255, 0.28);
+            --aqua: #00d8f0;
+            --aqua-dim: rgba(0, 216, 240, 0.28);
+            --bg: #07111a;
+            --panel: #0c1a26;
+            --panel-2: #102333;
+            --text: #eef9ff;
+            --muted: #8fb2c4;
+            --ok: #2ecc71;
+            --err: #ff5c7a;
         }
 
         * {
@@ -22,1068 +26,641 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: #ffffff;
+            background: radial-gradient(circle at top, #102638 0%, var(--bg) 68%);
+            color: var(--text);
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 18px 14px 96px;
-            overflow-x: hidden;
-            position: relative;
+            justify-content: center;
+            padding: 14px 14px 92px;
         }
 
-        /* Water Rain Canvas */
-        #rain-canvas {
-            position: fixed;
-            inset: 0;
+        .app {
             width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
+            max-width: 460px;
         }
 
-        /* Rotating Watery Background Orb */
-        .bg-spinner-wrap {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            overflow: hidden;
-            pointer-events: none;
-            background:
-                radial-gradient(circle at 18% 15%, rgba(0, 229, 255, 0.16), transparent 44%),
-                radial-gradient(circle at 85% 80%, rgba(0, 180, 216, 0.14), transparent 45%),
-                linear-gradient(180deg, #050911 0%, #071320 55%, #05080e 100%);
+        /* Compact Header */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--panel);
+            border: 1px solid var(--aqua-dim);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
         }
-
-        .rotating-ring {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 560px;
-            height: 560px;
-            margin-left: -280px;
-            margin-top: -280px;
+        .brand-title {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            border: 2px dashed rgba(0, 229, 255, 0.24);
-            box-shadow:
-                inset 0 0 65px rgba(0, 229, 255, 0.1),
-                0 0 80px rgba(0, 229, 255, 0.08);
-            animation: slowSpin 24s linear infinite;
+            background: var(--ok);
+            box-shadow: 0 0 8px var(--ok);
         }
-
-        .rotating-ring::before {
-            content: "";
-            position: absolute;
-            inset: 42px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            border-top-color: rgba(0, 229, 255, 0.55);
-            border-right-color: rgba(0, 180, 216, 0.45);
-            animation: slowSpinReverse 14s linear infinite;
+        .brand-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
         }
-
-        @keyframes slowSpin {
-            to { transform: rotate(360deg); }
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        @keyframes slowSpinReverse {
-            to { transform: rotate(-360deg); }
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
         }
-
-        /* Small Mute / Unmute Button */
+        .logout-btn {
+            display: none;
+        }
         #audio-toggle-btn {
             display: none;
-            position: fixed;
-            bottom: 78px;
-            right: 14px;
-            z-index: 950;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(7, 17, 29, 0.92);
-            border: 1px solid rgba(0, 229, 255, 0.45);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(0, 216, 240, 0.1);
+            border: 1px solid var(--aqua-dim);
             color: var(--aqua);
             font-size: 15px;
             cursor: pointer;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
-        }
-
-        /* Opening / Loading Spinner Screen */
-        #loader-screen {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #082230 0%, #05080d 78%);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-        #loader-screen.fade-out {
-            opacity: 0;
-            visibility: hidden;
-        }
-        .spinner-ring {
-            width: 78px;
-            height: 78px;
-            border-radius: 50%;
-            border: 4px solid rgba(0, 229, 255, 0.16);
-            border-top-color: var(--aqua);
-            border-right-color: var(--red);
-            animation: spin360 0.85s linear infinite;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
-            margin-bottom: 18px;
-        }
-        .loader-brand {
-            font-size: 18px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-        .loader-brand span {
-            color: var(--aqua);
-        }
-        .loader-sub {
-            font-size: 11px;
-            letter-spacing: 2px;
-            color: #96b4c4;
-            text-transform: uppercase;
-            animation: pulseText 1.2s ease-in-out infinite;
-        }
-        @keyframes spin360 {
-            to { transform: rotate(360deg); }
-        }
-        @keyframes pulseText {
-            0%, 100% { opacity: 0.45; }
-            50% { opacity: 1; }
-        }
-
-        .container {
-            width: 100%;
-            max-width: 440px;
-            animation: fadeInUp 0.5s ease;
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Banner Card */
-        .banner-card {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--border-aqua);
-            margin-bottom: 18px;
-            background: #08131d;
-            box-shadow: 0 12px 32px rgba(0, 229, 255, 0.12);
-        }
-        .banner-img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            filter: brightness(0.5) contrast(1.18);
-            display: block;
-        }
-        .banner-overlay {
-            position: absolute;
-            inset: 0 0 40px 0;
-            background: linear-gradient(to top, rgba(6, 12, 20, 0.96) 5%, rgba(0, 229, 255, 0.16) 100%);
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .badge {
-            align-self: flex-end;
-            background: rgba(8, 22, 34, 0.85);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            color: #9ef6ff;
-        }
-        .section-sub {
-            color: var(--aqua);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-        }
-        .banner-title {
-            font-size: 25px;
-            font-weight: 900;
-            line-height: 1.08;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .banner-title span {
-            color: var(--aqua);
-        }
-        .banner-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 11px 20px;
-            background: rgba(8, 15, 24, 0.95);
-            border-top: 1px solid rgba(0, 229, 255, 0.16);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: #93b3c4;
-        }
-        .online-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            background: var(--aqua);
-            border-radius: 50%;
-            margin-right: 6px;
-            box-shadow: 0 0 10px var(--aqua);
-            animation: dotBlink 1.5s infinite;
-        }
-        @keyframes dotBlink {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.25); opacity: 0.65; }
         }
 
         /* Cards */
         .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-aqua);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-        }
-        .top-mini-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .small-logout-link {
-            background: transparent;
-            border: 1px solid rgba(255, 46, 92, 0.45);
-            color: #ff7b97;
-            font-size: 11.5px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            letter-spacing: 0.4px;
-            transition: background 0.15s, color 0.15s;
-        }
-        .small-logout-link:hover {
-            background: rgba(255, 46, 92, 0.16);
-            color: #ffffff;
+            background: var(--panel);
+            border: 1px solid var(--aqua-dim);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
         }
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .brand img {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--aqua);
-            box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
-        }
-        .brand-text h3 {
-            font-size: 16px;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-        }
-        .brand-text p {
-            font-size: 11px;
-            color: #8fb0c2;
-            letter-spacing: 0.7px;
-            margin-top: 2px;
-        }
-        .gate-pill {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 6px 11px;
-            border-radius: 999px;
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            background: rgba(0, 229, 255, 0.1);
-            color: var(--aqua);
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-        }
-        .main-heading {
-            font-size: 23px;
-            font-weight: 900;
-            margin-bottom: 10px;
-            line-height: 1.15;
-            text-transform: uppercase;
-        }
-        .desc {
-            font-size: 13.5px;
-            color: #a7c1d1;
-            line-height: 1.55;
-            margin-bottom: 18px;
-        }
+        /* Login */
         .label {
             font-size: 11px;
-            font-weight: 700;
-            color: #8fb0c2;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            display: block;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            color: var(--muted);
             text-transform: uppercase;
+            margin-bottom: 7px;
+            display: block;
         }
-        .input-group {
-            position: relative;
-            margin-bottom: 16px;
-        }
-        .input-group input {
-            width: 100%;
-            padding: 15px 15px 15px 46px;
-            background: rgba(5, 11, 18, 0.9);
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            border-radius: 13px;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .input-group input:focus {
-            border-color: var(--aqua);
-            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18);
-        }
-        .key-icon {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--aqua);
-            font-size: 18px;
-        }
-
-        .btn {
+        .key-input {
             width: 100%;
             padding: 14px;
-            border: none;
-            border-radius: 13px;
-            background: linear-gradient(90deg, #00b4d8, #00e5ff);
-            color: #041018;
-            font-size: 14.5px;
-            font-weight: 900;
+            border-radius: 12px;
+            background: var(--bg);
+            border: 1px solid var(--aqua-dim);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
             letter-spacing: 1.2px;
-            cursor: pointer;
-            transition: opacity 0.2s, transform 0.12s, box-shadow 0.2s;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-decoration: none;
-            box-shadow: 0 6px 22px rgba(0, 229, 255, 0.28);
+            outline: none;
+            margin-bottom: 12px;
         }
-        .btn:active {
-            transform: scale(0.97);
-        }
-        .btn:hover {
-            opacity: 0.96;
-            box-shadow: 0 8px 26px rgba(0, 229, 255, 0.45);
+        .key-input:focus {
+            border-color: var(--aqua);
         }
 
-        .dev-box {
-            margin-top: 14px;
-            padding: 11px 14px;
-            border-radius: 12px;
-            background: rgba(0, 229, 255, 0.07);
-            border: 1px dashed rgba(0, 229, 255, 0.35);
+        /* Key Status Card */
+        .key-head {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            font-size: 12.5px;
-            color: #bceeff;
+            align-items: center;
+            margin-bottom: 6px;
         }
-        .dev-box strong {
+        .active-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ok);
+            background: rgba(46, 204, 113, 0.14);
+            border: 1px solid rgba(46, 204, 113, 0.35);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .key-val {
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+        .timer-val {
+            font-size: 24px;
+            font-weight: 900;
             color: var(--aqua);
             letter-spacing: 0.4px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* 2-Column Pack Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .pack-tile {
+            background: var(--panel);
+            border: 1px solid var(--aqua-dim);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .pack-tile img {
+            width: 100%;
+            height: 118px;
+            object-fit: cover;
+            display: block;
+            background: var(--panel-2);
+        }
+        .pack-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+        .pack-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+        .pack-file {
+            font-size: 11px;
+            color: var(--muted);
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+        .dl-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--aqua);
+            color: var(--aqua);
+            background: rgba(0, 216, 240, 0.08);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+        }
+        .dl-btn:hover {
+            background: rgba(0, 216, 240, 0.18);
+        }
+        .primary-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: var(--aqua);
+            color: #05121a;
+            font-size: 13.5px;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* Video */
+        .video-wrap {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--aqua-dim);
+            background: #000;
+            margin: 10px 0 12px;
+        }
+        .video-wrap video {
+            width: 100%;
+            max-height: 440px;
+            display: block;
         }
 
         .status-msg {
-            margin-top: 12px;
-            font-size: 13px;
-            font-weight: 600;
+            margin-top: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
             text-align: center;
             min-height: 18px;
         }
-        .error { color: #ff4d6d; }
-        .success { color: #2ecc71; }
+        .error { color: var(--err); }
+        .success { color: var(--ok); }
 
-        .footer-checks {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 16px;
-            padding-top: 13px;
-            border-top: 1px solid rgba(0, 229, 255, 0.14);
-            font-size: 10px;
-            font-weight: 700;
-            color: #7ea3b8;
-            letter-spacing: 0.8px;
-        }
-
-        /* Separate Pages */
-        #dashboard, #hologram-page, #setup-video-page {
+        /* Pages */
+        #dashboard, #setup-video-page, #hologram-page, #telegram-page {
             display: none;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
-            margin-bottom: 14px;
-        }
-        .stat-box {
-            background: rgba(5, 11, 18, 0.85);
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            border-radius: 13px;
-            padding: 12px;
-        }
-        .stat-label {
-            font-size: 10px;
-            color: #87a8bc;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 6px;
-        }
-        .stat-val {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--aqua);
-            word-break: break-all;
-        }
-        .timer-big {
-            font-size: 20px;
-            font-weight: 900;
-            color: #7ef9ff;
-            letter-spacing: 0.4px;
-            text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
-        }
-
-        .pack-card {
-            display: flex;
-            flex-direction: column;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-aqua);
-            border-radius: 18px;
-            overflow: hidden;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-            transition: transform 0.2s, border-color 0.2s;
-        }
-        .pack-card:hover {
-            border-color: var(--aqua);
-            transform: translateY(-2px);
-        }
-        .pack-media {
-            order: 1;
-            width: 100%;
-            background: rgba(5, 11, 18, 0.9);
-            border-bottom: 1px solid rgba(0, 229, 255, 0.18);
-        }
-        .pack-media img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .pack-info {
-            order: 2;
-            padding: 16px;
-        }
-        .pack-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-        }
-        .pack-title {
-            font-size: 16px;
-            font-weight: 800;
-        }
-        .pack-tag {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(0, 229, 255, 0.14);
-            color: var(--aqua);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-        }
-        .pack-file {
-            font-size: 12px;
-            color: #93b4c7;
-            margin-bottom: 14px;
-        }
-
-        .video-wrapper {
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid var(--border-aqua);
-            background: #000000;
-            margin-top: 10px;
-            margin-bottom: 14px;
-        }
-        .video-wrapper video {
-            width: 100%;
-            display: block;
-            max-height: 440px;
-            outline: none;
-        }
-
-        /* YouTube-Style Bottom Navigation Bar */
-        #yt-bottom-nav {
+        /* Bottom Nav */
+        #bottom-nav {
             display: none;
             position: fixed;
-            bottom: 0;
             left: 0;
             right: 0;
+            bottom: 0;
+            background: rgba(9, 20, 30, 0.97);
+            border-top: 1px solid var(--aqua-dim);
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
             z-index: 900;
-            background: rgba(6, 12, 20, 0.96);
-            backdrop-filter: blur(14px);
-            border-top: 1px solid rgba(0, 229, 255, 0.25);
-            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.65);
-            padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
         }
-        .yt-nav-inner {
-            max-width: 440px;
+        .nav-inner {
+            max-width: 460px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 4px;
         }
-        .yt-nav-btn, .yt-nav-link {
+        .nav-btn {
             background: transparent;
             border: none;
-            color: #82a3b8;
+            color: var(--muted);
+            padding: 6px 4px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             gap: 3px;
-            padding: 6px 4px;
-            border-radius: 12px;
             cursor: pointer;
-            text-decoration: none;
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            transition: color 0.18s, background 0.18s;
         }
-        .yt-nav-icon {
-            font-size: 17px;
-            line-height: 1;
-        }
-        .yt-nav-btn.active {
+        .nav-btn.active {
             color: var(--aqua);
-            background: rgba(0, 229, 255, 0.12);
-        }
-        .yt-nav-link {
-            color: #4cc2ff;
+            background: rgba(0, 216, 240, 0.12);
         }
     </style>
 </head>
 <body>
 
-<!-- Background Song (amar.mp3) -->
 <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
 
-<!-- Small Mute / Unmute Button -->
-<button type="button" id="audio-toggle-btn" title="Mute / Unmute Music" onclick="toggleAudio()">🔊</button>
-
-<!-- Rotating Watery Background & Rain Canvas -->
-<div class="bg-spinner-wrap">
-    <div class="rotating-ring"></div>
-</div>
-<canvas id="rain-canvas"></canvas>
-
-<!-- Spinning Splash Screen on Open -->
-<div id="loader-screen">
-    <div class="spinner-ring"></div>
-    <div class="loader-brand">02 MODZ <span>XP OFC</span></div>
-    <div class="loader-sub">LOADING WATER SYSTEM...</div>
-</div>
-
-<div class="container">
-    <!-- Top Banner -->
-    <div class="banner-card">
-        <img src="images (2).jpeg" alt="Banner" class="banner-img">
-        <div class="banner-overlay">
-            <div class="badge">OFC / XP / PREMIUM</div>
-            <div>
-                <div class="section-sub">— 02 MODZ XP OFC</div>
-                <div class="banner-title">SILENT. LETHAL.<br><span>PREMIUM.</span></div>
-            </div>
+<div class="app">
+    <!-- Top Header -->
+    <div class="top-bar">
+        <div>
+            <div class="brand-title"><span class="live-dot"></span>02 MODZ XP OFC</div>
+            <div class="brand-sub">Developer: @AmarRex10</div>
         </div>
-        <div class="banner-footer">
-            <span>DEVELOPER : @AMARREX10</span>
-            <span><span class="online-dot"></span>ONLINE</span>
+        <div class="top-actions">
+            <button type="button" class="pill-btn logout-btn" id="logoutBtn" onclick="logout()">Log out</button>
+            <button type="button" id="audio-toggle-btn" title="Mute / Unmute" onclick="toggleAudio()">🔇</button>
         </div>
     </div>
 
-    <!-- Login Section -->
+    <!-- Login -->
     <div id="login-section" class="card">
-        <div class="card-header">
-            <div class="brand">
-                <img src="images (2).jpeg" alt="Logo">
-                <div class="brand-text">
-                    <h3>02 MODZ</h3>
-                    <p>XP OFC CONTROL</p>
-                </div>
-            </div>
-            <div class="gate-pill"><span class="online-dot"></span>KEY GATE</div>
-        </div>
-
-        <div class="section-sub">— PREMIUM ACCESS CONTROL</div>
-        <div class="main-heading">02 MODZ XP<br>OFC PREMIUM</div>
-        <p class="desc">Enter your license key to unlock Home, set up vid, and Hologram tabs.</p>
-
-        <label class="label" for="keyInput">LICENSE KEY</label>
-        <div class="input-group">
-            <span class="key-icon">⚿</span>
-            <input type="text" id="keyInput" placeholder="XX-XXXX-XX-XX" autocomplete="off">
-        </div>
-
-        <button class="btn" id="unlockBtn" onclick="verifyKey()">UNLOCK ↗</button>
-
-        <div class="dev-box">
-            <span>Developer</span>
-            <strong>@AmarRex10</strong>
-        </div>
-
+        <label class="label" for="keyInput">License Key (Up to 1000 Devices)</label>
+        <input type="text" id="keyInput" class="key-input" placeholder="02-MODZ-2D-VIP" autocomplete="off">
+        <button type="button" class="primary-btn" id="unlockBtn" onclick="verifyKey()">Unlock</button>
         <div id="statusMsg" class="status-msg"></div>
-
-        <div class="footer-checks">
-            <span>● LIVE KEY VALIDATION</span>
-            <span>● VIP ACCESS ACTIVE</span>
-        </div>
     </div>
 
-    <!-- Home Tab -->
+    <!-- Home Tab (2-Column Bundle Grid) -->
     <div id="dashboard">
         <div class="card">
-            <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— HOME</div>
-                <button type="button" class="small-logout-link" onclick="logout()">Log out</button>
+            <div class="key-head">
+                <span class="label" style="margin:0;">Active Key</span>
+                <span class="active-badge">● active</span>
             </div>
+            <div class="key-val" id="activeKeyDisplay">—</div>
 
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-label">ACTIVE KEY</div>
-                    <div class="stat-val" id="activeKeyDisplay">—</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">2-DAY TIMER LEFT</div>
-                    <div class="timer-big" id="expiryDisplay">—</div>
-                </div>
-            </div>
+            <span class="label">2-Day Timer Left</span>
+            <div class="timer-val" id="expiryDisplay">—</div>
 
-            <div class="dev-box">
-                <span>Developer</span>
-                <strong>@AmarRex10</strong>
+            <div class="meta-row">
+                <span id="devicePoolDisplay">Pool: 0 / 1000 devices</span>
+                <span id="deviceIdDisplay">Device: —</span>
             </div>
         </div>
 
-        <!-- Packs -->
-        <div class="pack-card">
-            <div class="pack-media">
-                <img src="v3.jpg" alt="Pack V3" onerror="this.parentElement.style.display='none'">
-            </div>
-            <div class="pack-info">
-                <div class="pack-top">
-                    <div class="pack-title">VIP Pack — V3</div>
-                    <div class="pack-tag">VIP V3</div>
+        <div class="grid-2">
+            <div class="pack-tile">
+                <img src="v3.jpg" alt="VIP Pack V3" onerror="this.style.display='none'">
+                <div class="pack-body">
+                    <div>
+                        <div class="pack-title">VIP Pack — V3</div>
+                        <div class="pack-file">com.dts.freefireth3.zip</div>
+                    </div>
+                    <a href="com.dts.freefireth3.zip" download="com.dts.freefireth3.zip" class="dl-btn">DOWNLOAD</a>
                 </div>
-                <div class="pack-file">File: com.dts.freefireth3.zip</div>
-                <a href="com.dts.freefireth3.zip" download="com.dts.freefireth3.zip" class="btn">Download</a>
             </div>
-        </div>
 
-        <div class="pack-card">
-            <div class="pack-media">
-                <img src="v2.jpg" alt="Pack V2" onerror="this.parentElement.style.display='none'">
-            </div>
-            <div class="pack-info">
-                <div class="pack-top">
-                    <div class="pack-title">VIP Pack — V2</div>
-                    <div class="pack-tag">VIP V2</div>
+            <div class="pack-tile">
+                <img src="v2.jpg" alt="VIP Pack V2" onerror="this.style.display='none'">
+                <div class="pack-body">
+                    <div>
+                        <div class="pack-title">VIP Pack — V2</div>
+                        <div class="pack-file">com.dts.freefireth2.zip</div>
+                    </div>
+                    <a href="com.dts.freefireth2.zip" download="com.dts.freefireth2.zip" class="dl-btn">DOWNLOAD</a>
                 </div>
-                <div class="pack-file">File: com.dts.freefireth2.zip</div>
-                <a href="com.dts.freefireth2.zip" download="com.dts.freefireth2.zip" class="btn">Download</a>
             </div>
-        </div>
 
-        <div class="pack-card">
-            <div class="pack-media">
-                <img src="p2.jpg" alt="Pack P2" onerror="this.parentElement.style.display='none'">
-            </div>
-            <div class="pack-info">
-                <div class="pack-top">
-                    <div class="pack-title">VIP Pack — P2</div>
-                    <div class="pack-tag">PACK P2</div>
+            <div class="pack-tile">
+                <img src="p2.jpg" alt="VIP Pack P2" onerror="this.style.display='none'">
+                <div class="pack-body">
+                    <div>
+                        <div class="pack-title">VIP Pack — P2</div>
+                        <div class="pack-file">com.dts.freefireth4.zip</div>
+                    </div>
+                    <a href="com.dts.freefireth4.zip" download="com.dts.freefireth4.zip" class="dl-btn">DOWNLOAD</a>
                 </div>
-                <div class="pack-file">File: com.dts.freefireth4.zip</div>
-                <a href="com.dts.freefireth4.zip" download="com.dts.freefireth4.zip" class="btn">Download</a>
             </div>
-        </div>
 
-        <div class="pack-card">
-            <div class="pack-media">
-                <img src="p1.jpg" alt="Pack P1" onerror="this.parentElement.style.display='none'">
-            </div>
-            <div class="pack-info">
-                <div class="pack-top">
-                    <div class="pack-title">VIP Pack — P1</div>
-                    <div class="pack-tag">LATEST P1</div>
+            <div class="pack-tile">
+                <img src="p1.jpg" alt="VIP Pack P1" onerror="this.style.display='none'">
+                <div class="pack-body">
+                    <div>
+                        <div class="pack-title">VIP Pack — P1</div>
+                        <div class="pack-file">com.dts.freefireth5.zip</div>
+                    </div>
+                    <a href="com.dts.freefireth5.zip" download="com.dts.freefireth5.zip" class="dl-btn">DOWNLOAD</a>
                 </div>
-                <div class="pack-file">File: com.dts.freefireth5.zip</div>
-                <a href="com.dts.freefireth5.zip" download="com.dts.freefireth5.zip" class="btn">Download</a>
             </div>
         </div>
     </div>
 
-    <!-- Separate Page for set up vid Only -->
+    <!-- Separate set up vid Page -->
     <div id="setup-video-page">
         <div class="card">
-            <div class="top-mini-bar">
-                <div class="section-sub" style="margin-bottom: 0;">— SET UP VID PAGE</div>
-                <div class="pack-tag">SETUP.MP4</div>
-            </div>
-            <div class="main-heading" style="font-size: 20px; margin-top: 6px;">set up vid</div>
-
-            <div class="video-wrapper">
+            <div class="pack-title" style="font-size:17px;">set up vid</div>
+            <div class="video-wrap">
                 <video id="setupVideo" controls controlsList="nodownload" playsinline preload="metadata">
                     <source src="setup.mp4" type="video/mp4">
-                    Your browser does not support HTML5 video.
                 </video>
             </div>
-
-            <div class="dev-box" style="margin-top: 0; margin-bottom: 14px;">
-                <span>Developer</span>
-                <strong>@AmarRex10</strong>
-            </div>
-
-            <button type="button" class="btn" onclick="switchTab('home')">← Back to Home</button>
+            <button type="button" class="primary-btn" onclick="switchTab('home')">Back to Home</button>
         </div>
     </div>
 
-    <!-- Separate Hologram Tab -->
+    <!-- Separate Hologram Page -->
     <div id="hologram-page">
-        <div class="pack-card">
-            <div class="pack-media">
-                <img src="holo.png" alt="Hologram" onerror="this.parentElement.style.display='none'">
-            </div>
-            <div class="pack-info">
-                <div class="pack-top">
-                    <div class="pack-title">HOLOGRAM</div>
-                    <div class="pack-tag">HOLO.PNG</div>
+        <div class="grid-2">
+            <div class="pack-tile">
+                <img src="holo.png" alt="Hologram" onerror="this.style.display='none'">
+                <div class="pack-body">
+                    <div>
+                        <div class="pack-title">HOLOGRAM</div>
+                        <div class="pack-file">holograms .zip</div>
+                    </div>
+                    <a href="holograms%20.zip" download="holograms .zip" class="dl-btn">DOWNLOAD</a>
                 </div>
-                <div class="pack-file">File: holograms .zip</div>
-                <a href="holograms%20.zip" download="holograms .zip" class="btn">Download</a>
+            </div>
+
+            <div class="pack-tile">
+                <img src="holoxp.png" alt="Hologram XP" onerror="this.style.display='none'">
+                <div class="pack-body">
+                    <div>
+                        <div class="pack-title">HOLOGRAM XP</div>
+                        <div class="pack-file">obb56 Hologram.zip</div>
+                    </div>
+                    <a href="obb56%20Hologram.zip" download="obb56 Hologram.zip" class="dl-btn">DOWNLOAD</a>
+                </div>
             </div>
         </div>
+    </div>
 
-        <div class="pack-card">
-            <div class="pack-media">
-                <img src="holoxp.png" alt="Hologram XP" onerror="this.parentElement.style.display='none'">
-            </div>
-            <div class="pack-info">
-                <div class="pack-top">
-                    <div class="pack-title">HOLOGRAM XP</div>
-                    <div class="pack-tag">HOLOXP.PNG</div>
-                </div>
-                <div class="pack-file">File: obb56 Hologram.zip</div>
-                <a href="obb56%20Hologram.zip" download="obb56 Hologram.zip" class="btn">Download</a>
-                <div class="dev-box">
-                    <span>Developer</span>
-                    <strong>@AmarRex10</strong>
-                </div>
-            </div>
+    <!-- Telegram Page -->
+    <div id="telegram-page">
+        <div class="card">
+            <div class="pack-title" style="font-size:17px;margin-bottom:6px;">Telegram Channel</div>
+            <div class="pack-file" style="margin-bottom:14px;">@Z4xbanmodz — updates & new keys</div>
+            <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="primary-btn" style="display:block;text-align:center;text-decoration:none;">Open Telegram</a>
         </div>
     </div>
 </div>
 
-<!-- YouTube-Style Bottom Navigation Bar -->
-<nav id="yt-bottom-nav" aria-label="Bottom Navigation">
-    <div class="yt-nav-inner">
-        <button type="button" class="yt-nav-btn active" id="nav-home" onclick="switchTab('home')">
-            <span class="yt-nav-icon">🏠</span>
-            <span>Home</span>
-        </button>
-        <button type="button" class="yt-nav-btn" id="nav-setup-video" onclick="switchTab('setup-video')">
-            <span class="yt-nav-icon">🎬</span>
-            <span>set up vid</span>
-        </button>
-        <button type="button" class="yt-nav-btn" id="nav-hologram" onclick="switchTab('hologram')">
-            <span class="yt-nav-icon">🔮</span>
-            <span>Hologram</span>
-        </button>
-        <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="yt-nav-link">
-            <span class="yt-nav-icon">✈</span>
-            <span>Telegram</span>
-        </a>
+<!-- Bottom Navigation -->
+<nav id="bottom-nav">
+    <div class="nav-inner">
+        <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')">🏠<span>Home</span></button>
+        <button type="button" class="nav-btn" id="nav-setup-video" onclick="switchTab('setup-video')">▶<span>set up vid</span></button>
+        <button type="button" class="nav-btn" id="nav-hologram" onclick="switchTab('hologram')">🌐<span>Hologram</span></button>
+        <button type="button" class="nav-btn" id="nav-telegram" onclick="switchTab('telegram')">✈<span>Telegram</span></button>
     </div>
 </nav>
 
 <script>
+    const DEFAULT_MAX_DEVICES = 1000;
     let countdownInterval = null;
-    let isMuted = false;
+    let isMuted = true;
 
-    /* Water Rain Animation */
-    (function initWaterRain() {
-        const canvas = document.getElementById('rain-canvas');
-        const ctx = canvas.getContext('2d');
-        let drops = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            const count = Math.min(95, Math.floor(canvas.width / 5));
-            drops = Array.from({ length: count }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                len: 10 + Math.random() * 18,
-                speed: 3.5 + Math.random() * 5.5,
-                alpha: 0.16 + Math.random() * 0.34,
-                width: 1 + Math.random() * 1.1
-            }));
+    function getDeviceId() {
+        let id = localStorage.getItem("modz_device_id");
+        if (!id) {
+            id = "DEV-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+            localStorage.setItem("modz_device_id", id);
         }
+        return id;
+    }
 
-        function drawRain() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (const d of drops) {
-                const grad = ctx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
-                grad.addColorStop(0, 'rgba(0, 229, 255, 0)');
-                grad.addColorStop(1, `rgba(0, 229, 255, ${d.alpha})`);
-                ctx.strokeStyle = grad;
-                ctx.lineWidth = d.width;
-                ctx.beginPath();
-                ctx.moveTo(d.x, d.y);
-                ctx.lineTo(d.x, d.y + d.len);
-                ctx.stroke();
+    function claimDeviceSlot(key, maxDevices) {
+        const deviceId = getDeviceId();
+        const poolKey = "modz_pool_" + key;
+        const raw = localStorage.getItem(poolKey);
+        let devices = [];
+        try { devices = raw ? JSON.parse(raw) : []; } catch { devices = []; }
 
-                d.y += d.speed;
-                if (d.y > canvas.height) {
-                    d.y = -d.len;
-                    d.x = Math.random() * canvas.width;
-                }
+        if (!devices.includes(deviceId)) {
+            if (devices.length >= maxDevices) {
+                return { ok: false, count: devices.length, max: maxDevices, deviceId };
             }
-            requestAnimationFrame(drawRain);
+            devices.push(deviceId);
+            localStorage.setItem(poolKey, JSON.stringify(devices));
         }
-
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-        drawRain();
-    })();
+        return { ok: true, count: devices.length, max: maxDevices, deviceId };
+    }
 
     function playBgMusic() {
-        const audio = document.getElementById('bgMusic');
-        const btn = document.getElementById('audio-toggle-btn');
-        if (!audio) return;
-        audio.muted = isMuted;
-        audio.play().catch(() => {});
-        if (btn) btn.style.display = 'flex';
+        const a = document.getElementById("bgMusic");
+        const b = document.getElementById("audio-toggle-btn");
+        if (!a) return;
+        a.muted = isMuted;
+        a.play().catch(() => {});
+        if (b) {
+            b.style.display = "flex";
+            b.textContent = isMuted ? "🔇" : "🔊";
+        }
     }
 
     function stopBgMusic() {
-        const audio = document.getElementById('bgMusic');
-        const btn = document.getElementById('audio-toggle-btn');
-        if (audio) {
-            audio.pause();
-            audio.currentTime = 0;
-        }
-        if (btn) btn.style.display = 'none';
+        const a = document.getElementById("bgMusic");
+        const b = document.getElementById("audio-toggle-btn");
+        if (a) { a.pause(); a.currentTime = 0; }
+        if (b) b.style.display = "none";
     }
 
     function toggleAudio() {
-        const audio = document.getElementById('bgMusic');
-        const btn = document.getElementById('audio-toggle-btn');
-        if (!audio) return;
+        const a = document.getElementById("bgMusic");
+        const b = document.getElementById("audio-toggle-btn");
+        if (!a) return;
         isMuted = !isMuted;
-        audio.muted = isMuted;
-        if (!isMuted) audio.play().catch(() => {});
-        if (btn) btn.textContent = isMuted ? '🔇' : '🔊';
+        a.muted = isMuted;
+        if (!isMuted) a.play().catch(() => {});
+        if (b) b.textContent = isMuted ? "🔇" : "🔊";
     }
 
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            const loader = document.getElementById('loader-screen');
-            loader.classList.add('fade-out');
-        }, 700);
-    });
-
-    function setActiveNav(tabName) {
-        document.querySelectorAll('.yt-nav-btn').forEach(btn => btn.classList.remove('active'));
-        const activeBtn = document.getElementById('nav-' + tabName);
-        if (activeBtn) activeBtn.classList.add('active');
+    function hideAllViews() {
+        ["login-section", "dashboard", "setup-video-page", "hologram-page", "telegram-page"]
+            .forEach(id => document.getElementById(id).style.display = "none");
     }
 
-    function hideAllMainViews() {
-        document.getElementById('login-section').style.display = 'none';
-        document.getElementById('hologram-page').style.display = 'none';
-        document.getElementById('setup-video-page').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'none';
-    }
+    function switchTab(tab) {
+        const vid = document.getElementById("setupVideo");
+        if (vid && tab !== "setup-video") vid.pause();
 
-    function switchTab(tabName) {
-        const video = document.getElementById('setupVideo');
-        if (video && tabName !== 'setup-video') video.pause();
-
-        hideAllMainViews();
-        document.getElementById('yt-bottom-nav').style.display = 'block';
+        hideAllViews();
+        document.getElementById("bottom-nav").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-block";
         playBgMusic();
 
-        if (tabName === 'home') {
-            document.getElementById('dashboard').style.display = 'block';
-            setActiveNav('home');
-        } else if (tabName === 'setup-video') {
-            document.getElementById('setup-video-page').style.display = 'block';
-            setActiveNav('setup-video');
-            if (video) video.play().catch(() => {});
-        } else if (tabName === 'hologram') {
-            document.getElementById('hologram-page').style.display = 'block';
-            setActiveNav('hologram');
-        }
+        document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+        document.getElementById("nav-" + tab)?.classList.add("active");
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tab === "home") document.getElementById("dashboard").style.display = "block";
+        if (tab === "setup-video") document.getElementById("setup-video-page").style.display = "block";
+        if (tab === "hologram") document.getElementById("hologram-page").style.display = "block";
+        if (tab === "telegram") document.getElementById("telegram-page").style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function formatRemaining(msLeft) {
-        if (msLeft <= 0) return "EXPIRED";
-        const totalSec = Math.floor(msLeft / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hrs = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-        return `${days}d ${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    function formatRemaining(ms) {
+        if (ms <= 0) return "EXPIRED";
+        const s = Math.floor(ms / 1000);
+        const d = Math.floor(s / 86400);
+        const h = Math.floor((s % 86400) / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(sec).padStart(2, "0")}s`;
     }
 
-    function startTwoDayCounter(endTimeMs) {
+    function startTwoDayCounter(endMs) {
         if (countdownInterval) clearInterval(countdownInterval);
-        const displayEl = document.getElementById('expiryDisplay');
-
-        function tick() {
-            const left = endTimeMs - Date.now();
+        const el = document.getElementById("expiryDisplay");
+        const tick = () => {
+            const left = endMs - Date.now();
             if (left <= 0) {
                 clearInterval(countdownInterval);
-                displayEl.textContent = "EXPIRED";
-                alert("Your 2-day key has expired!");
+                el.textContent = "EXPIRED";
                 logout();
                 return;
             }
-            displayEl.textContent = formatRemaining(left);
-        }
-
+            el.textContent = formatRemaining(left);
+        };
         tick();
         countdownInterval = setInterval(tick, 1000);
     }
 
     async function verifyKey() {
-        const input = document.getElementById('keyInput').value.trim();
-        const statusMsg = document.getElementById('statusMsg');
-        const btn = document.getElementById('unlockBtn');
+        const input = document.getElementById("keyInput").value.trim();
+        const status = document.getElementById("statusMsg");
+        const btn = document.getElementById("unlockBtn");
 
         if (!input) {
-            statusMsg.textContent = "Error: Please enter a license key!";
-            statusMsg.className = "status-msg error";
+            status.textContent = "Please enter a license key.";
+            status.className = "status-msg error";
             return;
         }
 
         btn.disabled = true;
-        btn.textContent = "CHECKING...";
-        statusMsg.textContent = "";
+        btn.textContent = "Checking...";
+        status.textContent = "";
 
         try {
-            const response = await fetch('keys.json?t=' + new Date().getTime());
-            if (!response.ok) throw new Error("keys.json file not found");
-
-            const data = await response.json();
-            const found = data.keys.find(item => item.key === input);
+            const res = await fetch("keys.json?t=" + Date.now());
+            if (!res.ok) throw new Error("keys.json not found");
+            const data = await res.json();
+            const found = (data.keys || []).find(item => item.key === input);
 
             if (!found) {
-                statusMsg.textContent = "Error: Invalid license key!";
-                statusMsg.className = "status-msg error";
-            } else {
-                const twoDaysMs = (found.days || 2) * 24 * 60 * 60 * 1000;
-                const storageKey = "key_end_" + found.key;
-                let endTime = Number(localStorage.getItem(storageKey));
-
-                if (!endTime) {
-                    endTime = Date.now() + twoDaysMs;
-                    localStorage.setItem(storageKey, String(endTime));
-                }
-
-                if (Date.now() > endTime) {
-                    statusMsg.textContent = "Error: This 2-day license key has expired!";
-                    statusMsg.className = "status-msg error";
-                } else if (found.expiry && new Date().toISOString().split('T')[0] > found.expiry) {
-                    statusMsg.textContent = "Error: This license key has expired!";
-                    statusMsg.className = "status-msg error";
-                } else {
-                    statusMsg.textContent = "Success! Entering dashboard...";
-                    statusMsg.className = "status-msg success";
-                    document.getElementById('activeKeyDisplay').textContent = found.key;
-                    startTwoDayCounter(endTime);
-                    playBgMusic();
-
-                    setTimeout(() => {
-                        switchTab('home');
-                    }, 600);
-                }
+                status.textContent = "Invalid license key.";
+                status.className = "status-msg error";
+                return;
             }
+
+            if (found.expiry && new Date().toISOString().split("T")[0] > found.expiry) {
+                status.textContent = "License key expired.";
+                status.className = "status-msg error";
+                return;
+            }
+
+            const maxDevices = Number(found.maxDevices) || DEFAULT_MAX_DEVICES;
+            const slot = claimDeviceSlot(found.key, maxDevices);
+            if (!slot.ok) {
+                status.textContent = `Device limit reached (${slot.max}/${slot.max}).`;
+                status.className = "status-msg error";
+                return;
+            }
+
+            const durationMs = (found.days || 2) * 86400000;
+            const timerKey = "key_end_" + found.key + "_" + slot.deviceId;
+            let endTime = Number(localStorage.getItem(timerKey));
+            if (!endTime) {
+                endTime = Date.now() + durationMs;
+                localStorage.setItem(timerKey, String(endTime));
+            }
+
+            if (Date.now() > endTime) {
+                status.textContent = "Your 2-day key timer expired.";
+                status.className = "status-msg error";
+                return;
+            }
+
+            document.getElementById("activeKeyDisplay").textContent = found.key;
+            document.getElementById("devicePoolDisplay").textContent = `Pool: ${slot.count} / ${slot.max} devices`;
+            document.getElementById("deviceIdDisplay").textContent = `Device: ${slot.deviceId}`;
+            startTwoDayCounter(endTime);
+            playBgMusic();
+            switchTab("home");
         } catch (err) {
-            statusMsg.textContent = "Error: " + err.message;
-            statusMsg.className = "status-msg error";
+            status.textContent = "Error: " + err.message;
+            status.className = "status-msg error";
         } finally {
             btn.disabled = false;
-            btn.textContent = "UNLOCK ↗";
+            btn.textContent = "Unlock";
         }
     }
 
     function logout() {
         if (countdownInterval) clearInterval(countdownInterval);
-        const video = document.getElementById('setupVideo');
-        if (video) video.pause();
+        document.getElementById("setupVideo")?.pause();
         stopBgMusic();
-        document.getElementById('yt-bottom-nav').style.display = 'none';
-        hideAllMainViews();
-        document.getElementById('login-section').style.display = 'block';
-        document.getElementById('keyInput').value = '';
-        document.getElementById('statusMsg').textContent = '';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById("bottom-nav").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "none";
+        hideAllViews();
+        document.getElementById("login-section").style.display = "block";
+        document.getElementById("keyInput").value = "";
+        document.getElementById("statusMsg").textContent = "";
     }
 
-    document.getElementById('keyInput').addEventListener('keypress', function (e) {
-        if (e.key === 'Enter') verifyKey();
+    document.getElementById("keyInput").addEventListener("keypress", e => {
+        if (e.key === "Enter") verifyKey();
     });
 </script>
-
 </body>
 </html>
