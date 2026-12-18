@@ -2,15 +2,9 @@
   "keys": [
     {
       "key": "02-MODZ-2D-VIP",
-      "days": 2
-    },
-    {
-      "key": "FF-2DAYS-01",
-      "days": 2
-    },
-    {
-      "key": "TEST-KEY-01",
-      "expiry": "2027-01-01"
+      "days": 2,
+      "maxDevices": 1000,
+      "expiry": "2027-12-31"
     }
   ]
 }
