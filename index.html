@@ -370,6 +370,12 @@
       animation: panelReveal 0.3s ease both;
     }
 
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .product-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -392,7 +398,7 @@
     }
 
     .content { padding: 18px; }
-    h1 { font-size: 20px; margin-bottom: 14px; }
+    h1, h2 { font-size: 20px; margin-bottom: 14px; }
 
     .download-btn {
       width: 100%;
@@ -491,7 +497,7 @@
         <button class="tab-btn" type="button" data-tab="videoTab">Setup Video</button>
       </nav>
 
-      <!-- Hologram Section (Direct Download, No Key) -->
+      <!-- Hologram Section -->
       <div class="section active" id="hologramTab">
         <div class="product-card">
           <div class="preview-wrap">
@@ -505,16 +511,40 @@
         </div>
       </div>
 
-      <!-- Bundle Section (Direct Download, No Key) -->
+      <!-- Bundle Section -->
       <div class="section" id="bundleTab">
-        <div class="product-card">
-          <div class="preview-wrap">
-            <img src="BEN10.png" alt="Bundle" />
+        <div class="stack">
+          <div class="product-card">
+            <div class="preview-wrap">
+              <img src="BEN10.png" alt="BEN 10 BUNDLE" />
+            </div>
+            <div class="content">
+              <h2 id="ben10Title">BEN 10 BUNDLE</h2>
+              <button class="download-btn" data-dl="ben10" type="button">Download</button>
+              <div class="status" id="status-ben10" style="margin-top:10px;"></div>
+            </div>
           </div>
-          <div class="content">
-            <h1 id="bundleTitle">BEN 10 BUNDLE</h1>
-            <button class="download-btn" id="downloadBundleBtn" type="button">Download</button>
-            <div class="status" id="bundleStatus" style="margin-top:10px;"></div>
+
+          <div class="product-card">
+            <div class="preview-wrap">
+              <img src="alien.png" alt="ALIEN X" />
+            </div>
+            <div class="content">
+              <h2 id="alienxTitle">ALIEN X</h2>
+              <button class="download-btn" data-dl="alienx" type="button">Download</button>
+              <div class="status" id="status-alienx" style="margin-top:10px;"></div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="preview-wrap">
+              <img src="heatblast.png" alt="HEATBLAST" />
+            </div>
+            <div class="content">
+              <h2 id="heatblastTitle">HEATBLAST</h2>
+              <button class="download-btn" data-dl="heatblast" type="button">Download</button>
+              <div class="status" id="status-heatblast" style="margin-top:10px;"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -528,7 +558,7 @@
             </video>
           </div>
           <div class="content">
-            <h1>Setup Video</h1>
+            <h2>Setup Video</h2>
           </div>
         </div>
       </div>
@@ -544,12 +574,15 @@
 
   <script>
     const HOLOGRAM_ID = "holoxp";
-    const BUNDLE_ID = "ben10";
     const AUTH_STORAGE = "modz_free_auth_ok";
 
     let configData = {
       hologram: { title: "HOLOGRAM XP", file: "com.dts.freefiremax.zip", keys: [] },
-      bundle: { title: "BEN 10 BUNDLE", file: "BEN 10 FF+FFMAX.zip", keys: [] }
+      bundles: {
+        ben10: { title: "BEN 10 BUNDLE", file: "BEN 10 FF+FFMAX.zip" },
+        alienx: { title: "ALIEN X", file: "ALIEN X 👽.zip" },
+        heatblast: { title: "HEATBLAST", file: "HEATBLAST🔥.zip" }
+      }
     };
 
     const bgMusic = document.getElementById("bgMusic");
@@ -564,11 +597,8 @@
     const logoutBtn = document.getElementById("logoutBtn");
 
     const hologramTitle = document.getElementById("hologramTitle");
-    const bundleTitle = document.getElementById("bundleTitle");
     const downloadHologramBtn = document.getElementById("downloadHologramBtn");
-    const downloadBundleBtn = document.getElementById("downloadBundleBtn");
     const holoStatus = document.getElementById("holoStatus");
-    const bundleStatus = document.getElementById("bundleStatus");
 
     function updateMusicLabels() {
       const label = bgMusic.paused ? "MUSIC: OFF" : "MUSIC: ON";
@@ -596,7 +626,9 @@
 
     function applyConfigUI() {
       hologramTitle.textContent = configData.hologram.title || "HOLOGRAM XP";
-      bundleTitle.textContent = configData.bundle.title || "BEN 10 BUNDLE";
+      document.getElementById("ben10Title").textContent = configData.bundles.ben10?.title || "BEN 10 BUNDLE";
+      document.getElementById("alienxTitle").textContent = configData.bundles.alienx?.title || "ALIEN X";
+      document.getElementById("heatblastTitle").textContent = configData.bundles.heatblast?.title || "HEATBLAST";
     }
 
     async function loadConfig() {
@@ -605,7 +637,7 @@
       const data = await res.json();
 
       const holo = data?.holograms?.[HOLOGRAM_ID];
-      const bnd = data?.bundles?.[BUNDLE_ID];
+      const bnd = data?.bundles || {};
 
       configData = {
         hologram: {
@@ -613,10 +645,19 @@
           file: holo?.file || "com.dts.freefiremax.zip",
           keys: Array.isArray(holo?.keys) ? holo.keys : []
         },
-        bundle: {
-          title: bnd?.title || "BEN 10 BUNDLE",
-          file: bnd?.file || "BEN 10 FF+FFMAX.zip",
-          keys: Array.isArray(bnd?.keys) ? bnd.keys : []
+        bundles: {
+          ben10: {
+            title: bnd.ben10?.title || "BEN 10 BUNDLE",
+            file: bnd.ben10?.file || "BEN 10 FF+FFMAX.zip"
+          },
+          alienx: {
+            title: bnd.alienx?.title || "ALIEN X",
+            file: bnd.alienx?.file || "ALIEN X 👽.zip"
+          },
+          heatblast: {
+            title: bnd.heatblast?.title || "HEATBLAST",
+            file: bnd.heatblast?.file || "HEATBLAST🔥.zip"
+          }
         }
       };
       applyConfigUI();
@@ -689,7 +730,6 @@
 
     logoutBtn.addEventListener("click", showLogin);
 
-    // Tabs
     const tabBtns = document.querySelectorAll(".tab-btn");
     const sections = document.querySelectorAll(".section");
     tabBtns.forEach((btn) => {
@@ -702,14 +742,13 @@
 
     function triggerFileDownload(fileName) {
       const a = document.createElement("a");
-      a.href = fileName;
+      a.href = encodeURI(fileName);
       a.download = fileName;
       document.body.appendChild(a);
       a.click();
       a.remove();
     }
 
-    // Direct Downloads (No Key on Hologram or Bundle)
     downloadHologramBtn.addEventListener("click", () => {
       toggleMusic(true);
       const fileName = configData.hologram.file || "com.dts.freefiremax.zip";
@@ -718,12 +757,19 @@
       holoStatus.className = "status ok";
     });
 
-    downloadBundleBtn.addEventListener("click", () => {
-      toggleMusic(true);
-      const fileName = configData.bundle.file || "BEN 10 FF+FFMAX.zip";
-      triggerFileDownload(fileName);
-      bundleStatus.textContent = "Downloading...";
-      bundleStatus.className = "status ok";
+    document.querySelectorAll("[data-dl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleMusic(true);
+        const key = btn.dataset.dl;
+        const item = configData.bundles[key];
+        if (!item) return;
+        triggerFileDownload(item.file);
+        const statusEl = document.getElementById(`status-${key}`);
+        if (statusEl) {
+          statusEl.textContent = "Downloading...";
+          statusEl.className = "status ok";
+        }
+      });
     });
   </script>
 </body>
