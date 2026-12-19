@@ -10,7 +10,7 @@
             --red-glow: rgba(255, 30, 66, 0.38);
             --red-dim: rgba(255, 30, 66, 0.28);
             --black: #050406;
-            --panel: rgba(16, 11, 18, 0.9);
+            --panel: rgba(16, 11, 18, 0.92);
             --panel-2: #18101c;
             --text: #f7f3f7;
             --muted: #a698ad;
@@ -32,62 +32,18 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 16px 14px 92px;
+            padding: 16px 14px 128px;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* Spinning Profile Background */
-        .bg-profile-wrap {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(circle at 50% 25%, rgba(255, 30, 66, 0.16), transparent 58%),
-                linear-gradient(180deg, #060408 0%, #0d0509 55%, #040305 100%);
-        }
-        .bg-profile-orbit {
-            position: relative;
-            width: 340px;
-            height: 340px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: bgOrbitSpin 22s linear infinite;
-            opacity: 0.22;
-        }
-        .bg-profile-orbit::before {
-            content: "";
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            border: 2px dashed rgba(255, 30, 66, 0.65);
-        }
-        .bg-profile-orbit img {
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            object-fit: cover;
-            filter: blur(1px) saturate(1.25) contrast(1.1);
-            box-shadow: 0 0 60px rgba(255, 30, 66, 0.45);
-        }
-        @keyframes bgOrbitSpin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Rain Canvas */
+        /* Red Rain Canvas behind UI */
         #rain-canvas {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
+            z-index: 0;
             pointer-events: none;
         }
 
@@ -145,6 +101,8 @@
         .app {
             width: 100%;
             max-width: 440px;
+            position: relative;
+            z-index: 2;
         }
 
         /* Header with channel ic_launcher.png */
@@ -268,6 +226,41 @@
         .ok { color: var(--ok); }
         .err { color: var(--err); }
 
+        /* Spinning Profile in the Middle above Bottom Bar */
+        .mid-spinner-wrap {
+            position: fixed;
+            left: 50%;
+            bottom: 72px;
+            transform: translateX(-50%);
+            z-index: 920;
+            pointer-events: none;
+        }
+        .mid-spinner-ring {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            padding: 3px;
+            border: 2.5px solid transparent;
+            border-top-color: var(--red);
+            border-right-color: #ff758f;
+            box-shadow: 0 0 22px var(--red-glow);
+            animation: midSpin 4.5s linear infinite;
+            background: rgba(10, 7, 12, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mid-spinner-ring img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+        @keyframes midSpin {
+            to { transform: rotate(360deg); }
+        }
+
         /* Key Modal */
         #key-modal {
             display: none;
@@ -379,12 +372,6 @@
 
 <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
 
-<!-- Spinning Profile Background & Red Rain -->
-<div class="bg-profile-wrap">
-    <div class="bg-profile-orbit">
-        <img src="ic_launcher.png" alt="Background Profile" onerror="this.style.display='none'">
-    </div>
-</div>
 <canvas id="rain-canvas"></canvas>
 
 <!-- Fast Spin Intro + Welcome -->
@@ -420,6 +407,13 @@
 
             <div class="status" id="statusMsg"></div>
         </div>
+    </div>
+</div>
+
+<!-- Spinning Profile above Home & Telegram -->
+<div class="mid-spinner-wrap" aria-hidden="true">
+    <div class="mid-spinner-ring">
+        <img src="ic_launcher.png" alt="" onerror="this.style.display='none'">
     </div>
 </div>
 
@@ -468,7 +462,7 @@
                 y: Math.random() * canvas.height,
                 len: 10 + Math.random() * 18,
                 speed: 3.5 + Math.random() * 5,
-                alpha: 0.18 + Math.random() * 0.35
+                alpha: 0.22 + Math.random() * 0.35
             }));
         }
 
@@ -606,6 +600,15 @@
             enterPortal();
             if (!musicStarted) await playSong();
         }, 1200);
+    });
+
+    /* Keep playing when tab visibility changes if not muted */
+    document.addEventListener("visibilitychange", () => {
+        const audio = document.getElementById("bgMusic");
+        if (!audio || isMuted) return;
+        if (!document.hidden && audio.paused && musicStarted) {
+            audio.play().catch(() => {});
+        }
     });
 
     async function verifyAndDownload() {
