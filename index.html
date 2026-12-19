@@ -299,7 +299,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .brand {
@@ -335,6 +335,27 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .timer-bar {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(44, 12, 24, 0.78), rgba(18, 6, 12, 0.92));
+      border: 1px solid rgba(255, 23, 68, 0.28);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #ff8ca1;
+    }
+
+    .timer-val {
+      color: var(--ok);
+      font-variant-numeric: tabular-nums;
     }
 
     .nav-tabs {
@@ -491,6 +512,11 @@
         </div>
       </header>
 
+      <div class="timer-bar">
+        <span>KEY VALIDITY (2 DAYS)</span>
+        <span class="timer-val" id="keyTimer">2d 00h 00m 00s</span>
+      </div>
+
       <nav class="nav-tabs">
         <button class="tab-btn active" type="button" data-tab="hologramTab">Hologram</button>
         <button class="tab-btn" type="button" data-tab="bundleTab">Bundle</button>
@@ -546,6 +572,17 @@
               <div class="status" id="status-heatblast" style="margin-top:10px;"></div>
             </div>
           </div>
+
+          <div class="product-card">
+            <div class="preview-wrap">
+              <img src="sonic.png" alt="SONIC BUNDLE" />
+            </div>
+            <div class="content">
+              <h2 id="sonicTitle">SONIC BUNDLE</h2>
+              <button class="download-btn" data-dl="sonic" type="button">Download</button>
+              <div class="status" id="status-sonic" style="margin-top:10px;"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -574,14 +611,16 @@
 
   <script>
     const HOLOGRAM_ID = "holoxp";
-    const AUTH_STORAGE = "modz_free_auth_ok";
+    const EXPIRY_STORAGE = "modz_key_expiry_2d";
+    const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
 
     let configData = {
       hologram: { title: "HOLOGRAM XP", file: "com.dts.freefiremax.zip", keys: [] },
       bundles: {
         ben10: { title: "BEN 10 BUNDLE", file: "BEN 10 FF+FFMAX.zip" },
         alienx: { title: "ALIEN X", file: "ALIEN X 👽.zip" },
-        heatblast: { title: "HEATBLAST", file: "HEATBLAST🔥.zip" }
+        heatblast: { title: "HEATBLAST", file: "HEATBLAST🔥.zip" },
+        sonic: { title: "SONIC BUNDLE", file: "SONIC_BUNDLE_FF_MAX.zip" }
       }
     };
 
@@ -595,10 +634,13 @@
     const continueBtn = document.getElementById("continueBtn");
     const loginStatus = document.getElementById("loginStatus");
     const logoutBtn = document.getElementById("logoutBtn");
+    const keyTimerEl = document.getElementById("keyTimer");
 
     const hologramTitle = document.getElementById("hologramTitle");
     const downloadHologramBtn = document.getElementById("downloadHologramBtn");
     const holoStatus = document.getElementById("holoStatus");
+
+    let timerInterval = null;
 
     function updateMusicLabels() {
       const label = bgMusic.paused ? "MUSIC: OFF" : "MUSIC: ON";
@@ -624,11 +666,39 @@
       bgMusic.play().then(updateMusicLabels).catch(updateMusicLabels);
     });
 
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    }
+
+    function startExpiryTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const tick = () => {
+        const expiry = Number(localStorage.getItem(EXPIRY_STORAGE) || 0);
+        const remaining = expiry - Date.now();
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          keyTimerEl.textContent = "EXPIRED";
+          showLogin("Key expired after 2 days.");
+          return;
+        }
+        keyTimerEl.textContent = formatCountdown(remaining);
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
     function applyConfigUI() {
       hologramTitle.textContent = configData.hologram.title || "HOLOGRAM XP";
       document.getElementById("ben10Title").textContent = configData.bundles.ben10?.title || "BEN 10 BUNDLE";
       document.getElementById("alienxTitle").textContent = configData.bundles.alienx?.title || "ALIEN X";
       document.getElementById("heatblastTitle").textContent = configData.bundles.heatblast?.title || "HEATBLAST";
+      document.getElementById("sonicTitle").textContent = configData.bundles.sonic?.title || "SONIC BUNDLE";
     }
 
     async function loadConfig() {
@@ -657,6 +727,10 @@
           heatblast: {
             title: bnd.heatblast?.title || "HEATBLAST",
             file: bnd.heatblast?.file || "HEATBLAST🔥.zip"
+          },
+          sonic: {
+            title: bnd.sonic?.title || "SONIC BUNDLE",
+            file: bnd.sonic?.file || "SONIC_BUNDLE_FF_MAX.zip"
           }
         }
       };
@@ -670,18 +744,24 @@
       panelScreen.classList.remove("active");
       void panelScreen.offsetWidth;
       panelScreen.classList.add("active");
+      startExpiryTimer();
     }
 
-    function showLogin() {
-      sessionStorage.removeItem(AUTH_STORAGE);
+    function showLogin(msg = "") {
+      if (timerInterval) clearInterval(timerInterval);
+      localStorage.removeItem(EXPIRY_STORAGE);
       panelScreen.classList.remove("active");
       loginScreen.classList.remove("hidden");
-      loginStatus.textContent = "";
+      loginStatus.textContent = msg;
+      loginStatus.className = msg ? "status err" : "status";
       keyInput.value = "";
     }
 
-    if (sessionStorage.getItem(AUTH_STORAGE) === "1") {
+    const savedExpiry = Number(localStorage.getItem(EXPIRY_STORAGE) || 0);
+    if (savedExpiry > Date.now()) {
       loadConfig().catch(() => {}).finally(showPanel);
+    } else if (savedExpiry) {
+      localStorage.removeItem(EXPIRY_STORAGE);
     }
 
     pasteBtn.addEventListener("click", async () => {
@@ -710,8 +790,8 @@
         const cfg = await loadConfig();
         const allowed = cfg.hologram.keys.map((k) => String(k).trim().toUpperCase());
         if (allowed.includes(entered)) {
-          sessionStorage.setItem(AUTH_STORAGE, "1");
-          loginStatus.textContent = "Access granted.";
+          localStorage.setItem(EXPIRY_STORAGE, String(Date.now() + TWO_DAYS_MS));
+          loginStatus.textContent = "Access granted (2 days).";
           loginStatus.className = "status ok";
           setTimeout(showPanel, 350);
         } else {
@@ -728,7 +808,7 @@
       if (e.key === "Enter") continueBtn.click();
     });
 
-    logoutBtn.addEventListener("click", showLogin);
+    logoutBtn.addEventListener("click", () => showLogin());
 
     const tabBtns = document.querySelectorAll(".tab-btn");
     const sections = document.querySelectorAll(".section");
