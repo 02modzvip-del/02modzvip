@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -136,12 +136,29 @@
     .content { padding: 20px; }
 
     h1 { font-size: 20px; margin-bottom: 6px; }
+
     .file-meta {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       word-break: break-all;
     }
+
+    .device-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .device-box strong { color: var(--text); }
 
     .actions {
       display: grid;
@@ -174,87 +191,14 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    /* Key Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .modal-head img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      object-fit: cover;
-    }
-
-    .modal p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .key-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .key-input:focus { border-color: var(--accent); }
-
     .status {
       min-height: 20px;
       font-size: 12.5px;
-      margin-bottom: 12px;
+      margin-top: 12px;
     }
 
     .status.err { color: var(--danger); }
     .status.ok { color: var(--ok); }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-close {
-      grid-column: 1 / -1;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px;
-      font-size: 12.5px;
-    }
   </style>
 </head>
 <body>
@@ -279,55 +223,47 @@
     </div>
     <div class="content">
       <h1>Hologram Pack</h1>
-      <div class="file-meta">ፋይል: <strong>com.dts.freefiremax.zip</strong></div>
+      <div class="file-meta">Package: <strong>com.dts.freefiremax.zip</strong></div>
+      <div class="device-box">
+        <span>Device ID</span>
+        <strong id="deviceIdText">Loading...</strong>
+      </div>
       <div class="actions">
-        <button class="btn-download" id="openKeyModalBtn" type="button">Download</button>
+        <button class="btn-download" id="downloadBtn" type="button">Download</button>
         <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
       </div>
+      <div class="status" id="statusMsg"></div>
     </div>
   </main>
-
-  <div class="modal-backdrop" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <img src="ic_launcher.png" alt="02 MODZ XP OFC" />
-        <h2 id="keyModalTitle" style="font-size:17px;">Key ያስገቡ</h2>
-      </div>
-      <p>
-        <strong>com.dts.freefiremax.zip</strong> ለማውረድ Key ያስፈልጋል። Key ከሌለዎት <strong>Buy Key</strong> በመንካት ከ <strong>@AmarRex10</strong> ይግዙ።
-      </p>
-      <input class="key-input" id="keyInput" type="text" placeholder="ለምሳሌ: AMAR-HOLO-MAX-001" autocomplete="off" />
-      <div class="status" id="statusMsg"></div>
-      <div class="modal-actions">
-        <button class="btn-download" id="verifyKeyBtn" type="button">Verify &amp; Download</button>
-        <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
-        <button class="btn-close" id="closeModalBtn" type="button">ዝጋ</button>
-      </div>
-    </div>
-  </div>
 
   <script>
     const PRODUCT_ID = "hologram_max";
     const FILE_URL = "com.dts.freefiremax.zip";
 
-    const modal = document.getElementById("keyModal");
-    const openBtn = document.getElementById("openKeyModalBtn");
-    const closeBtn = document.getElementById("closeModalBtn");
-    const verifyBtn = document.getElementById("verifyKeyBtn");
-    const keyInput = document.getElementById("keyInput");
+    const downloadBtn = document.getElementById("downloadBtn");
     const statusMsg = document.getElementById("statusMsg");
+    const deviceIdText = document.getElementById("deviceIdText");
 
-    function openModal() {
-      statusMsg.textContent = "";
-      statusMsg.className = "status";
-      keyInput.value = "";
-      modal.classList.add("open");
-      setTimeout(() => keyInput.focus(), 50);
+    function getDeviceId() {
+      const storageKey = "modz_device_id";
+      let id = localStorage.getItem(storageKey);
+      if (!id) {
+        const raw = [
+          navigator.userAgent,
+          navigator.platform,
+          screen.width,
+          screen.height,
+          navigator.language,
+          crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)
+        ].join("|");
+        id = "DEV-" + btoa(unescape(encodeURIComponent(raw))).replace(/[^A-Za-z0-9]/g, "").slice(0, 14).toUpperCase();
+        localStorage.setItem(storageKey, id);
+      }
+      return id;
     }
 
-    function closeModal() {
-      modal.classList.remove("open");
-    }
+    const deviceId = getDeviceId();
+    deviceIdText.textContent = deviceId;
 
     function triggerDownload() {
       const a = document.createElement("a");
@@ -338,59 +274,48 @@
       a.remove();
     }
 
-    openBtn.addEventListener("click", openModal);
-    closeBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    verifyBtn.addEventListener("click", async () => {
-      const entered = keyInput.value.trim();
-      if (!entered) {
-        statusMsg.textContent = "እባክዎ Key ያስገቡ።";
-        statusMsg.className = "status err";
-        return;
-      }
+    downloadBtn.addEventListener("click", async () => {
+      statusMsg.textContent = "Checking 1-device key lock...";
+      statusMsg.className = "status";
 
       try {
         const res = await fetch("keys.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("keys.json not found");
+        if (!res.ok) throw new Error("keys.json missing");
         const data = await res.json();
 
         const item = data[PRODUCT_ID];
         if (!item || !item.key) {
-          statusMsg.textContent = "በ keys.json ውስጥ Key አልተዋቀረም።";
+          statusMsg.textContent = "No key configured in keys.json.";
           statusMsg.className = "status err";
           return;
         }
 
-        const usedKeyStorage = `used_key_${PRODUCT_ID}_${item.key}`;
-        if (item.single_use && localStorage.getItem(usedKeyStorage) === "1") {
-          statusMsg.textContent = "ይህ Key አስቀድሞ ጥቅም ላይ ውሏል። አዲስ Key ከ @AmarRex10 ይግዙ።";
-          statusMsg.className = "status err";
-          return;
-        }
+        const lockStorageKey = `lock_${PRODUCT_ID}_${item.key}`;
+        let boundDevice = localStorage.getItem(lockStorageKey);
 
-        if (entered === item.key) {
-          if (item.single_use) {
-            localStorage.setItem(usedKeyStorage, "1");
+        if (item.device_lock) {
+          if (item.bound_device && item.bound_device !== deviceId) {
+            statusMsg.textContent = "Key is locked to another device. Buy a new key from @AmarRex10.";
+            statusMsg.className = "status err";
+            return;
           }
-          statusMsg.textContent = "Key ትክክል ነው! ማውረድ ተጀምሯል...";
-          statusMsg.className = "status ok";
-          triggerDownload();
-          setTimeout(closeModal, 900);
-        } else {
-          statusMsg.textContent = "የተሳሳተ Key ነው። ከ @AmarRex10 ይግዙ።";
-          statusMsg.className = "status err";
+          if (!boundDevice) {
+            localStorage.setItem(lockStorageKey, deviceId);
+            boundDevice = deviceId;
+          } else if (boundDevice !== deviceId) {
+            statusMsg.textContent = "Key is already bound to 1 device. Contact @AmarRex10.";
+            statusMsg.className = "status err";
+            return;
+          }
         }
+
+        statusMsg.textContent = `Verified for ${boundDevice || deviceId}. Starting download...`;
+        statusMsg.className = "status ok";
+        triggerDownload();
       } catch (_) {
-        statusMsg.textContent = "keys.json ማንበብ አልተቻለም።";
+        statusMsg.textContent = "Unable to verify keys.json.";
         statusMsg.className = "status err";
       }
-    });
-
-    keyInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifyBtn.click();
     });
   </script>
 </body>
