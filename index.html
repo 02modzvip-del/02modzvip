@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 MODZ XP OFC — Hologram</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --card: #131824;
+      --card-2: #192030;
+      --accent: #00e5ff;
+      --accent-2: #7c4dff;
+      --text: #f3f6fc;
+      --muted: #9aa5b8;
+      --danger: #ff4d6d;
+      --ok: #2ee59d;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #171f33 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: var(--card-2);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .tg-links {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tg-pill {
+      text-decoration: none;
+      color: var(--bg);
+      background: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tg-pill.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .product-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-wrap {
+      position: relative;
+      background: var(--card-2);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 13, 19, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .content { padding: 20px; }
+
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .file-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button, a.btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:active, a.btn:active { transform: scale(0.98); }
+
+    .btn-download {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn-buy {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Key Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .key-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .key-input:focus { border-color: var(--accent); }
+
+    .status {
+      min-height: 20px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .status.err { color: var(--danger); }
+    .status.ok { color: var(--ok); }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-close {
+      grid-column: 1 / -1;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="ic_launcher.png" alt="02 MODZ XP OFC profile" />
+      <div>
+        <div class="brand-title">02 MODZ XP OFC</div>
+        <div class="brand-sub">@AmarRex10 • Hologram Store</div>
+      </div>
+    </div>
+    <div class="tg-links">
+      <a class="tg-pill secondary" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">Channel</a>
+      <a class="tg-pill" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
+    </div>
+  </header>
+
+  <main class="product-card">
+    <div class="preview-wrap">
+      <span class="badge">HOLOGRAM XP</span>
+      <img src="holoxp.png" alt="Hologram XP Preview" />
+    </div>
+    <div class="content">
+      <h1>Hologram Pack</h1>
+      <div class="file-meta">ፋይል: <strong>com.dts.freefiremax.zip</strong></div>
+      <div class="actions">
+        <button class="btn-download" id="openKeyModalBtn" type="button">Download</button>
+        <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <img src="ic_launcher.png" alt="02 MODZ XP OFC" />
+        <h2 id="keyModalTitle" style="font-size:17px;">Key ያስገቡ</h2>
+      </div>
+      <p>
+        <strong>com.dts.freefiremax.zip</strong> ለማውረድ Key ያስፈልጋል። Key ከሌለዎት <strong>Buy Key</strong> በመንካት ከ <strong>@AmarRex10</strong> ይግዙ።
+      </p>
+      <input class="key-input" id="keyInput" type="text" placeholder="ለምሳሌ: AMAR-HOLO-MAX-001" autocomplete="off" />
+      <div class="status" id="statusMsg"></div>
+      <div class="modal-actions">
+        <button class="btn-download" id="verifyKeyBtn" type="button">Verify &amp; Download</button>
+        <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
+        <button class="btn-close" id="closeModalBtn" type="button">ዝጋ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCT_ID = "hologram_max";
+    const FILE_URL = "com.dts.freefiremax.zip";
+
+    const modal = document.getElementById("keyModal");
+    const openBtn = document.getElementById("openKeyModalBtn");
+    const closeBtn = document.getElementById("closeModalBtn");
+    const verifyBtn = document.getElementById("verifyKeyBtn");
+    const keyInput = document.getElementById("keyInput");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function openModal() {
+      statusMsg.textContent = "";
+      statusMsg.className = "status";
+      keyInput.value = "";
+      modal.classList.add("open");
+      setTimeout(() => keyInput.focus(), 50);
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    function triggerDownload() {
+      const a = document.createElement("a");
+      a.href = FILE_URL;
+      a.download = "com.dts.freefiremax.zip";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    verifyBtn.addEventListener("click", async () => {
+      const entered = keyInput.value.trim();
+      if (!entered) {
+        statusMsg.textContent = "እባክዎ Key ያስገቡ።";
+        statusMsg.className = "status err";
+        return;
+      }
+
+      try {
+        const res = await fetch("keys.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("keys.json not found");
+        const data = await res.json();
+
+        const item = data[PRODUCT_ID];
+        if (!item || !item.key) {
+          statusMsg.textContent = "በ keys.json ውስጥ Key አልተዋቀረም።";
+          statusMsg.className = "status err";
+          return;
+        }
+
+        const usedKeyStorage = `used_key_${PRODUCT_ID}_${item.key}`;
+        if (item.single_use && localStorage.getItem(usedKeyStorage) === "1") {
+          statusMsg.textContent = "ይህ Key አስቀድሞ ጥቅም ላይ ውሏል። አዲስ Key ከ @AmarRex10 ይግዙ።";
+          statusMsg.className = "status err";
+          return;
+        }
+
+        if (entered === item.key) {
+          if (item.single_use) {
+            localStorage.setItem(usedKeyStorage, "1");
+          }
+          statusMsg.textContent = "Key ትክክል ነው! ማውረድ ተጀምሯል...";
+          statusMsg.className = "status ok";
+          triggerDownload();
+          setTimeout(closeModal, 900);
+        } else {
+          statusMsg.textContent = "የተሳሳተ Key ነው። ከ @AmarRex10 ይግዙ።";
+          statusMsg.className = "status err";
+        }
+      } catch (_) {
+        statusMsg.textContent = "keys.json ማንበብ አልተቻለም።";
+        statusMsg.className = "status err";
+      }
+    });
+
+    keyInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyBtn.click();
+    });
+  </script>
+</body>
+</html>
