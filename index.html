@@ -36,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* Splash Screen (No welcome text) */
+    /* Splash Screen: Spinning profile before login */
     .splash {
       position: fixed;
       inset: 0;
@@ -45,7 +45,7 @@
       align-items: center;
       justify-content: center;
       z-index: 100;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
     .splash.hide {
@@ -55,13 +55,13 @@
     }
 
     .splash-ring {
-      width: 112px;
-      height: 112px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       padding: 4px;
       background: conic-gradient(from 0deg, var(--red), #ff758f, var(--red));
-      animation: spin 1.5s linear infinite;
-      box-shadow: 0 0 32px rgba(255, 23, 68, 0.45);
+      animation: spin 1.2s linear infinite;
+      box-shadow: 0 0 38px rgba(255, 23, 68, 0.55);
     }
 
     .splash-ring img {
@@ -70,7 +70,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--bg);
-      animation: counterSpin 1.5s linear infinite;
+      animation: spin 1.8s linear infinite;
     }
 
     @keyframes spin {
@@ -78,17 +78,12 @@
       to { transform: rotate(360deg); }
     }
 
-    @keyframes counterSpin {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
     .container {
       width: 100%;
       max-width: 430px;
     }
 
-    /* Login Screen (Matches Reference) */
+    /* Login Screen */
     .login-wrap {
       display: flex;
       flex-direction: column;
@@ -96,6 +91,14 @@
       min-height: calc(100vh - 64px);
       justify-content: space-between;
       gap: 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .login-wrap.ready {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .login-wrap.hidden { display: none; }
@@ -164,8 +167,8 @@
       padding: 3px;
       background: linear-gradient(160deg, rgba(255, 23, 68, 0.85), rgba(88, 12, 28, 0.65));
       box-shadow: 0 0 42px rgba(255, 23, 68, 0.35);
-      margin-top: 44px;
-      margin-bottom: 24px;
+      margin-top: 40px;
+      margin-bottom: 22px;
     }
 
     .avatar-box img {
@@ -191,7 +194,7 @@
       color: var(--muted);
       text-transform: uppercase;
       margin-top: 8px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       text-align: center;
     }
 
@@ -247,9 +250,6 @@
       letter-spacing: 0.8px;
       cursor: pointer;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .continue-btn {
@@ -278,13 +278,46 @@
     .status.err { color: var(--err); }
     .status.ok { color: var(--ok); }
 
+    .bottom-area {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 6px;
+    }
+
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(38, 13, 24, 0.92), rgba(18, 6, 12, 0.98));
+      border: 1px solid rgba(255, 23, 68, 0.32);
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .tg-btn img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
     .footer-tag {
       font-size: 12px;
       letter-spacing: 3.2px;
       color: rgba(159, 140, 149, 0.65);
       text-transform: uppercase;
       text-align: center;
-      padding-bottom: 6px;
     }
 
     /* Panel Screen */
@@ -428,12 +461,18 @@
       height: 100%;
       display: block;
     }
+
+    .panel-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
   </style>
 </head>
 <body>
   <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
 
-  <!-- Splash Screen -->
+  <!-- Splash Screen: spins first, then transitions to login -->
   <div class="splash" id="splash">
     <div class="splash-ring">
       <img src="ic_launcher.png" alt="02 MODZ XP" />
@@ -471,7 +510,13 @@
         <div class="status" id="loginStatus"></div>
       </div>
 
-      <div class="footer-tag">VIP ACCESS &bull; @AMARREX10</div>
+      <div class="bottom-area">
+        <a class="tg-btn" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">
+          <img src="unnamed.png" alt="Telegram" />
+          <span>Telegram</span>
+        </a>
+        <div class="footer-tag">VIP ACCESS &bull; @AMARREX10</div>
+      </div>
     </section>
 
     <!-- Panel Screen -->
@@ -522,6 +567,13 @@
             <div class="file-meta">setup.mp4</div>
           </div>
         </div>
+      </div>
+
+      <div class="panel-footer">
+        <a class="tg-btn" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">
+          <img src="unnamed.png" alt="Telegram" />
+          <span>Telegram</span>
+        </a>
       </div>
     </section>
   </div>
@@ -576,7 +628,10 @@
 
     window.addEventListener("load", () => {
       bgMusic.play().then(updateMusicLabels).catch(updateMusicLabels);
-      setTimeout(() => splash.classList.add("hide"), 1500);
+      setTimeout(() => {
+        splash.classList.add("hide");
+        loginScreen.classList.add("ready");
+      }, 1700);
     });
 
     function applyProductUI() {
@@ -595,6 +650,7 @@
       sessionStorage.removeItem(AUTH_STORAGE);
       panelScreen.classList.remove("active");
       loginScreen.classList.remove("hidden");
+      loginScreen.classList.add("ready");
       loginStatus.textContent = "";
       keyInput.value = "";
     }
@@ -665,7 +721,6 @@
 
     logoutBtn.addEventListener("click", showLogin);
 
-    // Tabs
     const tabBtns = document.querySelectorAll(".tab-btn");
     const sections = document.querySelectorAll(".section");
     tabBtns.forEach((btn) => {
@@ -676,7 +731,6 @@
       });
     });
 
-    // Direct Download for everyone who passed login
     downloadBtn.addEventListener("click", () => {
       toggleMusic(true);
       const fileName = currentProduct.file || "com.dts.freefiremax.zip";
