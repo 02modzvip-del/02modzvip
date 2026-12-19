@@ -215,7 +215,7 @@
         .ok { color: var(--ok); }
         .err { color: var(--err); }
 
-        /* Key Modal (opens when Download is tapped) */
+        /* Key Modal (opens when Download is clicked) */
         #key-modal {
             display: none;
             position: fixed;
@@ -367,7 +367,7 @@
     <div class="modal-card">
         <div class="modal-title">ENTER HOLOGRAM KEY</div>
         <div class="modal-sub">1 Hologram = 1 Key • Locked to 1 device</div>
-        <input type="text" id="holoKeyInput" class="key-input" placeholder="HXP-01-A9K4" autocomplete="off">
+        <input type="text" id="holoKeyInput" class="key-input" placeholder="XXXX-XXX" autocomplete="off">
         <div class="status" id="modalStatus" style="margin-top:0;margin-bottom:10px;"></div>
         <div class="modal-actions">
             <button type="button" class="cancel-btn" onclick="closeKeyModal()">Cancel</button>
@@ -423,6 +423,7 @@
     }
 
     function openKeyModal() {
+        playSong();
         const modal = document.getElementById("key-modal");
         const st = document.getElementById("modalStatus");
         const inp = document.getElementById("holoKeyInput");
