@@ -389,6 +389,7 @@
     const FALLBACK_FILE = "com.dts.freefiremax.zip";
     let unlockedFile = null;
     let isMuted = false;
+    let musicStarted = false;
 
     function getDeviceId() {
         let id = localStorage.getItem("modz_single_device_id");
@@ -399,21 +400,57 @@
         return id;
     }
 
+    function syncAudioIcon() {
+        const btn = document.getElementById("audioBtn");
+        if (btn) btn.textContent = isMuted ? "🔇" : "🔊";
+    }
+
     function playSong() {
         const audio = document.getElementById("bgMusic");
         if (!audio) return;
         audio.muted = isMuted;
-        audio.play().catch(() => {});
+        const promise = audio.play();
+        if (promise && typeof promise.then === "function") {
+            promise.then(() => {
+                musicStarted = true;
+                syncAudioIcon();
+            }).catch(() => {});
+        }
+    }
+
+    function unlockAutoplayListeners() {
+        const handler = () => {
+            if (!musicStarted && !isMuted) {
+                playSong();
+            }
+            if (musicStarted) {
+                document.removeEventListener("pointerdown", handler);
+                document.removeEventListener("touchstart", handler);
+                document.removeEventListener("keydown", handler);
+            }
+        };
+        document.addEventListener("pointerdown", handler, { passive: true });
+        document.addEventListener("touchstart", handler, { passive: true });
+        document.addEventListener("keydown", handler);
     }
 
     function toggleAudio() {
         const audio = document.getElementById("bgMusic");
-        const btn = document.getElementById("audioBtn");
         if (!audio) return;
         isMuted = !isMuted;
         audio.muted = isMuted;
-        if (!isMuted) audio.play().catch(() => {});
-        btn.textContent = isMuted ? "🔇" : "🔊";
+        if (!isMuted) {
+            playSong();
+        } else {
+            audio.pause();
+        }
+        syncAudioIcon();
+    }
+
+    function enterPortal() {
+        const overlay = document.getElementById("intro-overlay");
+        overlay?.classList.add("hide");
+        playSong();
     }
 
     function goHome() {
@@ -448,14 +485,10 @@
     }
 
     window.addEventListener("load", () => {
-        playSong();
-        setTimeout(() => {
-            document.getElementById("intro-overlay")?.classList.add("hide");
-            playSong();
-        }, 1200);
+        syncAudioIcon();
+        unlockAutoplayListeners();
+        setTimeout(enterPortal, 1200);
     });
-
-    document.addEventListener("pointerdown", playSong, { once: true });
 
     async function verifyAndDownload() {
         playSong();
