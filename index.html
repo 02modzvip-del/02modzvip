@@ -36,18 +36,16 @@
       overflow-x: hidden;
     }
 
-    /* Splash Screen */
+    /* Splash Screen (No welcome text) */
     .splash {
       position: fixed;
       inset: 0;
       background: radial-gradient(circle at center, #220a14 0%, #060305 72%);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
       z-index: 100;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
     .splash.hide {
@@ -62,7 +60,7 @@
       border-radius: 50%;
       padding: 4px;
       background: conic-gradient(from 0deg, var(--red), #ff758f, var(--red));
-      animation: spin 1.5s linear infinite;
+      animation: spin 1.3s linear infinite;
       box-shadow: 0 0 32px rgba(255, 23, 68, 0.45);
     }
 
@@ -72,14 +70,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--bg);
-      animation: counterSpin 1.5s linear infinite;
-    }
-
-    .splash-text {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-align: center;
+      animation: counterSpin 1.3s linear infinite;
     }
 
     @keyframes spin {
@@ -97,7 +88,7 @@
       max-width: 430px;
     }
 
-    /* Login Screen (Matches Reference) */
+    /* Login Screen */
     .login-wrap {
       display: flex;
       flex-direction: column;
@@ -123,6 +114,10 @@
       border-radius: 18px;
       padding: 14px 18px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .dev-pill-title {
@@ -147,6 +142,19 @@
       font-size: 13px;
       color: var(--muted);
       margin-top: 4px;
+    }
+
+    .audio-btn {
+      background: rgba(255, 23, 68, 0.16);
+      color: #ff7a90;
+      border: 1px solid rgba(255, 23, 68, 0.35);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .avatar-box {
@@ -239,9 +247,6 @@
       letter-spacing: 0.8px;
       cursor: pointer;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .continue-btn {
@@ -257,8 +262,6 @@
       box-shadow: 0 14px 32px rgba(255, 23, 68, 0.36);
       cursor: pointer;
     }
-
-    .continue-btn:active { transform: scale(0.99); }
 
     .status {
       min-height: 20px;
@@ -312,6 +315,12 @@
 
     .brand-title { font-weight: 800; font-size: 15px; }
     .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .topbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     .logout-btn {
       background: var(--card-2);
@@ -417,12 +426,13 @@
   </style>
 </head>
 <body>
+  <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
+
   <!-- Splash Screen -->
   <div class="splash" id="splash">
     <div class="splash-ring">
       <img src="ic_launcher.png" alt="02 MODZ XP" />
     </div>
-    <div class="splash-text">Welcome to 02 MODZ XP</div>
   </div>
 
   <div class="container">
@@ -430,8 +440,11 @@
     <section class="login-wrap" id="loginScreen">
       <div class="login-top">
         <div class="dev-pill">
-          <div class="dev-pill-title"><span class="dot"></span> 02 MODZ XP OFC</div>
-          <div class="dev-pill-sub">Developer: @AmarRex10</div>
+          <div>
+            <div class="dev-pill-title"><span class="dot"></span> 02 MODZ XP OFC</div>
+            <div class="dev-pill-sub">Developer: @AmarRex10</div>
+          </div>
+          <button class="audio-btn" id="audioToggleLogin" type="button">MUSIC: OFF</button>
         </div>
 
         <div class="avatar-box">
@@ -466,7 +479,10 @@
             <div class="brand-sub">@AmarRex10</div>
           </div>
         </div>
-        <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+        <div class="topbar-actions">
+          <button class="audio-btn" id="audioTogglePanel" type="button">MUSIC: OFF</button>
+          <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+        </div>
       </header>
 
       <nav class="nav-tabs">
@@ -516,6 +532,9 @@
     };
 
     const splash = document.getElementById("splash");
+    const bgMusic = document.getElementById("bgMusic");
+    const audioToggleLogin = document.getElementById("audioToggleLogin");
+    const audioTogglePanel = document.getElementById("audioTogglePanel");
     const loginScreen = document.getElementById("loginScreen");
     const panelScreen = document.getElementById("panelScreen");
     const keyInput = document.getElementById("keyInput");
@@ -530,8 +549,29 @@
     const productTitle = document.getElementById("productTitle");
     const productFile = document.getElementById("productFile");
 
+    function updateMusicLabels() {
+      const label = bgMusic.paused ? "MUSIC: OFF" : "MUSIC: ON";
+      audioToggleLogin.textContent = label;
+      audioTogglePanel.textContent = label;
+    }
+
+    async function toggleMusic(forcePlay = false) {
+      try {
+        if (forcePlay || bgMusic.paused) {
+          await bgMusic.play();
+        } else {
+          bgMusic.pause();
+        }
+      } catch (_) {}
+      updateMusicLabels();
+    }
+
+    audioToggleLogin.addEventListener("click", () => toggleMusic(false));
+    audioTogglePanel.addEventListener("click", () => toggleMusic(false));
+
     window.addEventListener("load", () => {
-      setTimeout(() => splash.classList.add("hide"), 2000);
+      bgMusic.play().then(updateMusicLabels).catch(updateMusicLabels);
+      setTimeout(() => splash.classList.add("hide"), 1300);
     });
 
     function applyProductUI() {
@@ -575,6 +615,7 @@
     }
 
     pasteBtn.addEventListener("click", async () => {
+      toggleMusic(true);
       try {
         const text = await navigator.clipboard.readText();
         if (text) keyInput.value = text.trim().toUpperCase();
@@ -584,6 +625,7 @@
     });
 
     continueBtn.addEventListener("click", async () => {
+      toggleMusic(true);
       const entered = keyInput.value.trim().toUpperCase();
       if (!entered) {
         loginStatus.textContent = "Enter key.";
@@ -631,6 +673,7 @@
 
     // Direct Download for everyone who passed login
     downloadBtn.addEventListener("click", () => {
+      toggleMusic(true);
       const fileName = currentProduct.file || "com.dts.freefiremax.zip";
       const a = document.createElement("a");
       a.href = fileName;
