@@ -10,7 +10,7 @@
             --red-glow: rgba(255, 30, 66, 0.38);
             --red-dim: rgba(255, 30, 66, 0.28);
             --black: #050406;
-            --panel: #100b12;
+            --panel: rgba(16, 11, 18, 0.9);
             --panel-2: #18101c;
             --text: #f7f3f7;
             --muted: #a698ad;
@@ -27,10 +27,6 @@
 
         body {
             background-color: var(--black);
-            background-image:
-                radial-gradient(circle at 50% 15%, rgba(255, 30, 66, 0.16), transparent 55%),
-                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-            background-size: 100% 100%, 18px 18px;
             color: var(--text);
             min-height: 100vh;
             display: flex;
@@ -38,6 +34,61 @@
             align-items: flex-start;
             padding: 16px 14px 92px;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Spinning Profile Background */
+        .bg-profile-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 25%, rgba(255, 30, 66, 0.16), transparent 58%),
+                linear-gradient(180deg, #060408 0%, #0d0509 55%, #040305 100%);
+        }
+        .bg-profile-orbit {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bgOrbitSpin 22s linear infinite;
+            opacity: 0.22;
+        }
+        .bg-profile-orbit::before {
+            content: "";
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 30, 66, 0.65);
+        }
+        .bg-profile-orbit img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: blur(1px) saturate(1.25) contrast(1.1);
+            box-shadow: 0 0 60px rgba(255, 30, 66, 0.45);
+        }
+        @keyframes bgOrbitSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Rain Canvas */
+        #rain-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
         }
 
         /* Fast Spin Intro + Welcome */
@@ -103,6 +154,7 @@
             justify-content: space-between;
             gap: 10px;
             background: var(--panel);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--red-dim);
             border-radius: 16px;
             padding: 12px 14px;
@@ -145,6 +197,7 @@
         /* Main Hologram Card */
         .holo-card {
             background: var(--panel);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--red);
             border-radius: 20px;
             overflow: hidden;
@@ -215,7 +268,7 @@
         .ok { color: var(--ok); }
         .err { color: var(--err); }
 
-        /* Key Modal (opens when Download is clicked) */
+        /* Key Modal */
         #key-modal {
             display: none;
             position: fixed;
@@ -233,7 +286,7 @@
         .modal-card {
             width: 100%;
             max-width: 390px;
-            background: var(--panel);
+            background: #100b12;
             border: 1px solid var(--red);
             border-radius: 18px;
             padding: 18px;
@@ -282,7 +335,7 @@
             cursor: pointer;
         }
 
-        /* Bottom Bar: Home & 02 Modz Telegram */
+        /* Bottom Bar */
         .bottom-bar {
             position: fixed;
             left: 0;
@@ -326,7 +379,15 @@
 
 <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
 
-<!-- Fast Spin + Welcome -->
+<!-- Spinning Profile Background & Red Rain -->
+<div class="bg-profile-wrap">
+    <div class="bg-profile-orbit">
+        <img src="ic_launcher.png" alt="Background Profile" onerror="this.style.display='none'">
+    </div>
+</div>
+<canvas id="rain-canvas"></canvas>
+
+<!-- Fast Spin Intro + Welcome -->
 <div id="intro-overlay">
     <div class="intro-ring">
         <img src="ic_launcher.png" alt="02 MODZ XP" onerror="this.style.display='none'">
@@ -343,7 +404,7 @@
                 <div class="brand-sub">@AmarRex10</div>
             </div>
         </div>
-        <button type="button" class="audio-btn" id="audioBtn" onclick="toggleAudio()" title="Mute / Unmute">🔊</button>
+        <button type="button" class="audio-btn" id="audioBtn" onclick="toggleAudio()" title="Mute / Unmute">🔇</button>
     </div>
 
     <div class="holo-card">
@@ -362,7 +423,7 @@
     </div>
 </div>
 
-<!-- Key Modal (opens when Download is clicked) -->
+<!-- Key Modal -->
 <div id="key-modal">
     <div class="modal-card">
         <div class="modal-title">ENTER HOLOGRAM KEY</div>
@@ -391,6 +452,53 @@
     let isMuted = false;
     let musicStarted = false;
 
+    /* Red Rain Animation */
+    (function initRedRain() {
+        const canvas = document.getElementById("rain-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let drops = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const count = Math.min(85, Math.floor(canvas.width / 5));
+            drops = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                len: 10 + Math.random() * 18,
+                speed: 3.5 + Math.random() * 5,
+                alpha: 0.18 + Math.random() * 0.35
+            }));
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const d of drops) {
+                const grad = ctx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
+                grad.addColorStop(0, "rgba(255, 30, 66, 0)");
+                grad.addColorStop(1, `rgba(255, 30, 66, ${d.alpha})`);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(d.x, d.y);
+                ctx.lineTo(d.x, d.y + d.len);
+                ctx.stroke();
+
+                d.y += d.speed;
+                if (d.y > canvas.height) {
+                    d.y = -d.len;
+                    d.x = Math.random() * canvas.width;
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+
+        resize();
+        window.addEventListener("resize", resize);
+        draw();
+    })();
+
     function getDeviceId() {
         let id = localStorage.getItem("modz_single_device_id");
         if (!id) {
@@ -402,54 +510,60 @@
 
     function syncAudioIcon() {
         const btn = document.getElementById("audioBtn");
-        if (btn) btn.textContent = isMuted ? "🔇" : "🔊";
+        const audio = document.getElementById("bgMusic");
+        if (!btn || !audio) return;
+        const playing = !audio.paused && !audio.muted;
+        btn.textContent = playing ? "🔊" : "🔇";
     }
 
-    function playSong() {
+    async function playSong() {
         const audio = document.getElementById("bgMusic");
-        if (!audio) return;
-        audio.muted = isMuted;
-        const promise = audio.play();
-        if (promise && typeof promise.then === "function") {
-            promise.then(() => {
-                musicStarted = true;
-                syncAudioIcon();
-            }).catch(() => {});
+        if (!audio || isMuted) return false;
+        audio.muted = false;
+        try {
+            await audio.play();
+            musicStarted = true;
+            syncAudioIcon();
+            return true;
+        } catch {
+            musicStarted = false;
+            syncAudioIcon();
+            return false;
         }
     }
 
     function unlockAutoplayListeners() {
-        const handler = () => {
-            if (!musicStarted && !isMuted) {
-                playSong();
-            }
-            if (musicStarted) {
-                document.removeEventListener("pointerdown", handler);
-                document.removeEventListener("touchstart", handler);
-                document.removeEventListener("keydown", handler);
+        const tryPlay = async () => {
+            if (isMuted) return;
+            const ok = await playSong();
+            if (ok) {
+                window.removeEventListener("pointerdown", tryPlay, true);
+                window.removeEventListener("touchstart", tryPlay, true);
+                window.removeEventListener("click", tryPlay, true);
+                window.removeEventListener("keydown", tryPlay, true);
             }
         };
-        document.addEventListener("pointerdown", handler, { passive: true });
-        document.addEventListener("touchstart", handler, { passive: true });
-        document.addEventListener("keydown", handler);
+        window.addEventListener("pointerdown", tryPlay, { capture: true, passive: true });
+        window.addEventListener("touchstart", tryPlay, { capture: true, passive: true });
+        window.addEventListener("click", tryPlay, { capture: true });
+        window.addEventListener("keydown", tryPlay, { capture: true });
     }
 
-    function toggleAudio() {
+    async function toggleAudio() {
         const audio = document.getElementById("bgMusic");
         if (!audio) return;
-        isMuted = !isMuted;
-        audio.muted = isMuted;
-        if (!isMuted) {
-            playSong();
+        if (audio.paused || isMuted) {
+            isMuted = false;
+            await playSong();
         } else {
+            isMuted = true;
             audio.pause();
+            syncAudioIcon();
         }
-        syncAudioIcon();
     }
 
     function enterPortal() {
-        const overlay = document.getElementById("intro-overlay");
-        overlay?.classList.add("hide");
+        document.getElementById("intro-overlay")?.classList.add("hide");
         playSong();
     }
 
@@ -484,10 +598,14 @@
         openKeyModal();
     }
 
-    window.addEventListener("load", () => {
+    window.addEventListener("load", async () => {
         syncAudioIcon();
         unlockAutoplayListeners();
-        setTimeout(enterPortal, 1200);
+        await playSong();
+        setTimeout(async () => {
+            enterPortal();
+            if (!musicStarted) await playSong();
+        }, 1200);
     });
 
     async function verifyAndDownload() {
