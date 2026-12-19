@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>02 MODZ XP OFC — Hologram</title>
+  <title>02 MODZ XP</title>
   <style>
     :root {
       --bg: #0b0d13;
@@ -28,12 +28,79 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 48px;
+      padding: 20px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen */
+    .splash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #161d30 0%, #07090e 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent));
+      animation: spin 1.6s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.35);
+    }
+
+    .splash-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0b0d13;
+      animation: counterSpin 1.6s linear infinite;
+    }
+
+    .splash-text {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-align: center;
+      background: linear-gradient(90deg, var(--accent), #fff, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Main App */
+    .container {
+      width: 100%;
+      max-width: 480px;
     }
 
     .topbar {
-      width: 100%;
-      max-width: 480px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -42,7 +109,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .brand {
@@ -95,9 +162,39 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
+    /* Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
     .product-card {
-      width: 100%;
-      max-width: 480px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -140,25 +237,9 @@
     .file-meta {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       word-break: break-all;
     }
-
-    .device-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      word-break: break-all;
-    }
-
-    .device-box strong { color: var(--text); }
 
     .actions {
       display: grid;
@@ -191,58 +272,222 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
+    /* Setup Video */
+    .video-wrap {
+      background: #000;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Key Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .key-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
     .status {
       min-height: 20px;
       font-size: 12.5px;
-      margin-top: 12px;
+      margin-bottom: 12px;
+      text-align: center;
     }
 
     .status.err { color: var(--danger); }
     .status.ok { color: var(--ok); }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-close {
+      grid-column: 1 / -1;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <img src="ic_launcher.png" alt="02 MODZ XP OFC profile" />
-      <div>
-        <div class="brand-title">02 MODZ XP OFC</div>
-        <div class="brand-sub">@AmarRex10 • Hologram Store</div>
-      </div>
+  <!-- Splash Intro -->
+  <div class="splash" id="splash">
+    <div class="splash-ring">
+      <img src="ic_launcher.png" alt="02 MODZ XP" />
     </div>
-    <div class="tg-links">
-      <a class="tg-pill secondary" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">Channel</a>
-      <a class="tg-pill" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
-    </div>
-  </header>
+    <div class="splash-text">Welcome to 02 MODZ XP</div>
+  </div>
 
-  <main class="product-card">
-    <div class="preview-wrap">
-      <span class="badge">HOLOGRAM XP</span>
-      <img src="holoxp.png" alt="Hologram XP Preview" />
-    </div>
-    <div class="content">
-      <h1>Hologram Pack</h1>
-      <div class="file-meta">Package: <strong>com.dts.freefiremax.zip</strong></div>
-      <div class="device-box">
-        <span>Device ID</span>
-        <strong id="deviceIdText">Loading...</strong>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="ic_launcher.png" alt="02 MODZ XP" />
+        <div>
+          <div class="brand-title">02 MODZ XP OFC</div>
+          <div class="brand-sub">@AmarRex10</div>
+        </div>
       </div>
-      <div class="actions">
-        <button class="btn-download" id="downloadBtn" type="button">Download</button>
-        <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
+      <div class="tg-links">
+        <a class="tg-pill secondary" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">Channel</a>
+        <a class="tg-pill" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
       </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" type="button" data-tab="homeTab">Home</button>
+      <button class="tab-btn" type="button" data-tab="videoTab">Setup Video</button>
+    </nav>
+
+    <!-- Home Tab -->
+    <section class="section active" id="homeTab">
+      <main class="product-card">
+        <div class="preview-wrap">
+          <span class="badge">HOLOGRAM XP</span>
+          <img src="holoxp.png" alt="Hologram XP" />
+        </div>
+        <div class="content">
+          <h1>Hologram XP</h1>
+          <div class="file-meta">com.dts.freefiremax.zip</div>
+          <div class="actions">
+            <button class="btn-download" id="openKeyModalBtn" type="button">Download</button>
+            <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Setup Video Tab -->
+    <section class="section" id="videoTab">
+      <div class="product-card">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="holoxp.png">
+            <source src="setup.mp4" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="content">
+          <h1>Setup Video</h1>
+          <div class="file-meta">Follow the steps shown in the video to apply Hologram XP.</div>
+          <div class="actions">
+            <button class="btn-buy" type="button" id="backHomeBtn">Back to Home</button>
+            <a class="btn btn-download" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Key Modal -->
+  <div class="modal-backdrop" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <img src="ic_launcher.png" alt="02 MODZ XP" />
+        <h2 id="keyModalTitle" style="font-size:17px;">Enter Key</h2>
+      </div>
+      <p>
+        A valid key is required to download <strong>com.dts.freefiremax.zip</strong>. Buy from <strong>@AmarRex10</strong>.
+      </p>
+      <input class="key-input" id="keyInput" type="text" placeholder="XXX-XXXXX" autocomplete="off" />
       <div class="status" id="statusMsg"></div>
+      <div class="modal-actions">
+        <button class="btn-download" id="verifyKeyBtn" type="button">Verify &amp; Download</button>
+        <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
+        <button class="btn-close" id="closeModalBtn" type="button">Close</button>
+      </div>
     </div>
-  </main>
+  </div>
 
   <script>
     const PRODUCT_ID = "hologram_max";
     const FILE_URL = "com.dts.freefiremax.zip";
 
-    const downloadBtn = document.getElementById("downloadBtn");
+    // Splash hide after intro animation
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("splash").classList.add("hide");
+      }, 2200);
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".section");
+
+    function switchTab(targetId) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === targetId));
+      sections.forEach((s) => s.classList.toggle("active", s.id === targetId));
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("backHomeBtn").addEventListener("click", () => switchTab("homeTab"));
+
+    // Modal
+    const modal = document.getElementById("keyModal");
+    const openBtn = document.getElementById("openKeyModalBtn");
+    const closeBtn = document.getElementById("closeModalBtn");
+    const verifyBtn = document.getElementById("verifyKeyBtn");
+    const keyInput = document.getElementById("keyInput");
     const statusMsg = document.getElementById("statusMsg");
-    const deviceIdText = document.getElementById("deviceIdText");
 
     function getDeviceId() {
       const storageKey = "modz_device_id";
@@ -263,7 +508,18 @@
     }
 
     const deviceId = getDeviceId();
-    deviceIdText.textContent = deviceId;
+
+    function openModal() {
+      statusMsg.textContent = "";
+      statusMsg.className = "status";
+      keyInput.value = "";
+      modal.classList.add("open");
+      setTimeout(() => keyInput.focus(), 50);
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
 
     function triggerDownload() {
       const a = document.createElement("a");
@@ -274,9 +530,19 @@
       a.remove();
     }
 
-    downloadBtn.addEventListener("click", async () => {
-      statusMsg.textContent = "Checking 1-device key lock...";
-      statusMsg.className = "status";
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    verifyBtn.addEventListener("click", async () => {
+      const entered = keyInput.value.trim();
+      if (!entered) {
+        statusMsg.textContent = "Enter key.";
+        statusMsg.className = "status err";
+        return;
+      }
 
       try {
         const res = await fetch("keys.json", { cache: "no-store" });
@@ -285,7 +551,13 @@
 
         const item = data[PRODUCT_ID];
         if (!item || !item.key) {
-          statusMsg.textContent = "No key configured in keys.json.";
+          statusMsg.textContent = "Key not configured.";
+          statusMsg.className = "status err";
+          return;
+        }
+
+        if (entered !== item.key) {
+          statusMsg.textContent = "Invalid key.";
           statusMsg.className = "status err";
           return;
         }
@@ -295,7 +567,7 @@
 
         if (item.device_lock) {
           if (item.bound_device && item.bound_device !== deviceId) {
-            statusMsg.textContent = "Key is locked to another device. Buy a new key from @AmarRex10.";
+            statusMsg.textContent = "Locked to another device.";
             statusMsg.className = "status err";
             return;
           }
@@ -303,19 +575,24 @@
             localStorage.setItem(lockStorageKey, deviceId);
             boundDevice = deviceId;
           } else if (boundDevice !== deviceId) {
-            statusMsg.textContent = "Key is already bound to 1 device. Contact @AmarRex10.";
+            statusMsg.textContent = "Key already used on 1 device.";
             statusMsg.className = "status err";
             return;
           }
         }
 
-        statusMsg.textContent = `Verified for ${boundDevice || deviceId}. Starting download...`;
+        statusMsg.textContent = "Verified. Downloading...";
         statusMsg.className = "status ok";
         triggerDownload();
+        setTimeout(closeModal, 900);
       } catch (_) {
-        statusMsg.textContent = "Unable to verify keys.json.";
+        statusMsg.textContent = "Failed to load keys.json.";
         statusMsg.className = "status err";
       }
+    });
+
+    keyInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyBtn.click();
     });
   </script>
 </body>
