@@ -419,66 +419,6 @@
       display: block;
     }
 
-    /* Bundle Key Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 370px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      animation: panelReveal 0.25s ease both;
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .modal-input-wrap {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .modal-close {
-      grid-column: 1 / -1;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 8px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
     .panel-footer {
       margin-top: 16px;
       display: flex;
@@ -490,7 +430,7 @@
   <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
 
   <div class="container">
-    <!-- Login Screen (Direct open) -->
+    <!-- Login Screen -->
     <section class="login-wrap" id="loginScreen">
       <div class="login-top">
         <div class="dev-pill">
@@ -551,7 +491,7 @@
         <button class="tab-btn" type="button" data-tab="videoTab">Setup Video</button>
       </nav>
 
-      <!-- Hologram Section -->
+      <!-- Hologram Section (Direct Download, No Key) -->
       <div class="section active" id="hologramTab">
         <div class="product-card">
           <div class="preview-wrap">
@@ -565,7 +505,7 @@
         </div>
       </div>
 
-      <!-- Bundle Section (Separate Key) -->
+      <!-- Bundle Section (Direct Download, No Key) -->
       <div class="section" id="bundleTab">
         <div class="product-card">
           <div class="preview-wrap">
@@ -573,7 +513,7 @@
           </div>
           <div class="content">
             <h1 id="bundleTitle">BEN 10 BUNDLE</h1>
-            <button class="download-btn" id="openBundleKeyBtn" type="button">Download</button>
+            <button class="download-btn" id="downloadBundleBtn" type="button">Download</button>
             <div class="status" id="bundleStatus" style="margin-top:10px;"></div>
           </div>
         </div>
@@ -602,22 +542,6 @@
     </section>
   </div>
 
-  <!-- Separate Bundle Key Modal -->
-  <div class="modal-backdrop" id="bundleKeyModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-title">BUNDLE KEY</div>
-      <div class="modal-input-wrap">
-        <input class="key-input" id="bundleKeyInput" type="text" placeholder="BND-01-XXXX" autocomplete="off" />
-        <button class="paste-btn" id="bundlePasteBtn" type="button">PASTE</button>
-      </div>
-      <div class="status" id="bundleModalStatus"></div>
-      <div class="modal-actions">
-        <button class="download-btn" id="verifyBundleBtn" type="button">Download</button>
-        <button class="modal-close" id="closeBundleModalBtn" type="button">Close</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const HOLOGRAM_ID = "holoxp";
     const BUNDLE_ID = "ben10";
@@ -642,15 +566,8 @@
     const hologramTitle = document.getElementById("hologramTitle");
     const bundleTitle = document.getElementById("bundleTitle");
     const downloadHologramBtn = document.getElementById("downloadHologramBtn");
+    const downloadBundleBtn = document.getElementById("downloadBundleBtn");
     const holoStatus = document.getElementById("holoStatus");
-
-    const bundleModal = document.getElementById("bundleKeyModal");
-    const openBundleKeyBtn = document.getElementById("openBundleKeyBtn");
-    const closeBundleModalBtn = document.getElementById("closeBundleModalBtn");
-    const bundleKeyInput = document.getElementById("bundleKeyInput");
-    const bundlePasteBtn = document.getElementById("bundlePasteBtn");
-    const verifyBundleBtn = document.getElementById("verifyBundleBtn");
-    const bundleModalStatus = document.getElementById("bundleModalStatus");
     const bundleStatus = document.getElementById("bundleStatus");
 
     function updateMusicLabels() {
@@ -792,7 +709,7 @@
       a.remove();
     }
 
-    // Hologram Direct Download
+    // Direct Downloads (No Key on Hologram or Bundle)
     downloadHologramBtn.addEventListener("click", () => {
       toggleMusic(true);
       const fileName = configData.hologram.file || "com.dts.freefiremax.zip";
@@ -801,64 +718,12 @@
       holoStatus.className = "status ok";
     });
 
-    // Separate Bundle Key Flow
-    openBundleKeyBtn.addEventListener("click", () => {
+    downloadBundleBtn.addEventListener("click", () => {
       toggleMusic(true);
-      bundleModalStatus.textContent = "";
-      bundleModalStatus.className = "status";
-      bundleKeyInput.value = "";
-      bundleModal.classList.add("open");
-      setTimeout(() => bundleKeyInput.focus(), 50);
-    });
-
-    closeBundleModalBtn.addEventListener("click", () => bundleModal.classList.remove("open"));
-    bundleModal.addEventListener("click", (e) => {
-      if (e.target === bundleModal) bundleModal.classList.remove("open");
-    });
-
-    bundlePasteBtn.addEventListener("click", async () => {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) bundleKeyInput.value = text.trim().toUpperCase();
-      } catch (_) {
-        bundleKeyInput.focus();
-      }
-    });
-
-    verifyBundleBtn.addEventListener("click", async () => {
-      const entered = bundleKeyInput.value.trim().toUpperCase();
-      if (!entered) {
-        bundleModalStatus.textContent = "Enter bundle key.";
-        bundleModalStatus.className = "status err";
-        return;
-      }
-
-      bundleModalStatus.textContent = "Checking...";
-      bundleModalStatus.className = "status";
-
-      try {
-        const cfg = await loadConfig();
-        const allowed = cfg.bundle.keys.map((k) => String(k).trim().toUpperCase());
-        if (allowed.includes(entered)) {
-          const fileName = cfg.bundle.file || "BEN 10 FF+FFMAX.zip";
-          triggerFileDownload(fileName);
-          bundleModalStatus.textContent = "Downloading...";
-          bundleModalStatus.className = "status ok";
-          bundleStatus.textContent = "Unlocked.";
-          bundleStatus.className = "status ok";
-          setTimeout(() => bundleModal.classList.remove("open"), 800);
-        } else {
-          bundleModalStatus.textContent = "Invalid bundle key.";
-          bundleModalStatus.className = "status err";
-        }
-      } catch (_) {
-        bundleModalStatus.textContent = "Unable to load keys.json.";
-        bundleModalStatus.className = "status err";
-      }
-    });
-
-    bundleKeyInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifyBundleBtn.click();
+      const fileName = configData.bundle.file || "BEN 10 FF+FFMAX.zip";
+      triggerFileDownload(fileName);
+      bundleStatus.textContent = "Downloading...";
+      bundleStatus.className = "status ok";
     });
   </script>
 </body>
