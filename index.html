@@ -11,6 +11,7 @@
             --red-dim: rgba(255, 30, 66, 0.28);
             --black: #050406;
             --panel: #100b12;
+            --panel-2: #18101c;
             --text: #f7f3f7;
             --muted: #a698ad;
             --ok: #2ecc71;
@@ -35,7 +36,7 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 16px 14px 40px;
+            padding: 16px 14px 92px;
             overflow-x: hidden;
         }
 
@@ -169,23 +170,6 @@
             color: var(--muted);
             margin-bottom: 14px;
         }
-        .key-input {
-            width: 100%;
-            padding: 13px 14px;
-            border-radius: 12px;
-            background: var(--black);
-            border: 1px solid var(--red-dim);
-            color: #fff;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            outline: none;
-            margin-bottom: 12px;
-        }
-        .key-input:focus {
-            border-color: var(--red);
-        }
         .btn-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -230,6 +214,112 @@
         }
         .ok { color: var(--ok); }
         .err { color: var(--err); }
+
+        /* Key Modal (opens when Download is tapped) */
+        #key-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #key-modal.open {
+            display: flex;
+        }
+        .modal-card {
+            width: 100%;
+            max-width: 390px;
+            background: var(--panel);
+            border: 1px solid var(--red);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+        }
+        .modal-title {
+            font-size: 17px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+        .modal-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+        .key-input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            background: var(--black);
+            border: 1px solid var(--red-dim);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .key-input:focus {
+            border-color: var(--red);
+        }
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .cancel-btn {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--red-dim);
+            background: var(--panel-2);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Bottom Bar: Home & 02 Modz Telegram */
+        .bottom-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 900;
+            background: rgba(10, 7, 12, 0.96);
+            border-top: 1px solid var(--red-dim);
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        }
+        .bottom-inner {
+            max-width: 440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 8px;
+        }
+        .nav-item {
+            border: 1px solid var(--red-dim);
+            background: var(--panel);
+            color: #fff;
+            border-radius: 12px;
+            padding: 10px 8px;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .nav-item.active {
+            border-color: var(--red);
+            background: rgba(255, 30, 66, 0.16);
+            color: #ffd6de;
+        }
     </style>
 </head>
 <body>
@@ -262,17 +352,37 @@
             <div class="holo-title" id="holoTitle">HOLOGRAM XP</div>
             <div class="holo-meta" id="holoMeta">com.dts.freefiremax.zip • 1 Key = 1 Device</div>
 
-            <input type="text" id="holoKeyInput" class="key-input" placeholder="ENTER HOLOGRAM KEY" autocomplete="off">
-
             <div class="btn-row">
                 <a href="https://t.me/AmarRex10" target="_blank" rel="noopener noreferrer" class="buy-btn">Buy key</a>
-                <button type="button" class="dl-btn" id="downloadBtn" onclick="verifyAndDownload()">Download</button>
+                <button type="button" class="dl-btn" id="downloadBtn" onclick="onDownloadClick()">Download</button>
             </div>
 
             <div class="status" id="statusMsg"></div>
         </div>
     </div>
 </div>
+
+<!-- Key Modal (opens when Download is clicked) -->
+<div id="key-modal">
+    <div class="modal-card">
+        <div class="modal-title">ENTER HOLOGRAM KEY</div>
+        <div class="modal-sub">1 Hologram = 1 Key • Locked to 1 device</div>
+        <input type="text" id="holoKeyInput" class="key-input" placeholder="HXP-01-A9K4" autocomplete="off">
+        <div class="status" id="modalStatus" style="margin-top:0;margin-bottom:10px;"></div>
+        <div class="modal-actions">
+            <button type="button" class="cancel-btn" onclick="closeKeyModal()">Cancel</button>
+            <button type="button" class="dl-btn" id="verifyModalBtn" onclick="verifyAndDownload()">Verify & Download</button>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Bar -->
+<nav class="bottom-bar" aria-label="Navigation">
+    <div class="bottom-inner">
+        <button type="button" class="nav-item active" onclick="goHome()">🏠 Home</button>
+        <a href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener noreferrer" class="nav-item">✈ 02 Modz Telegram</a>
+    </div>
+</nav>
 
 <script>
     const HOLO_ID = "holoxp";
@@ -306,6 +416,36 @@
         btn.textContent = isMuted ? "🔇" : "🔊";
     }
 
+    function goHome() {
+        playSong();
+        closeKeyModal();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openKeyModal() {
+        const modal = document.getElementById("key-modal");
+        const st = document.getElementById("modalStatus");
+        const inp = document.getElementById("holoKeyInput");
+        st.textContent = "";
+        st.className = "status";
+        inp.value = "";
+        modal.classList.add("open");
+        setTimeout(() => inp.focus(), 50);
+    }
+
+    function closeKeyModal() {
+        document.getElementById("key-modal")?.classList.remove("open");
+    }
+
+    function onDownloadClick() {
+        playSong();
+        if (unlockedFile) {
+            triggerDownload(unlockedFile);
+            return;
+        }
+        openKeyModal();
+    }
+
     window.addEventListener("load", () => {
         playSong();
         setTimeout(() => {
@@ -318,24 +458,21 @@
 
     async function verifyAndDownload() {
         playSong();
-        const status = document.getElementById("statusMsg");
-        const btn = document.getElementById("downloadBtn");
+        const modalStatus = document.getElementById("modalStatus");
+        const mainStatus = document.getElementById("statusMsg");
+        const verifyBtn = document.getElementById("verifyModalBtn");
+        const dlBtn = document.getElementById("downloadBtn");
         const input = document.getElementById("holoKeyInput").value.trim().toUpperCase();
 
-        if (unlockedFile) {
-            triggerDownload(unlockedFile);
-            return;
-        }
-
         if (!input) {
-            status.textContent = "Enter your Hologram key or tap Buy key.";
-            status.className = "status err";
+            modalStatus.textContent = "Please enter your Hologram key.";
+            modalStatus.className = "status err";
             return;
         }
 
-        btn.disabled = true;
-        status.textContent = "Checking keys.json...";
-        status.className = "status";
+        verifyBtn.disabled = true;
+        modalStatus.textContent = "Checking keys.json...";
+        modalStatus.className = "status";
 
         try {
             const res = await fetch("keys.json?t=" + Date.now());
@@ -348,33 +485,31 @@
 
             const validKeys = (currentHolo.keys || []).map(k => String(k).toUpperCase());
 
-            // Check if key belongs to another hologram (1 hologram = 1 key)
             for (const [otherId, otherHolo] of Object.entries(holos)) {
                 if (otherId !== HOLO_ID) {
                     const otherKeys = (otherHolo.keys || []).map(k => String(k).toUpperCase());
                     if (otherKeys.includes(input)) {
-                        status.textContent = "This key is for another Hologram. 1 Hologram = 1 Key.";
-                        status.className = "status err";
+                        modalStatus.textContent = "This key belongs to another Hologram. 1 Hologram = 1 Key.";
+                        modalStatus.className = "status err";
                         return;
                     }
                 }
             }
 
             if (!validKeys.includes(input)) {
-                status.textContent = "Invalid key for this Hologram.";
-                status.className = "status err";
+                modalStatus.textContent = "Invalid key for this Hologram.";
+                modalStatus.className = "status err";
                 return;
             }
 
-            // 1 device lock per key (browser localStorage)
             const deviceId = getDeviceId();
             const bindMapKey = "modz_key_device_map";
             let bindMap = {};
             try { bindMap = JSON.parse(localStorage.getItem(bindMapKey) || "{}"); } catch { bindMap = {}; }
 
             if (bindMap[input] && bindMap[input] !== deviceId) {
-                status.textContent = "This key is already locked to another device.";
-                status.className = "status err";
+                modalStatus.textContent = "This key is already locked to another device.";
+                modalStatus.className = "status err";
                 return;
             }
 
@@ -382,16 +517,24 @@
             localStorage.setItem(bindMapKey, JSON.stringify(bindMap));
 
             unlockedFile = currentHolo.file || FALLBACK_FILE;
-            btn.textContent = "Start Download";
-            btn.classList.add("ready");
-            status.textContent = "Key verified for this device. Downloading...";
-            status.className = "status ok";
-            triggerDownload(unlockedFile);
+            dlBtn.textContent = "Download Ready";
+            dlBtn.classList.add("ready");
+
+            modalStatus.textContent = "Verified! Starting download...";
+            modalStatus.className = "status ok";
+
+            mainStatus.textContent = "Key verified for this device.";
+            mainStatus.className = "status ok";
+
+            setTimeout(() => {
+                closeKeyModal();
+                triggerDownload(unlockedFile);
+            }, 400);
         } catch (err) {
-            status.textContent = "Error: " + err.message;
-            status.className = "status err";
+            modalStatus.textContent = "Error: " + err.message;
+            modalStatus.className = "status err";
         } finally {
-            btn.disabled = false;
+            verifyBtn.disabled = false;
         }
     }
 
@@ -403,6 +546,10 @@
         a.click();
         a.remove();
     }
+
+    document.getElementById("holoKeyInput").addEventListener("keypress", e => {
+        if (e.key === "Enter") verifyAndDownload();
+    });
 </script>
 </body>
 </html>
