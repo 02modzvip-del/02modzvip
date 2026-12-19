@@ -45,7 +45,7 @@
       align-items: center;
       justify-content: center;
       z-index: 100;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
     .splash.hide {
@@ -60,7 +60,7 @@
       border-radius: 50%;
       padding: 4px;
       background: conic-gradient(from 0deg, var(--red), #ff758f, var(--red));
-      animation: spin 1.3s linear infinite;
+      animation: spin 1.5s linear infinite;
       box-shadow: 0 0 32px rgba(255, 23, 68, 0.45);
     }
 
@@ -70,7 +70,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--bg);
-      animation: counterSpin 1.3s linear infinite;
+      animation: counterSpin 1.5s linear infinite;
     }
 
     @keyframes spin {
@@ -88,7 +88,7 @@
       max-width: 430px;
     }
 
-    /* Login Screen */
+    /* Login Screen (Matches Reference) */
     .login-wrap {
       display: flex;
       flex-direction: column;
@@ -146,13 +146,13 @@
 
     .audio-btn {
       background: rgba(255, 23, 68, 0.16);
-      color: #ff7a90;
+      color: #ff6b85;
       border: 1px solid rgba(255, 23, 68, 0.35);
       border-radius: 11px;
-      padding: 8px 11px;
+      padding: 8px 12px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -173,7 +173,7 @@
       height: 100%;
       border-radius: 23px;
       object-fit: cover;
-      background: #fff;
+      background: var(--card);
       display: block;
     }
 
@@ -247,6 +247,9 @@
       letter-spacing: 0.8px;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .continue-btn {
@@ -262,6 +265,8 @@
       box-shadow: 0 14px 32px rgba(255, 23, 68, 0.36);
       cursor: pointer;
     }
+
+    .continue-btn:active { transform: scale(0.99); }
 
     .status {
       min-height: 20px;
@@ -571,7 +576,7 @@
 
     window.addEventListener("load", () => {
       bgMusic.play().then(updateMusicLabels).catch(updateMusicLabels);
-      setTimeout(() => splash.classList.add("hide"), 1300);
+      setTimeout(() => splash.classList.add("hide"), 1500);
     });
 
     function applyProductUI() {
