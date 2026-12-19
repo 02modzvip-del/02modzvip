@@ -1,599 +1,408 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>02 MODZ XP</title>
-  <style>
-    :root {
-      --bg: #0b0d13;
-      --card: #131824;
-      --card-2: #192030;
-      --accent: #00e5ff;
-      --accent-2: #7c4dff;
-      --text: #f3f6fc;
-      --muted: #9aa5b8;
-      --danger: #ff4d6d;
-      --ok: #2ee59d;
-      --border: rgba(255, 255, 255, 0.08);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 MODZ XP</title>
+    <style>
+        :root {
+            --red: #ff1e42;
+            --red-glow: rgba(255, 30, 66, 0.38);
+            --red-dim: rgba(255, 30, 66, 0.28);
+            --black: #050406;
+            --panel: #100b12;
+            --text: #f7f3f7;
+            --muted: #a698ad;
+            --ok: #2ecc71;
+            --err: #ff4d6d;
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #171f33 0%, var(--bg) 60%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 48px;
-      overflow-x: hidden;
-    }
+        body {
+            background-color: var(--black);
+            background-image:
+                radial-gradient(circle at 50% 15%, rgba(255, 30, 66, 0.16), transparent 55%),
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 18px 18px;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 16px 14px 40px;
+            overflow-x: hidden;
+        }
 
-    /* Splash Screen */
-    .splash {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #161d30 0%, #07090e 70%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      z-index: 100;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-    }
+        /* Fast Spin Intro + Welcome */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #20060c 0%, #050406 78%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        #intro-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .intro-ring {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            padding: 4px;
+            border: 3px solid transparent;
+            border-top-color: var(--red);
+            border-right-color: #ff758f;
+            box-shadow: 0 0 32px var(--red-glow);
+            animation: fastSpin 0.65s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .intro-ring img {
+            width: 94px;
+            height: 94px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #140b10;
+        }
+        .welcome-text {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 0 18px var(--red-glow);
+        }
+        @keyframes fastSpin {
+            to { transform: rotate(360deg); }
+        }
 
-    .splash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+        .app {
+            width: 100%;
+            max-width: 440px;
+        }
 
-    .splash-ring {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      padding: 4px;
-      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent));
-      animation: spin 1.6s linear infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 32px rgba(0, 229, 255, 0.35);
-    }
+        /* Header with channel ic_launcher.png */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--panel);
+            border: 1px solid var(--red-dim);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+        }
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .channel-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--red);
+            background: #180d14;
+        }
+        .brand-title {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+        .brand-sub {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .audio-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(255, 30, 66, 0.14);
+            border: 1px solid var(--red-dim);
+            color: #ff94a8;
+            font-size: 16px;
+            cursor: pointer;
+        }
 
-    .splash-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #0b0d13;
-      animation: counterSpin 1.6s linear infinite;
-    }
-
-    .splash-text {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-align: center;
-      background: linear-gradient(90deg, var(--accent), #fff, var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes counterSpin {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    /* Main App */
-    .container {
-      width: 100%;
-      max-width: 480px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      background: var(--card-2);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 15px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub { font-size: 12px; color: var(--muted); }
-
-    .tg-links {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .tg-pill {
-      text-decoration: none;
-      color: var(--bg);
-      background: var(--accent);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 8px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .tg-pill.secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    /* Tabs */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-    }
-
-    .section { display: none; }
-    .section.active { display: block; }
-
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .preview-wrap {
-      position: relative;
-      background: var(--card-2);
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-    }
-
-    .preview-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(11, 13, 19, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .content { padding: 20px; }
-
-    h1 { font-size: 20px; margin-bottom: 6px; }
-
-    .file-meta {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-      word-break: break-all;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    button, a.btn {
-      border: none;
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    button:active, a.btn:active { transform: scale(0.98); }
-
-    .btn-download {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-    }
-
-    .btn-buy {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    /* Setup Video */
-    .video-wrap {
-      background: #000;
-      aspect-ratio: 16 / 9;
-      width: 100%;
-    }
-
-    .video-wrap video {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Key Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .modal-head img {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-
-    .modal p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .key-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .status {
-      min-height: 20px;
-      font-size: 12.5px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .status.err { color: var(--danger); }
-    .status.ok { color: var(--ok); }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-close {
-      grid-column: 1 / -1;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px;
-      font-size: 13px;
-    }
-  </style>
+        /* Main Hologram Card */
+        .holo-card {
+            background: var(--panel);
+            border: 1px solid var(--red);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+        }
+        .holo-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            background: #191018;
+        }
+        .holo-body {
+            padding: 16px;
+        }
+        .holo-title {
+            font-size: 19px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+        .holo-meta {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+        .key-input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            background: var(--black);
+            border: 1px solid var(--red-dim);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .key-input:focus {
+            border-color: var(--red);
+        }
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .buy-btn {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--red);
+            background: rgba(255, 30, 66, 0.14);
+            color: #ffd6de;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+        .dl-btn {
+            width: 100%;
+            padding: 13px 10px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, #9d0b25, var(--red));
+            color: #fff;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+        .dl-btn.ready {
+            background: var(--ok);
+            color: #05160c;
+        }
+        .status {
+            margin-top: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: center;
+            min-height: 18px;
+        }
+        .ok { color: var(--ok); }
+        .err { color: var(--err); }
+    </style>
 </head>
 <body>
-  <!-- Splash Intro -->
-  <div class="splash" id="splash">
-    <div class="splash-ring">
-      <img src="ic_launcher.png" alt="02 MODZ XP" />
+
+<audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
+
+<!-- Fast Spin + Welcome -->
+<div id="intro-overlay">
+    <div class="intro-ring">
+        <img src="ic_launcher.png" alt="02 MODZ XP" onerror="this.style.display='none'">
     </div>
-    <div class="splash-text">Welcome to 02 MODZ XP</div>
-  </div>
+    <div class="welcome-text">Welcome to 02 MODZ XP</div>
+</div>
 
-  <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <img src="ic_launcher.png" alt="02 MODZ XP" />
-        <div>
-          <div class="brand-title">02 MODZ XP OFC</div>
-          <div class="brand-sub">@AmarRex10</div>
+<div class="app">
+    <div class="top-bar">
+        <div class="brand-left">
+            <img src="ic_launcher.png" alt="Channel Icon" class="channel-avatar" onerror="this.style.display='none'">
+            <div>
+                <div class="brand-title">02 MODZ XP</div>
+                <div class="brand-sub">@AmarRex10</div>
+            </div>
         </div>
-      </div>
-      <div class="tg-links">
-        <a class="tg-pill secondary" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">Channel</a>
-        <a class="tg-pill" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
-      </div>
-    </header>
-
-    <nav class="nav-tabs">
-      <button class="tab-btn active" type="button" data-tab="homeTab">Home</button>
-      <button class="tab-btn" type="button" data-tab="videoTab">Setup Video</button>
-    </nav>
-
-    <!-- Home Tab -->
-    <section class="section active" id="homeTab">
-      <main class="product-card">
-        <div class="preview-wrap">
-          <span class="badge">HOLOGRAM XP</span>
-          <img src="holoxp.png" alt="Hologram XP" />
-        </div>
-        <div class="content">
-          <h1>Hologram XP</h1>
-          <div class="file-meta">com.dts.freefiremax.zip</div>
-          <div class="actions">
-            <button class="btn-download" id="openKeyModalBtn" type="button">Download</button>
-            <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
-          </div>
-        </div>
-      </main>
-    </section>
-
-    <!-- Setup Video Tab -->
-    <section class="section" id="videoTab">
-      <div class="product-card">
-        <div class="video-wrap">
-          <video controls playsinline preload="metadata" poster="holoxp.png">
-            <source src="setup.mp4" type="video/mp4" />
-            Your browser does not support video playback.
-          </video>
-        </div>
-        <div class="content">
-          <h1>Setup Video</h1>
-          <div class="file-meta">Follow the steps shown in the video to apply Hologram XP.</div>
-          <div class="actions">
-            <button class="btn-buy" type="button" id="backHomeBtn">Back to Home</button>
-            <a class="btn btn-download" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- Key Modal -->
-  <div class="modal-backdrop" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <img src="ic_launcher.png" alt="02 MODZ XP" />
-        <h2 id="keyModalTitle" style="font-size:17px;">Enter Key</h2>
-      </div>
-      <p>
-        A valid key is required to download <strong>com.dts.freefiremax.zip</strong>. Buy from <strong>@AmarRex10</strong>.
-      </p>
-      <input class="key-input" id="keyInput" type="text" placeholder="XXX-XXXXX" autocomplete="off" />
-      <div class="status" id="statusMsg"></div>
-      <div class="modal-actions">
-        <button class="btn-download" id="verifyKeyBtn" type="button">Verify &amp; Download</button>
-        <a class="btn btn-buy" href="https://t.me/AmarRex10" target="_blank" rel="noopener">Buy Key</a>
-        <button class="btn-close" id="closeModalBtn" type="button">Close</button>
-      </div>
+        <button type="button" class="audio-btn" id="audioBtn" onclick="toggleAudio()" title="Mute / Unmute">🔊</button>
     </div>
-  </div>
 
-  <script>
-    const PRODUCT_ID = "hologram_max";
-    const FILE_URL = "com.dts.freefiremax.zip";
+    <div class="holo-card">
+        <img src="holoxp.png" alt="Hologram XP" onerror="this.style.display='none'">
+        <div class="holo-body">
+            <div class="holo-title" id="holoTitle">HOLOGRAM XP</div>
+            <div class="holo-meta" id="holoMeta">com.dts.freefiremax.zip • 1 Key = 1 Device</div>
 
-    // Splash hide after intro animation
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        document.getElementById("splash").classList.add("hide");
-      }, 2200);
-    });
+            <input type="text" id="holoKeyInput" class="key-input" placeholder="ENTER HOLOGRAM KEY" autocomplete="off">
 
-    // Tabs
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const sections = document.querySelectorAll(".section");
+            <div class="btn-row">
+                <a href="https://t.me/AmarRex10" target="_blank" rel="noopener noreferrer" class="buy-btn">Buy key</a>
+                <button type="button" class="dl-btn" id="downloadBtn" onclick="verifyAndDownload()">Download</button>
+            </div>
 
-    function switchTab(targetId) {
-      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === targetId));
-      sections.forEach((s) => s.classList.toggle("active", s.id === targetId));
-    }
+            <div class="status" id="statusMsg"></div>
+        </div>
+    </div>
+</div>
 
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-    document.getElementById("backHomeBtn").addEventListener("click", () => switchTab("homeTab"));
-
-    // Modal
-    const modal = document.getElementById("keyModal");
-    const openBtn = document.getElementById("openKeyModalBtn");
-    const closeBtn = document.getElementById("closeModalBtn");
-    const verifyBtn = document.getElementById("verifyKeyBtn");
-    const keyInput = document.getElementById("keyInput");
-    const statusMsg = document.getElementById("statusMsg");
+<script>
+    const HOLO_ID = "holoxp";
+    const FALLBACK_FILE = "com.dts.freefiremax.zip";
+    let unlockedFile = null;
+    let isMuted = false;
 
     function getDeviceId() {
-      const storageKey = "modz_device_id";
-      let id = localStorage.getItem(storageKey);
-      if (!id) {
-        const raw = [
-          navigator.userAgent,
-          navigator.platform,
-          screen.width,
-          screen.height,
-          navigator.language,
-          crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)
-        ].join("|");
-        id = "DEV-" + btoa(unescape(encodeURIComponent(raw))).replace(/[^A-Za-z0-9]/g, "").slice(0, 14).toUpperCase();
-        localStorage.setItem(storageKey, id);
-      }
-      return id;
+        let id = localStorage.getItem("modz_single_device_id");
+        if (!id) {
+            id = "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+            localStorage.setItem("modz_single_device_id", id);
+        }
+        return id;
     }
 
-    const deviceId = getDeviceId();
-
-    function openModal() {
-      statusMsg.textContent = "";
-      statusMsg.className = "status";
-      keyInput.value = "";
-      modal.classList.add("open");
-      setTimeout(() => keyInput.focus(), 50);
+    function playSong() {
+        const audio = document.getElementById("bgMusic");
+        if (!audio) return;
+        audio.muted = isMuted;
+        audio.play().catch(() => {});
     }
 
-    function closeModal() {
-      modal.classList.remove("open");
+    function toggleAudio() {
+        const audio = document.getElementById("bgMusic");
+        const btn = document.getElementById("audioBtn");
+        if (!audio) return;
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+        if (!isMuted) audio.play().catch(() => {});
+        btn.textContent = isMuted ? "🔇" : "🔊";
     }
 
-    function triggerDownload() {
-      const a = document.createElement("a");
-      a.href = FILE_URL;
-      a.download = "com.dts.freefiremax.zip";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    openBtn.addEventListener("click", openModal);
-    closeBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
+    window.addEventListener("load", () => {
+        playSong();
+        setTimeout(() => {
+            document.getElementById("intro-overlay")?.classList.add("hide");
+            playSong();
+        }, 1200);
     });
 
-    verifyBtn.addEventListener("click", async () => {
-      const entered = keyInput.value.trim();
-      if (!entered) {
-        statusMsg.textContent = "Enter key.";
-        statusMsg.className = "status err";
-        return;
-      }
+    document.addEventListener("pointerdown", playSong, { once: true });
 
-      try {
-        const res = await fetch("keys.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("keys.json missing");
-        const data = await res.json();
+    async function verifyAndDownload() {
+        playSong();
+        const status = document.getElementById("statusMsg");
+        const btn = document.getElementById("downloadBtn");
+        const input = document.getElementById("holoKeyInput").value.trim().toUpperCase();
 
-        const item = data[PRODUCT_ID];
-        if (!item || !item.key) {
-          statusMsg.textContent = "Key not configured.";
-          statusMsg.className = "status err";
-          return;
-        }
-
-        if (entered !== item.key) {
-          statusMsg.textContent = "Invalid key.";
-          statusMsg.className = "status err";
-          return;
-        }
-
-        const lockStorageKey = `lock_${PRODUCT_ID}_${item.key}`;
-        let boundDevice = localStorage.getItem(lockStorageKey);
-
-        if (item.device_lock) {
-          if (item.bound_device && item.bound_device !== deviceId) {
-            statusMsg.textContent = "Locked to another device.";
-            statusMsg.className = "status err";
+        if (unlockedFile) {
+            triggerDownload(unlockedFile);
             return;
-          }
-          if (!boundDevice) {
-            localStorage.setItem(lockStorageKey, deviceId);
-            boundDevice = deviceId;
-          } else if (boundDevice !== deviceId) {
-            statusMsg.textContent = "Key already used on 1 device.";
-            statusMsg.className = "status err";
-            return;
-          }
         }
 
-        statusMsg.textContent = "Verified. Downloading...";
-        statusMsg.className = "status ok";
-        triggerDownload();
-        setTimeout(closeModal, 900);
-      } catch (_) {
-        statusMsg.textContent = "Failed to load keys.json.";
-        statusMsg.className = "status err";
-      }
-    });
+        if (!input) {
+            status.textContent = "Enter your Hologram key or tap Buy key.";
+            status.className = "status err";
+            return;
+        }
 
-    keyInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifyBtn.click();
-    });
-  </script>
+        btn.disabled = true;
+        status.textContent = "Checking keys.json...";
+        status.className = "status";
+
+        try {
+            const res = await fetch("keys.json?t=" + Date.now());
+            if (!res.ok) throw new Error("keys.json not found");
+            const data = await res.json();
+
+            const holos = data.holograms || {};
+            const currentHolo = holos[HOLO_ID];
+            if (!currentHolo) throw new Error("Hologram config missing");
+
+            const validKeys = (currentHolo.keys || []).map(k => String(k).toUpperCase());
+
+            // Check if key belongs to another hologram (1 hologram = 1 key)
+            for (const [otherId, otherHolo] of Object.entries(holos)) {
+                if (otherId !== HOLO_ID) {
+                    const otherKeys = (otherHolo.keys || []).map(k => String(k).toUpperCase());
+                    if (otherKeys.includes(input)) {
+                        status.textContent = "This key is for another Hologram. 1 Hologram = 1 Key.";
+                        status.className = "status err";
+                        return;
+                    }
+                }
+            }
+
+            if (!validKeys.includes(input)) {
+                status.textContent = "Invalid key for this Hologram.";
+                status.className = "status err";
+                return;
+            }
+
+            // 1 device lock per key (browser localStorage)
+            const deviceId = getDeviceId();
+            const bindMapKey = "modz_key_device_map";
+            let bindMap = {};
+            try { bindMap = JSON.parse(localStorage.getItem(bindMapKey) || "{}"); } catch { bindMap = {}; }
+
+            if (bindMap[input] && bindMap[input] !== deviceId) {
+                status.textContent = "This key is already locked to another device.";
+                status.className = "status err";
+                return;
+            }
+
+            bindMap[input] = deviceId;
+            localStorage.setItem(bindMapKey, JSON.stringify(bindMap));
+
+            unlockedFile = currentHolo.file || FALLBACK_FILE;
+            btn.textContent = "Start Download";
+            btn.classList.add("ready");
+            status.textContent = "Key verified for this device. Downloading...";
+            status.className = "status ok";
+            triggerDownload(unlockedFile);
+        } catch (err) {
+            status.textContent = "Error: " + err.message;
+            status.className = "status err";
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function triggerDownload(file) {
+        const a = document.createElement("a");
+        a.href = file;
+        a.download = file;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    }
+</script>
 </body>
 </html>
