@@ -41,7 +41,6 @@
       max-width: 430px;
     }
 
-    /* Smooth entry animation */
     @keyframes panelReveal {
       from {
         opacity: 0;
@@ -53,7 +52,7 @@
       }
     }
 
-    /* Login Screen (Direct open) */
+    /* Login Screen */
     .login-wrap {
       display: flex;
       flex-direction: column;
@@ -227,7 +226,7 @@
       background: linear-gradient(135deg, #ff1e4d, #cf0831);
       box-shadow: 0 14px 32px rgba(255, 23, 68, 0.36);
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.2s ease;
+      transition: transform 0.14s ease;
     }
 
     .continue-btn:active { transform: scale(0.98); }
@@ -340,8 +339,8 @@
 
     .nav-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -353,9 +352,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 10px;
+      padding: 10px 6px;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -392,22 +391,8 @@
       display: block;
     }
 
-    .badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(7, 4, 6, 0.85);
-      border: 1px solid var(--border);
-      color: #ff7a90;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
     .content { padding: 18px; }
-    h1 { font-size: 20px; margin-bottom: 6px; }
-    .file-meta { font-size: 13px; color: var(--muted); margin-bottom: 16px; word-break: break-all; }
+    h1 { font-size: 20px; margin-bottom: 14px; }
 
     .download-btn {
       width: 100%;
@@ -432,6 +417,66 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    /* Bundle Key Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 370px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      animation: panelReveal 0.25s ease both;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .modal-input-wrap {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .modal-close {
+      grid-column: 1 / -1;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px;
+      font-size: 13px;
+      cursor: pointer;
     }
 
     .panel-footer {
@@ -501,25 +546,40 @@
       </header>
 
       <nav class="nav-tabs">
-        <button class="tab-btn active" type="button" data-tab="homeTab">Home</button>
+        <button class="tab-btn active" type="button" data-tab="hologramTab">Hologram</button>
+        <button class="tab-btn" type="button" data-tab="bundleTab">Bundle</button>
         <button class="tab-btn" type="button" data-tab="videoTab">Setup Video</button>
       </nav>
 
-      <div class="section active" id="homeTab">
+      <!-- Hologram Section -->
+      <div class="section active" id="hologramTab">
         <div class="product-card">
           <div class="preview-wrap">
-            <span class="badge" id="badgeText">HOLOGRAM XP</span>
-            <img src="holoxp.png" alt="Hologram XP" />
+            <img src="holoxp.png" alt="Hologram" />
           </div>
           <div class="content">
-            <h1 id="productTitle">HOLOGRAM XP</h1>
-            <div class="file-meta" id="productFile">com.dts.freefiremax.zip</div>
-            <button class="download-btn" id="downloadBtn" type="button">Download</button>
-            <div class="status" id="dlStatus" style="margin-top:10px;"></div>
+            <h1 id="hologramTitle">HOLOGRAM XP</h1>
+            <button class="download-btn" id="downloadHologramBtn" type="button">Download</button>
+            <div class="status" id="holoStatus" style="margin-top:10px;"></div>
           </div>
         </div>
       </div>
 
+      <!-- Bundle Section (Separate Key) -->
+      <div class="section" id="bundleTab">
+        <div class="product-card">
+          <div class="preview-wrap">
+            <img src="BEN10.png" alt="Bundle" />
+          </div>
+          <div class="content">
+            <h1 id="bundleTitle">BEN 10 BUNDLE</h1>
+            <button class="download-btn" id="openBundleKeyBtn" type="button">Download</button>
+            <div class="status" id="bundleStatus" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setup Video Section -->
       <div class="section" id="videoTab">
         <div class="product-card">
           <div class="video-wrap">
@@ -529,7 +589,6 @@
           </div>
           <div class="content">
             <h1>Setup Video</h1>
-            <div class="file-meta">setup.mp4</div>
           </div>
         </div>
       </div>
@@ -543,14 +602,30 @@
     </section>
   </div>
 
+  <!-- Separate Bundle Key Modal -->
+  <div class="modal-backdrop" id="bundleKeyModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-title">BUNDLE KEY</div>
+      <div class="modal-input-wrap">
+        <input class="key-input" id="bundleKeyInput" type="text" placeholder="BND-01-XXXX" autocomplete="off" />
+        <button class="paste-btn" id="bundlePasteBtn" type="button">PASTE</button>
+      </div>
+      <div class="status" id="bundleModalStatus"></div>
+      <div class="modal-actions">
+        <button class="download-btn" id="verifyBundleBtn" type="button">Download</button>
+        <button class="modal-close" id="closeBundleModalBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const HOLOGRAM_ID = "holoxp";
+    const BUNDLE_ID = "ben10";
     const AUTH_STORAGE = "modz_free_auth_ok";
 
-    let currentProduct = {
-      title: "HOLOGRAM XP",
-      file: "com.dts.freefiremax.zip",
-      keys: []
+    let configData = {
+      hologram: { title: "HOLOGRAM XP", file: "com.dts.freefiremax.zip", keys: [] },
+      bundle: { title: "BEN 10 BUNDLE", file: "BEN 10 FF+FFMAX.zip", keys: [] }
     };
 
     const bgMusic = document.getElementById("bgMusic");
@@ -563,12 +638,20 @@
     const continueBtn = document.getElementById("continueBtn");
     const loginStatus = document.getElementById("loginStatus");
     const logoutBtn = document.getElementById("logoutBtn");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const dlStatus = document.getElementById("dlStatus");
 
-    const badgeText = document.getElementById("badgeText");
-    const productTitle = document.getElementById("productTitle");
-    const productFile = document.getElementById("productFile");
+    const hologramTitle = document.getElementById("hologramTitle");
+    const bundleTitle = document.getElementById("bundleTitle");
+    const downloadHologramBtn = document.getElementById("downloadHologramBtn");
+    const holoStatus = document.getElementById("holoStatus");
+
+    const bundleModal = document.getElementById("bundleKeyModal");
+    const openBundleKeyBtn = document.getElementById("openBundleKeyBtn");
+    const closeBundleModalBtn = document.getElementById("closeBundleModalBtn");
+    const bundleKeyInput = document.getElementById("bundleKeyInput");
+    const bundlePasteBtn = document.getElementById("bundlePasteBtn");
+    const verifyBundleBtn = document.getElementById("verifyBundleBtn");
+    const bundleModalStatus = document.getElementById("bundleModalStatus");
+    const bundleStatus = document.getElementById("bundleStatus");
 
     function updateMusicLabels() {
       const label = bgMusic.paused ? "MUSIC: OFF" : "MUSIC: ON";
@@ -594,14 +677,37 @@
       bgMusic.play().then(updateMusicLabels).catch(updateMusicLabels);
     });
 
-    function applyProductUI() {
-      badgeText.textContent = currentProduct.title;
-      productTitle.textContent = currentProduct.title;
-      productFile.textContent = currentProduct.file;
+    function applyConfigUI() {
+      hologramTitle.textContent = configData.hologram.title || "HOLOGRAM XP";
+      bundleTitle.textContent = configData.bundle.title || "BEN 10 BUNDLE";
+    }
+
+    async function loadConfig() {
+      const res = await fetch("keys.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("keys.json missing");
+      const data = await res.json();
+
+      const holo = data?.holograms?.[HOLOGRAM_ID];
+      const bnd = data?.bundles?.[BUNDLE_ID];
+
+      configData = {
+        hologram: {
+          title: holo?.title || "HOLOGRAM XP",
+          file: holo?.file || "com.dts.freefiremax.zip",
+          keys: Array.isArray(holo?.keys) ? holo.keys : []
+        },
+        bundle: {
+          title: bnd?.title || "BEN 10 BUNDLE",
+          file: bnd?.file || "BEN 10 FF+FFMAX.zip",
+          keys: Array.isArray(bnd?.keys) ? bnd.keys : []
+        }
+      };
+      applyConfigUI();
+      return configData;
     }
 
     function showPanel() {
-      applyProductUI();
+      applyConfigUI();
       loginScreen.classList.add("hidden");
       panelScreen.classList.remove("active");
       void panelScreen.offsetWidth;
@@ -616,24 +722,8 @@
       keyInput.value = "";
     }
 
-    async function loadHologramConfig() {
-      const res = await fetch("keys.json", { cache: "no-store" });
-      if (!res.ok) throw new Error("keys.json missing");
-      const data = await res.json();
-      const item = data?.holograms?.[HOLOGRAM_ID];
-      if (!item || !Array.isArray(item.keys)) throw new Error("Invalid keys.json structure");
-
-      currentProduct = {
-        title: item.title || "HOLOGRAM XP",
-        file: item.file || "com.dts.freefiremax.zip",
-        keys: item.keys
-      };
-      applyProductUI();
-      return currentProduct;
-    }
-
     if (sessionStorage.getItem(AUTH_STORAGE) === "1") {
-      loadHologramConfig().catch(() => {}).finally(showPanel);
+      loadConfig().catch(() => {}).finally(showPanel);
     }
 
     pasteBtn.addEventListener("click", async () => {
@@ -659,8 +749,8 @@
       loginStatus.className = "status";
 
       try {
-        const cfg = await loadHologramConfig();
-        const allowed = cfg.keys.map((k) => String(k).trim().toUpperCase());
+        const cfg = await loadConfig();
+        const allowed = cfg.hologram.keys.map((k) => String(k).trim().toUpperCase());
         if (allowed.includes(entered)) {
           sessionStorage.setItem(AUTH_STORAGE, "1");
           loginStatus.textContent = "Access granted.";
@@ -682,6 +772,7 @@
 
     logoutBtn.addEventListener("click", showLogin);
 
+    // Tabs
     const tabBtns = document.querySelectorAll(".tab-btn");
     const sections = document.querySelectorAll(".section");
     tabBtns.forEach((btn) => {
@@ -692,17 +783,82 @@
       });
     });
 
-    downloadBtn.addEventListener("click", () => {
-      toggleMusic(true);
-      const fileName = currentProduct.file || "com.dts.freefiremax.zip";
+    function triggerFileDownload(fileName) {
       const a = document.createElement("a");
       a.href = fileName;
       a.download = fileName;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      dlStatus.textContent = `Downloading ${fileName}...`;
-      dlStatus.className = "status ok";
+    }
+
+    // Hologram Direct Download
+    downloadHologramBtn.addEventListener("click", () => {
+      toggleMusic(true);
+      const fileName = configData.hologram.file || "com.dts.freefiremax.zip";
+      triggerFileDownload(fileName);
+      holoStatus.textContent = "Downloading...";
+      holoStatus.className = "status ok";
+    });
+
+    // Separate Bundle Key Flow
+    openBundleKeyBtn.addEventListener("click", () => {
+      toggleMusic(true);
+      bundleModalStatus.textContent = "";
+      bundleModalStatus.className = "status";
+      bundleKeyInput.value = "";
+      bundleModal.classList.add("open");
+      setTimeout(() => bundleKeyInput.focus(), 50);
+    });
+
+    closeBundleModalBtn.addEventListener("click", () => bundleModal.classList.remove("open"));
+    bundleModal.addEventListener("click", (e) => {
+      if (e.target === bundleModal) bundleModal.classList.remove("open");
+    });
+
+    bundlePasteBtn.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) bundleKeyInput.value = text.trim().toUpperCase();
+      } catch (_) {
+        bundleKeyInput.focus();
+      }
+    });
+
+    verifyBundleBtn.addEventListener("click", async () => {
+      const entered = bundleKeyInput.value.trim().toUpperCase();
+      if (!entered) {
+        bundleModalStatus.textContent = "Enter bundle key.";
+        bundleModalStatus.className = "status err";
+        return;
+      }
+
+      bundleModalStatus.textContent = "Checking...";
+      bundleModalStatus.className = "status";
+
+      try {
+        const cfg = await loadConfig();
+        const allowed = cfg.bundle.keys.map((k) => String(k).trim().toUpperCase());
+        if (allowed.includes(entered)) {
+          const fileName = cfg.bundle.file || "BEN 10 FF+FFMAX.zip";
+          triggerFileDownload(fileName);
+          bundleModalStatus.textContent = "Downloading...";
+          bundleModalStatus.className = "status ok";
+          bundleStatus.textContent = "Unlocked.";
+          bundleStatus.className = "status ok";
+          setTimeout(() => bundleModal.classList.remove("open"), 800);
+        } else {
+          bundleModalStatus.textContent = "Invalid bundle key.";
+          bundleModalStatus.className = "status err";
+        }
+      } catch (_) {
+        bundleModalStatus.textContent = "Unable to load keys.json.";
+        bundleModalStatus.className = "status err";
+      }
+    });
+
+    bundleKeyInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyBundleBtn.click();
     });
   </script>
 </body>
