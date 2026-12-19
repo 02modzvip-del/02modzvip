@@ -17,5 +17,15 @@
         "HXP-46-W8L7", "HXP-47-Q3V2", "HXP-48-Z5C8", "HXP-49-X9F4", "HXP-50-B2K6"
       ]
     }
+  },
+  "bundles": {
+    "ben10": {
+      "title": "BEN 10 BUNDLE",
+      "file": "BEN 10 FF+FFMAX.zip",
+      "keys": [
+        "BND-01-A9K4", "BND-02-M3P8", "BND-03-R7T2", "BND-04-W5N9", "BND-05-Q2L6",
+        "BND-06-Z8V4", "BND-07-X1C7", "BND-08-B6F3", "BND-09-K4J9", "BND-10-D2S5"
+      ]
+    }
   }
 }
