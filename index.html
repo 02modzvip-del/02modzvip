@@ -1015,41 +1015,62 @@
       });
     });
 
-    function triggerFileDownload(fileName, label) {
-      const a = document.createElement("a");
-      a.href = encodeURI(fileName);
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      const next = Number(localStorage.getItem(DL_COUNT_STORAGE) || 0) + 1;
-      localStorage.setItem(DL_COUNT_STORAGE, String(next));
-      updateDlCounter();
-      showToast(`Downloading ${label}...`);
+    async function triggerFileDownload(fileName, label, statusEl) {
+      const url = encodeURI(fileName);
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        const ct = (res.headers.get("content-type") || "").toLowerCase();
+        if (!res.ok || ct.includes("text/html")) {
+          if (statusEl) {
+            statusEl.textContent = "File missing on server (404 / HTML).";
+            statusEl.className = "status err";
+          }
+          showToast(`${label} file not found`);
+          return;
+        }
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+
+        const next = Number(localStorage.getItem(DL_COUNT_STORAGE) || 0) + 1;
+        localStorage.setItem(DL_COUNT_STORAGE, String(next));
+        updateDlCounter();
+        if (statusEl) {
+          statusEl.textContent = "Downloading...";
+          statusEl.className = "status ok";
+        }
+        showToast(`Downloading ${label}...`);
+      } catch (_) {
+        if (statusEl) {
+          statusEl.textContent = "Download failed.";
+          statusEl.className = "status err";
+        }
+        showToast(`Download failed for ${label}`);
+      }
     }
 
-    downloadHologramBtn.addEventListener("click", (e) => {
+    downloadHologramBtn.addEventListener("click", async (e) => {
       toggleMusic(true);
       spawnBurst(e.clientX || 200, e.clientY || 300);
       const fileName = configData.hologram.file || "com.dts.freefiremax.zip";
-      triggerFileDownload(fileName, configData.hologram.title);
-      holoStatus.textContent = "Downloading...";
-      holoStatus.className = "status ok";
+      await triggerFileDownload(fileName, configData.hologram.title, holoStatus);
     });
 
     document.querySelectorAll("[data-dl]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
+      btn.addEventListener("click", async (e) => {
         toggleMusic(true);
         spawnBurst(e.clientX || 200, e.clientY || 300);
         const key = btn.dataset.dl;
         const item = configData.bundles[key];
         if (!item) return;
-        triggerFileDownload(item.file, item.title);
         const statusEl = document.getElementById(`status-${key}`);
-        if (statusEl) {
-          statusEl.textContent = "Downloading...";
-          statusEl.className = "status ok";
-        }
+        await triggerFileDownload(item.file, item.title, statusEl);
       });
     });
   </script>
