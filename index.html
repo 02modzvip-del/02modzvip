@@ -6,16 +6,18 @@
   <title>02 MODZ XP OFC</title>
   <style>
     :root {
-      --bg: #070406;
-      --card: #16090f;
-      --card-2: #220d16;
+      --bg: #060306;
+      --card: #150810;
+      --card-2: #220b18;
       --red: #ff1744;
       --red-2: #b9072b;
-      --text: #f9f5f7;
-      --muted: #9f8c95;
+      --gold: #ffbe3b;
+      --cyan: #00f0ff;
+      --text: #faf6f8;
+      --muted: #a895a0;
       --ok: #2ee59d;
       --err: #ff5c77;
-      --border: rgba(255, 23, 68, 0.25);
+      --border: rgba(255, 23, 68, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,33 +25,78 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 22%, rgba(255, 23, 68, 0.22), transparent 55%),
+        radial-gradient(circle at 20% 12%, rgba(255, 23, 68, 0.26), transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(255, 190, 59, 0.14), transparent 45%),
         radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
+      background-size: 100% 100%, 100% 100%, 24px 24px;
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 44px;
+      padding: 20px 16px 52px;
       overflow-x: hidden;
+    }
+
+    /* Click sparkle burst layer */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      animation: sparkBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    @keyframes sparkBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+      60% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.4);
+      }
     }
 
     .container {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
     }
 
     @keyframes panelReveal {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
 
     /* Login Screen */
@@ -57,28 +104,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: calc(100vh - 64px);
+      min-height: calc(100vh - 72px);
       justify-content: space-between;
       gap: 18px;
       animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .login-wrap.hidden { display: none; }
-
-    .login-top {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .login-top { width: 100%; display: flex; flex-direction: column; align-items: center; }
 
     .dev-pill {
       width: 100%;
-      background: linear-gradient(180deg, rgba(44, 12, 24, 0.82), rgba(20, 7, 13, 0.92));
-      border: 1px solid rgba(255, 23, 68, 0.28);
+      background: linear-gradient(180deg, rgba(48, 12, 26, 0.88), rgba(18, 6, 13, 0.96));
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px 18px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -87,12 +127,11 @@
 
     .dev-pill-title {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.8px;
       display: flex;
       align-items: center;
       gap: 9px;
-      color: #fff;
     }
 
     .dot {
@@ -100,24 +139,19 @@
       height: 9px;
       border-radius: 50%;
       background: var(--red);
-      box-shadow: 0 0 12px var(--red);
+      box-shadow: 0 0 14px var(--red);
     }
 
-    .dev-pill-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .dev-pill-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
     .audio-btn {
       background: rgba(255, 23, 68, 0.16);
-      color: #ff6b85;
-      border: 1px solid rgba(255, 23, 68, 0.35);
+      color: #ff7b93;
+      border: 1px solid rgba(255, 23, 68, 0.4);
       border-radius: 11px;
       padding: 8px 12px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.7px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -125,48 +159,40 @@
     .avatar-box {
       width: 138px;
       height: 138px;
-      border-radius: 26px;
+      border-radius: 28px;
       padding: 3px;
-      background: linear-gradient(160deg, rgba(255, 23, 68, 0.85), rgba(88, 12, 28, 0.65));
-      box-shadow: 0 0 42px rgba(255, 23, 68, 0.35);
-      margin-top: 40px;
-      margin-bottom: 22px;
+      background: linear-gradient(145deg, var(--red), var(--gold), var(--red-2));
+      box-shadow: 0 0 46px rgba(255, 23, 68, 0.42);
+      margin-top: 34px;
+      margin-bottom: 20px;
     }
 
     .avatar-box img {
       width: 100%;
       height: 100%;
-      border-radius: 23px;
+      border-radius: 25px;
       object-fit: cover;
-      background: var(--card);
       display: block;
     }
 
-    .login-title {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-align: center;
-      line-height: 1.1;
-    }
-
+    .login-title { font-size: 32px; font-weight: 900; letter-spacing: 1.5px; text-align: center; }
     .login-sub {
       font-size: 12px;
-      letter-spacing: 3.4px;
+      letter-spacing: 3.2px;
       color: var(--muted);
       text-transform: uppercase;
-      margin-top: 8px;
-      margin-bottom: 24px;
+      margin-top: 7px;
+      margin-bottom: 22px;
       text-align: center;
     }
 
     .key-card {
       width: 100%;
-      background: linear-gradient(180deg, rgba(35, 11, 21, 0.88), rgba(18, 6, 12, 0.96));
-      border: 1px solid rgba(255, 23, 68, 0.24);
+      background: linear-gradient(180deg, rgba(38, 11, 24, 0.92), rgba(16, 5, 11, 0.98));
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 16px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .key-label {
@@ -175,14 +201,9 @@
       letter-spacing: 2px;
       color: var(--muted);
       margin-bottom: 10px;
-      text-transform: uppercase;
     }
 
-    .key-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .key-row { display: flex; gap: 10px; align-items: center; }
 
     .key-input {
       flex: 1;
@@ -192,26 +213,19 @@
       color: var(--text);
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.5px;
       outline: none;
     }
 
-    .key-input::placeholder {
-      color: rgba(159, 140, 149, 0.55);
-      letter-spacing: 1.8px;
-    }
-
     .paste-btn {
-      background: rgba(255, 23, 68, 0.16);
-      color: #ff6b85;
-      border: 1px solid rgba(255, 23, 68, 0.35);
+      background: rgba(255, 23, 68, 0.18);
+      color: #ff7b93;
+      border: 1px solid rgba(255, 23, 68, 0.4);
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.8px;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .continue-btn {
@@ -224,71 +238,42 @@
       letter-spacing: 2px;
       color: #fff;
       background: linear-gradient(135deg, #ff1e4d, #cf0831);
-      box-shadow: 0 14px 32px rgba(255, 23, 68, 0.36);
+      box-shadow: 0 14px 34px rgba(255, 23, 68, 0.42);
       cursor: pointer;
-      transition: transform 0.14s ease;
     }
 
-    .continue-btn:active { transform: scale(0.98); }
-
-    .status {
-      min-height: 20px;
-      font-size: 12.5px;
-      text-align: center;
-      margin-top: 10px;
-    }
-
+    .status { min-height: 20px; font-size: 12.5px; text-align: center; margin-top: 10px; }
     .status.err { color: var(--err); }
     .status.ok { color: var(--ok); }
 
-    .bottom-area {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 6px;
-    }
+    .bottom-area { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
     .tg-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      background: linear-gradient(180deg, rgba(38, 13, 24, 0.92), rgba(18, 6, 12, 0.98));
-      border: 1px solid rgba(255, 23, 68, 0.32);
+      background: linear-gradient(180deg, rgba(40, 13, 25, 0.94), rgba(18, 6, 12, 0.99));
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 20px;
+      padding: 12px 22px;
       font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
-    .tg-btn img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
+    .tg-btn img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
 
     .footer-tag {
       font-size: 12px;
-      letter-spacing: 3.2px;
-      color: rgba(159, 140, 149, 0.65);
+      letter-spacing: 3px;
+      color: rgba(168, 149, 160, 0.65);
       text-transform: uppercase;
-      text-align: center;
     }
 
     /* Panel Screen */
     .panel-wrap { display: none; }
-    .panel-wrap.active {
-      display: block;
-      animation: panelReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .panel-wrap.active { display: block; animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     .topbar {
       display: flex;
@@ -302,29 +287,11 @@
       margin-bottom: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    .brand-title { font-weight: 800; font-size: 15px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
+    .brand-title { font-weight: 900; font-size: 15px; }
     .brand-sub { font-size: 12px; color: var(--muted); }
-
-    .topbar-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .topbar-actions { display: flex; gap: 6px; }
 
     .logout-btn {
       background: var(--card-2);
@@ -338,25 +305,37 @@
     }
 
     .timer-bar {
-      width: 100%;
-      background: linear-gradient(180deg, rgba(44, 12, 24, 0.78), rgba(18, 6, 12, 0.92));
-      border: 1px solid rgba(255, 23, 68, 0.28);
+      background: linear-gradient(90deg, rgba(255, 23, 68, 0.16), rgba(255, 190, 59, 0.14));
+      border: 1px solid rgba(255, 190, 59, 0.35);
       border-radius: 14px;
       padding: 10px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      color: #ff8ca1;
+      color: var(--gold);
     }
 
-    .timer-val {
-      color: var(--ok);
-      font-variant-numeric: tabular-nums;
+    .timer-val { color: var(--ok); font-variant-numeric: tabular-nums; }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 16px; font-weight: 900; color: #ff7b93; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
 
     .nav-tabs {
       display: grid;
@@ -374,7 +353,7 @@
       background: transparent;
       color: var(--muted);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 10px 6px;
       border-radius: 10px;
       cursor: pointer;
@@ -383,26 +362,30 @@
     .tab-btn.active {
       background: linear-gradient(135deg, var(--red), var(--red-2));
       color: #fff;
+      box-shadow: 0 6px 18px rgba(255, 23, 68, 0.35);
     }
 
     .section { display: none; }
-    .section.active {
-      display: block;
-      animation: panelReveal 0.3s ease both;
-    }
+    .section.active { display: block; animation: panelReveal 0.3s ease both; }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 14px;
     }
 
     .product-card {
-      background: var(--card);
+      background: linear-gradient(180deg, rgba(28, 10, 20, 0.94), rgba(14, 5, 10, 0.98));
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 190, 59, 0.55);
     }
 
     .preview-wrap {
@@ -411,56 +394,58 @@
       aspect-ratio: 16 / 10;
     }
 
-    .preview-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .preview-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .glow-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(6, 3, 6, 0.82);
+      border: 1px solid rgba(255, 190, 59, 0.55);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.7px;
     }
 
-    .content { padding: 18px; }
-    h1, h2 { font-size: 20px; margin-bottom: 14px; }
+    .content { padding: 16px 18px 18px; }
+    h1, h2 { font-size: 19px; margin-bottom: 12px; letter-spacing: 0.4px; }
 
     .download-btn {
       width: 100%;
       border: none;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 14px;
       font-size: 14px;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.9px;
       color: #fff;
-      background: linear-gradient(135deg, var(--red), var(--red-2));
+      background: linear-gradient(135deg, #ff1e4d, #d90429, #ffbe3b);
+      background-size: 200% 200%;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(255, 23, 68, 0.3);
+      box-shadow: 0 10px 26px rgba(255, 23, 68, 0.36);
+      transition: transform 0.14s ease;
     }
 
-    .video-wrap {
-      background: #000;
-      aspect-ratio: 16 / 9;
-    }
+    .download-btn:active { transform: scale(0.97); }
 
-    .video-wrap video {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .video-wrap { background: #000; aspect-ratio: 16 / 9; }
+    .video-wrap video { width: 100%; height: 100%; display: block; }
 
-    .panel-footer {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-    }
+    .panel-footer { margin-top: 18px; display: flex; justify-content: center; }
   </style>
 </head>
 <body>
+  <div class="fx-layer" id="fxLayer"></div>
   <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
 
   <div class="container">
     <!-- Login Screen -->
     <section class="login-wrap" id="loginScreen">
       <div class="login-top">
-        <div class="dev-pill">
+        <div class="dev-pill shine">
           <div>
             <div class="dev-pill-title"><span class="dot"></span> 02 MODZ XP OFC</div>
             <div class="dev-pill-sub">Developer: @AmarRex10</div>
@@ -468,7 +453,7 @@
           <button class="audio-btn" id="audioToggleLogin" type="button">MUSIC: OFF</button>
         </div>
 
-        <div class="avatar-box">
+        <div class="avatar-box shine">
           <img src="ic_launcher.png" alt="02 MODZ XP" />
         </div>
 
@@ -478,12 +463,12 @@
         <div class="key-card">
           <div class="key-label">KEY</div>
           <div class="key-row">
-            <input class="key-input" id="keyInput" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" />
+            <input class="key-input" id="keyInput" type="text" placeholder="AMAR-XX-XXXX" autocomplete="off" />
             <button class="paste-btn" id="pasteBtn" type="button">PASTE</button>
           </div>
         </div>
 
-        <button class="continue-btn" id="continueBtn" type="button">CONTINUE</button>
+        <button class="continue-btn shine" id="continueBtn" type="button">CONTINUE</button>
         <div class="status" id="loginStatus"></div>
       </div>
 
@@ -517,6 +502,21 @@
         <span class="timer-val" id="keyTimer">2d 00h 00m 00s</span>
       </div>
 
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-num">1</div>
+          <div class="stat-lbl">Hologram</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5</div>
+          <div class="stat-lbl">Bundles</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="dlCount">0</div>
+          <div class="stat-lbl">Downloads</div>
+        </div>
+      </div>
+
       <nav class="nav-tabs">
         <button class="tab-btn active" type="button" data-tab="hologramTab">Hologram</button>
         <button class="tab-btn" type="button" data-tab="bundleTab">Bundle</button>
@@ -525,13 +525,14 @@
 
       <!-- Hologram Section -->
       <div class="section active" id="hologramTab">
-        <div class="product-card">
+        <div class="product-card shine">
           <div class="preview-wrap">
             <img src="holoxp.png" alt="Hologram" />
+            <span class="glow-tag">VIP GLOW</span>
           </div>
           <div class="content">
             <h1 id="hologramTitle">HOLOGRAM XP</h1>
-            <button class="download-btn" id="downloadHologramBtn" type="button">Download</button>
+            <button class="download-btn shine" id="downloadHologramBtn" type="button">Download</button>
             <div class="status" id="holoStatus" style="margin-top:10px;"></div>
           </div>
         </div>
@@ -539,48 +540,64 @@
 
       <!-- Bundle Section -->
       <div class="section" id="bundleTab">
-        <div class="stack">
-          <div class="product-card">
+        <div class="grid-2">
+          <div class="product-card shine">
             <div class="preview-wrap">
               <img src="BEN10.png" alt="BEN 10 BUNDLE" />
+              <span class="glow-tag">NEON</span>
             </div>
             <div class="content">
               <h2 id="ben10Title">BEN 10 BUNDLE</h2>
-              <button class="download-btn" data-dl="ben10" type="button">Download</button>
+              <button class="download-btn shine" data-dl="ben10" type="button">Download</button>
               <div class="status" id="status-ben10" style="margin-top:10px;"></div>
             </div>
           </div>
 
-          <div class="product-card">
+          <div class="product-card shine">
             <div class="preview-wrap">
               <img src="alien.png" alt="ALIEN X" />
+              <span class="glow-tag">COSMIC</span>
             </div>
             <div class="content">
               <h2 id="alienxTitle">ALIEN X</h2>
-              <button class="download-btn" data-dl="alienx" type="button">Download</button>
+              <button class="download-btn shine" data-dl="alienx" type="button">Download</button>
               <div class="status" id="status-alienx" style="margin-top:10px;"></div>
             </div>
           </div>
 
-          <div class="product-card">
+          <div class="product-card shine">
             <div class="preview-wrap">
               <img src="heatblast.png" alt="HEATBLAST" />
+              <span class="glow-tag">INFERNO</span>
             </div>
             <div class="content">
               <h2 id="heatblastTitle">HEATBLAST</h2>
-              <button class="download-btn" data-dl="heatblast" type="button">Download</button>
+              <button class="download-btn shine" data-dl="heatblast" type="button">Download</button>
               <div class="status" id="status-heatblast" style="margin-top:10px;"></div>
             </div>
           </div>
 
-          <div class="product-card">
+          <div class="product-card shine">
             <div class="preview-wrap">
               <img src="sonic.png" alt="SONIC BUNDLE" />
+              <span class="glow-tag">TURBO</span>
             </div>
             <div class="content">
               <h2 id="sonicTitle">SONIC BUNDLE</h2>
-              <button class="download-btn" data-dl="sonic" type="button">Download</button>
+              <button class="download-btn shine" data-dl="sonic" type="button">Download</button>
               <div class="status" id="status-sonic" style="margin-top:10px;"></div>
+            </div>
+          </div>
+
+          <div class="product-card shine">
+            <div class="preview-wrap">
+              <img src="man.jpg" alt="TOM 1 BUNDLE" />
+              <span class="glow-tag">APEX</span>
+            </div>
+            <div class="content">
+              <h2 id="tom1Title">TOM 1 BUNDLE</h2>
+              <button class="download-btn shine" data-dl="tom1" type="button">Download</button>
+              <div class="status" id="status-tom1" style="margin-top:10px;"></div>
             </div>
           </div>
         </div>
@@ -612,6 +629,7 @@
   <script>
     const HOLOGRAM_ID = "holoxp";
     const EXPIRY_STORAGE = "modz_key_expiry_2d";
+    const DL_COUNT_STORAGE = "modz_dl_count";
     const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
 
     let configData = {
@@ -620,10 +638,12 @@
         ben10: { title: "BEN 10 BUNDLE", file: "BEN 10 FF+FFMAX.zip" },
         alienx: { title: "ALIEN X", file: "ALIEN X 👽.zip" },
         heatblast: { title: "HEATBLAST", file: "HEATBLAST🔥.zip" },
-        sonic: { title: "SONIC BUNDLE", file: "SONIC_BUNDLE_FF_MAX.zip" }
+        sonic: { title: "SONIC BUNDLE", file: "SONIC_BUNDLE_FF_MAX.zip" },
+        tom1: { title: "TOM 1 BUNDLE", file: "TOM1.zip" }
       }
     };
 
+    const fxLayer = document.getElementById("fxLayer");
     const bgMusic = document.getElementById("bgMusic");
     const audioToggleLogin = document.getElementById("audioToggleLogin");
     const audioTogglePanel = document.getElementById("audioTogglePanel");
@@ -635,12 +655,41 @@
     const loginStatus = document.getElementById("loginStatus");
     const logoutBtn = document.getElementById("logoutBtn");
     const keyTimerEl = document.getElementById("keyTimer");
+    const dlCountEl = document.getElementById("dlCount");
 
     const hologramTitle = document.getElementById("hologramTitle");
     const downloadHologramBtn = document.getElementById("downloadHologramBtn");
     const holoStatus = document.getElementById("holoStatus");
 
     let timerInterval = null;
+
+    function spawnBurst(x, y) {
+      const colors = ["#ff1744", "#ffbe3b", "#00f0ff", "#ffffff"];
+      for (let i = 0; i < 14; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.3 - 0.15);
+        const dist = 36 + Math.random() * 58;
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.color = colors[i % colors.length];
+        spark.style.background = colors[i % colors.length];
+        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        fxLayer.appendChild(spark);
+        setTimeout(() => spark.remove(), 700);
+      }
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      spawnBurst(e.clientX, e.clientY);
+    });
+
+    function updateDlCounter() {
+      const count = Number(localStorage.getItem(DL_COUNT_STORAGE) || 0);
+      if (dlCountEl) dlCountEl.textContent = String(count);
+    }
+    updateDlCounter();
 
     function updateMusicLabels() {
       const label = bgMusic.paused ? "MUSIC: OFF" : "MUSIC: ON";
@@ -699,6 +748,7 @@
       document.getElementById("alienxTitle").textContent = configData.bundles.alienx?.title || "ALIEN X";
       document.getElementById("heatblastTitle").textContent = configData.bundles.heatblast?.title || "HEATBLAST";
       document.getElementById("sonicTitle").textContent = configData.bundles.sonic?.title || "SONIC BUNDLE";
+      document.getElementById("tom1Title").textContent = configData.bundles.tom1?.title || "TOM 1 BUNDLE";
     }
 
     async function loadConfig() {
@@ -716,22 +766,11 @@
           keys: Array.isArray(holo?.keys) ? holo.keys : []
         },
         bundles: {
-          ben10: {
-            title: bnd.ben10?.title || "BEN 10 BUNDLE",
-            file: bnd.ben10?.file || "BEN 10 FF+FFMAX.zip"
-          },
-          alienx: {
-            title: bnd.alienx?.title || "ALIEN X",
-            file: bnd.alienx?.file || "ALIEN X 👽.zip"
-          },
-          heatblast: {
-            title: bnd.heatblast?.title || "HEATBLAST",
-            file: bnd.heatblast?.file || "HEATBLAST🔥.zip"
-          },
-          sonic: {
-            title: bnd.sonic?.title || "SONIC BUNDLE",
-            file: bnd.sonic?.file || "SONIC_BUNDLE_FF_MAX.zip"
-          }
+          ben10: { title: bnd.ben10?.title || "BEN 10 BUNDLE", file: bnd.ben10?.file || "BEN 10 FF+FFMAX.zip" },
+          alienx: { title: bnd.alienx?.title || "ALIEN X", file: bnd.alienx?.file || "ALIEN X 👽.zip" },
+          heatblast: { title: bnd.heatblast?.title || "HEATBLAST", file: bnd.heatblast?.file || "HEATBLAST🔥.zip" },
+          sonic: { title: bnd.sonic?.title || "SONIC BUNDLE", file: bnd.sonic?.file || "SONIC_BUNDLE_FF_MAX.zip" },
+          tom1: { title: bnd.tom1?.title || "TOM 1 BUNDLE", file: bnd.tom1?.file || "TOM1.zip" }
         }
       };
       applyConfigUI();
@@ -827,10 +866,14 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
+      const next = Number(localStorage.getItem(DL_COUNT_STORAGE) || 0) + 1;
+      localStorage.setItem(DL_COUNT_STORAGE, String(next));
+      updateDlCounter();
     }
 
-    downloadHologramBtn.addEventListener("click", () => {
+    downloadHologramBtn.addEventListener("click", (e) => {
       toggleMusic(true);
+      spawnBurst(e.clientX || 200, e.clientY || 300);
       const fileName = configData.hologram.file || "com.dts.freefiremax.zip";
       triggerFileDownload(fileName);
       holoStatus.textContent = "Downloading...";
@@ -838,8 +881,9 @@
     });
 
     document.querySelectorAll("[data-dl]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
         toggleMusic(true);
+        spawnBurst(e.clientX || 200, e.clientY || 300);
         const key = btn.dataset.dl;
         const item = configData.bundles[key];
         if (!item) return;
