@@ -6,207 +6,239 @@
   <title>02 MODZ XP OFC</title>
   <style>
     :root {
-      --bg: #04050a;
-      --surface: rgba(14, 18, 32, 0.78);
-      --surface-2: rgba(24, 30, 52, 0.92);
-      --p1: #ff1e56;
-      --p2: #ffac41;
-      --p3: #00e5ff;
-      --p4: #7b2cbf;
-      --p5: #00f5a0;
-      --text: #f8fafc;
-      --muted: #9aa7c2;
-      --ok: #00f5a0;
+      --bg: #060306;
+      --card: #150810;
+      --card-2: #220b18;
+      --red: #ff1744;
+      --red-2: #b9072b;
+      --gold: #ffbe3b;
+      --cyan: #00f0ff;
+      --text: #faf6f8;
+      --muted: #a895a0;
+      --ok: #2ee59d;
       --err: #ff5c77;
-      --line: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 23, 68, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255, 23, 68, 0.26), transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(255, 190, 59, 0.14), transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
-      padding: 20px 15px 56px;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 52px;
       overflow-x: hidden;
-      position: relative;
     }
 
-    .aurora {
+    /* Click sparkle burst layer */
+    .fx-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 15% 18%, rgba(255, 30, 86, 0.28), transparent 42%),
-        radial-gradient(circle at 86% 22%, rgba(0, 229, 255, 0.24), transparent 44%),
-        radial-gradient(circle at 52% 85%, rgba(123, 44, 191, 0.28), transparent 48%),
-        radial-gradient(circle at 75% 65%, rgba(255, 172, 65, 0.14), transparent 40%);
-      animation: auroraShift 12s ease-in-out infinite alternate;
+      z-index: 200;
+      overflow: hidden;
     }
 
-    @keyframes auroraShift {
-      0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.06) translate(-1.5%, 1.2%); }
-      100% { transform: scale(1.02) translate(1.8%, -1.4%); }
-    }
-
-    .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
     .spark {
       position: absolute;
       width: 8px;
       height: 8px;
       border-radius: 50%;
       transform: translate(-50%, -50%) scale(0);
-      animation: sparkOut 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: sparkBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       box-shadow: 0 0 12px currentColor;
     }
-    @keyframes sparkOut {
+
+    @keyframes sparkBurst {
       0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+      60% { opacity: 1; }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45);
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.4);
       }
     }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: linear-gradient(135deg, var(--p1), var(--p4));
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 260;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      white-space: nowrap;
+    .container {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .container { width: 100%; max-width: 440px; position: relative; z-index: 1; }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Login Screen */
     .login-wrap {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      min-height: calc(100vh - 72px);
       justify-content: space-between;
-      min-height: calc(100vh - 76px);
       gap: 18px;
-      animation: popIn 0.4s ease both;
+      animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
     .login-wrap.hidden { display: none; }
+    .login-top { width: 100%; display: flex; flex-direction: column; align-items: center; }
 
-    .hero-card {
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .top-badge-row {
+    .dev-pill {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(48, 12, 26, 0.88), rgba(18, 6, 13, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 22px;
-      text-align: left;
+      gap: 10px;
     }
 
-    .live-pill {
-      display: inline-flex;
+    .dev-pill-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
+      gap: 9px;
     }
 
-    .live-dot {
-      width: 8px;
-      height: 8px;
+    .dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--p5);
-      box-shadow: 0 0 10px var(--p5);
+      background: var(--red);
+      box-shadow: 0 0 14px var(--red);
     }
 
-    .dev-mini { font-size: 11.5px; color: var(--muted); }
+    .dev-pill-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
-    .avatar-ring {
-      width: 124px;
-      height: 124px;
-      margin: 0 auto 16px;
-      border-radius: 34px;
+    .audio-btn {
+      background: rgba(255, 23, 68, 0.16);
+      color: #ff7b93;
+      border: 1px solid rgba(255, 23, 68, 0.4);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .avatar-box {
+      width: 138px;
+      height: 138px;
+      border-radius: 28px;
       padding: 3px;
-      background: linear-gradient(135deg, var(--p1), var(--p3), var(--p2));
-      box-shadow: 0 0 38px rgba(0, 229, 255, 0.25);
+      background: linear-gradient(145deg, var(--red), var(--gold), var(--red-2));
+      box-shadow: 0 0 46px rgba(255, 23, 68, 0.42);
+      margin-top: 34px;
+      margin-bottom: 20px;
     }
-    .avatar-ring img { width: 100%; height: 100%; border-radius: 31px; object-fit: cover; display: block; }
 
-    .brand-h1 { font-size: 28px; font-weight: 900; letter-spacing: 1px; }
-    .brand-sub { font-size: 11.5px; letter-spacing: 3px; color: var(--muted); margin-top: 6px; margin-bottom: 20px; }
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      object-fit: cover;
+      display: block;
+    }
 
-    .key-box {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 13px 15px;
-      text-align: left;
+    .login-title { font-size: 32px; font-weight: 900; letter-spacing: 1.5px; text-align: center; }
+    .login-sub {
+      font-size: 12px;
+      letter-spacing: 3.2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 7px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .key-card {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(38, 11, 24, 0.92), rgba(16, 5, 11, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 18px;
       margin-bottom: 14px;
     }
-    .key-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: 1.8px; color: var(--p3); margin-bottom: 6px; }
-    .key-row { display: flex; gap: 8px; align-items: center; }
+
+    .key-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .key-row { display: flex; gap: 10px; align-items: center; }
+
     .key-input {
       flex: 1;
       min-width: 0;
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       outline: none;
     }
+
     .paste-btn {
-      background: rgba(0, 229, 255, 0.14);
-      color: var(--p3);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 11.5px;
+      background: rgba(255, 23, 68, 0.18);
+      color: #ff7b93;
+      border: 1px solid rgba(255, 23, 68, 0.4);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .primary-btn {
+    .continue-btn {
       width: 100%;
       border: none;
-      border-radius: 17px;
-      padding: 16px;
-      font-size: 15px;
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 16px;
       font-weight: 900;
-      letter-spacing: 1.8px;
+      letter-spacing: 2px;
       color: #fff;
-      background: linear-gradient(135deg, var(--p1), var(--p4));
-      box-shadow: 0 12px 30px rgba(255, 30, 86, 0.35);
+      background: linear-gradient(135deg, #ff1e4d, #cf0831);
+      box-shadow: 0 14px 34px rgba(255, 23, 68, 0.42);
       cursor: pointer;
     }
 
@@ -214,362 +246,379 @@
     .status.err { color: var(--err); }
     .status.ok { color: var(--ok); }
 
-    .footer-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .bottom-area { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
-    .tg-link {
+    .tg-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(40, 13, 25, 0.94), rgba(18, 6, 12, 0.99));
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 11px 20px;
-      font-size: 13.5px;
+      padding: 12px 22px;
+      font-size: 14px;
       font-weight: 800;
     }
-    .tg-link img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 
+    .tg-btn img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+
+    .footer-tag {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: rgba(168, 149, 160, 0.65);
+      text-transform: uppercase;
+    }
+
+    /* Panel Screen */
     .panel-wrap { display: none; }
-    .panel-wrap.active { display: block; animation: popIn 0.4s ease both; }
+    .panel-wrap.active { display: block; animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    .glass-bar {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 10px;
     }
 
-    .header-flex { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-mini { display: flex; align-items: center; gap: 11px; }
-    .brand-mini img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; }
-    .brand-mini-t { font-size: 14.5px; font-weight: 900; }
-    .brand-mini-s { font-size: 11.5px; color: var(--muted); }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
+    .brand-title { font-weight: 900; font-size: 15px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .topbar-actions { display: flex; gap: 6px; }
 
-    .btn-row { display: flex; gap: 6px; }
-    .chip-btn {
-      background: var(--surface-2);
+    .logout-btn {
+      background: var(--card-2);
       color: var(--text);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 11.5px;
-      font-weight: 800;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .chip-btn.music-on { border-color: var(--p5); color: var(--p5); }
 
-    .meta-strip {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .meta-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
+    .timer-bar {
+      background: linear-gradient(90deg, rgba(255, 23, 68, 0.16), rgba(255, 190, 59, 0.14));
+      border: 1px solid rgba(255, 190, 59, 0.35);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
+      color: var(--gold);
     }
-    .meta-val { color: var(--p5); font-variant-numeric: tabular-nums; }
 
-    .tabs {
+    .timer-val { color: var(--ok); font-variant-numeric: tabular-nums; }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 16px; font-weight: 900; color: #ff7b93; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+
+    .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 5px;
-      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 14px;
     }
-    .tab {
+
+    .tab-btn {
       border: none;
       background: transparent;
       color: var(--muted);
       font-size: 12.5px;
       font-weight: 800;
       padding: 10px 6px;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
-    }
-    .tab.active {
-      background: linear-gradient(135deg, var(--p1), var(--p2));
-      color: #07050a;
     }
 
-    .toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .search {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 14px;
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(255, 23, 68, 0.35);
     }
-    .filters { display: flex; gap: 6px; }
-    .filter-chip {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      border-radius: 11px;
-      padding: 8px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .filter-chip.active { border-color: var(--p3); color: var(--p3); background: rgba(0, 229, 255, 0.1); }
 
     .section { display: none; }
-    .section.active { display: block; animation: popIn 0.28s ease both; }
+    .section.active { display: block; animation: panelReveal 0.3s ease both; }
 
-    .cards { display: flex; flex-direction: column; gap: 12px; }
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, rgba(28, 10, 20, 0.94), rgba(14, 5, 10, 0.98));
+      border: 1px solid var(--border);
       border-radius: 22px;
       overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(0, 229, 255, 0.45); }
-    .card.hide { display: none; }
 
-    .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--surface-2); }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pill {
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 190, 59, 0.55);
+    }
+
+    .preview-wrap {
+      position: relative;
+      background: var(--card-2);
+      aspect-ratio: 16 / 10;
+    }
+
+    .preview-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .glow-tag {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(4, 5, 10, 0.78);
-      border: 1px solid var(--p2);
-      color: var(--p2);
-      font-size: 10px;
+      top: 12px;
+      right: 12px;
+      background: rgba(6, 3, 6, 0.82);
+      border: 1px solid rgba(255, 190, 59, 0.55);
+      color: var(--gold);
+      font-size: 10.5px;
       font-weight: 900;
       padding: 4px 10px;
       border-radius: 999px;
       letter-spacing: 0.7px;
-      text-transform: uppercase;
     }
 
-    .card-body { padding: 15px 16px 17px; }
-    .card-title { font-size: 18px; font-weight: 900; margin-bottom: 12px; }
+    .content { padding: 16px 18px 18px; }
+    h1, h2 { font-size: 19px; margin-bottom: 12px; letter-spacing: 0.4px; }
 
-    .dl-btn {
+    .download-btn {
       width: 100%;
       border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 13.5px;
+      border-radius: 15px;
+      padding: 14px;
+      font-size: 14px;
       font-weight: 900;
-      letter-spacing: 0.8px;
-      color: #06060b;
-      background: linear-gradient(135deg, var(--p3), var(--p5));
+      letter-spacing: 0.9px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff1e4d, #d90429, #ffbe3b);
+      background-size: 200% 200%;
       cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 23, 68, 0.36);
+      transition: transform 0.14s ease;
     }
 
-    .video-box { background: #000; aspect-ratio: 16 / 9; }
-    .video-box video { width: 100%; height: 100%; display: block; }
+    .download-btn:active { transform: scale(0.97); }
 
-    .panel-tg { margin-top: 16px; display: flex; justify-content: center; }
+    .video-wrap { background: #000; aspect-ratio: 16 / 9; }
+    .video-wrap video { width: 100%; height: 100%; display: block; }
+
+    .panel-footer { margin-top: 18px; display: flex; justify-content: center; }
   </style>
 </head>
 <body>
-  <div class="aurora"></div>
   <div class="fx-layer" id="fxLayer"></div>
-  <div class="toast" id="toast"></div>
   <audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
 
   <div class="container">
-    <!-- Login -->
+    <!-- Login Screen -->
     <section class="login-wrap" id="loginScreen">
-      <div class="hero-card">
-        <div class="top-badge-row">
-          <div class="live-pill"><span class="live-dot"></span> 02 MODZ XP OFC</div>
-          <div class="dev-mini">@AmarRex10</div>
+      <div class="login-top">
+        <div class="dev-pill shine">
+          <div>
+            <div class="dev-pill-title"><span class="dot"></span> 02 MODZ XP OFC</div>
+            <div class="dev-pill-sub">Developer: @AmarRex10</div>
+          </div>
+          <button class="audio-btn" id="audioToggleLogin" type="button">MUSIC: OFF</button>
         </div>
 
-        <div class="avatar-ring">
+        <div class="avatar-box shine">
           <img src="ic_launcher.png" alt="02 MODZ XP" />
         </div>
 
-        <div class="brand-h1">02 MODZ XP</div>
-        <div class="brand-sub">VIP PANEL GATE</div>
+        <div class="login-title">02 MODZ XP</div>
+        <div class="login-sub">ACCESS YOUR PANEL</div>
 
-        <div class="key-box">
-          <div class="key-lbl">ACCESS KEY</div>
+        <div class="key-card">
+          <div class="key-label">KEY</div>
           <div class="key-row">
-            <input class="key-input" id="keyInput" type="text" placeholder="02XP-XX-XXXX" autocomplete="off" />
+            <input class="key-input" id="keyInput" type="text" placeholder="AMAR-XX-XXXX" autocomplete="off" />
             <button class="paste-btn" id="pasteBtn" type="button">PASTE</button>
           </div>
         </div>
 
-        <button class="primary-btn" id="continueBtn" type="button">ENTER PANEL</button>
+        <button class="continue-btn shine" id="continueBtn" type="button">CONTINUE</button>
         <div class="status" id="loginStatus"></div>
       </div>
 
-      <div class="footer-area">
-        <a class="tg-link" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">
+      <div class="bottom-area">
+        <a class="tg-btn" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">
           <img src="unnamed.png" alt="Telegram" />
           <span>Telegram</span>
         </a>
+        <div class="footer-tag">VIP ACCESS &bull; @AMARREX10</div>
       </div>
     </section>
 
-    <!-- Panel -->
+    <!-- Panel Screen -->
     <section class="panel-wrap" id="panelScreen">
-      <header class="glass-bar header-flex">
-        <div class="brand-mini">
+      <header class="topbar">
+        <div class="brand">
           <img src="ic_launcher.png" alt="02 MODZ XP" />
           <div>
-            <div class="brand-mini-t">02 MODZ XP OFC</div>
-            <div class="brand-mini-s">@AmarRex10</div>
+            <div class="brand-title">02 MODZ XP OFC</div>
+            <div class="brand-sub">@AmarRex10</div>
           </div>
         </div>
-        <div class="btn-row">
-          <button class="chip-btn" id="musicBtn" type="button">MUSIC: OFF</button>
-          <button class="chip-btn" id="logoutBtn" type="button">Logout</button>
+        <div class="topbar-actions">
+          <button class="audio-btn" id="audioTogglePanel" type="button">MUSIC: OFF</button>
+          <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
         </div>
       </header>
 
-      <div class="meta-strip">
-        <div class="meta-box">
-          <span>2D KEY</span>
-          <span class="meta-val" id="keyTimer">2d 00h 00m</span>
+      <div class="timer-bar">
+        <span>KEY VALIDITY (2 DAYS)</span>
+        <span class="timer-val" id="keyTimer">2d 00h 00m 00s</span>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-num">1</div>
+          <div class="stat-lbl">Hologram</div>
         </div>
-        <div class="meta-box">
-          <span>DL</span>
-          <span class="meta-val" id="dlCount">0</span>
+        <div class="stat-box">
+          <div class="stat-num">5</div>
+          <div class="stat-lbl">Bundles</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="dlCount">0</div>
+          <div class="stat-lbl">Downloads</div>
         </div>
       </div>
 
-      <nav class="tabs">
-        <button class="tab active" type="button" data-tab="holoTab">Hologram</button>
-        <button class="tab" type="button" data-tab="bundleTab">Bundles</button>
-        <button class="tab" type="button" data-tab="videoTab">Setup</button>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" type="button" data-tab="hologramTab">Hologram</button>
+        <button class="tab-btn" type="button" data-tab="bundleTab">Bundle</button>
+        <button class="tab-btn" type="button" data-tab="videoTab">Setup Video</button>
       </nav>
 
-      <!-- Hologram -->
-      <div class="section active" id="holoTab">
-        <div class="cards">
-          <article class="card">
-            <div class="thumb">
-              <img src="holoxp.png" alt="Hologram XP" />
-              <span class="pill">Hologram</span>
-            </div>
-            <div class="card-body">
-              <h1 class="card-title" id="holoTitle">HOLOGRAM XP</h1>
-              <button class="dl-btn" id="dlHoloBtn" type="button">Download</button>
-              <div class="status" id="status-holo"></div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- Bundles -->
-      <div class="section" id="bundleTab">
-        <div class="toolbar">
-          <input class="search" id="searchInput" type="search" placeholder="Search bundle..." />
-          <div class="filters">
-            <button class="filter-chip active" data-filter="all" type="button">All</button>
-            <button class="filter-chip" data-filter="vip" type="button">VIP</button>
-            <button class="filter-chip" data-filter="scifi" type="button">Sci-Fi</button>
+      <!-- Hologram Section -->
+      <div class="section active" id="hologramTab">
+        <div class="product-card shine">
+          <div class="preview-wrap">
+            <img src="holoxp.png" alt="Hologram" />
+            <span class="glow-tag">VIP GLOW</span>
+          </div>
+          <div class="content">
+            <h1 id="hologramTitle">HOLOGRAM XP</h1>
+            <button class="download-btn shine" id="downloadHologramBtn" type="button">Download</button>
+            <div class="status" id="holoStatus" style="margin-top:10px;"></div>
           </div>
         </div>
+      </div>
 
-        <div class="cards">
-          <article class="card" data-name="ben 10 bundle" data-tag="vip">
-            <div class="thumb">
+      <!-- Bundle Section -->
+      <div class="section" id="bundleTab">
+        <div class="grid-2">
+          <div class="product-card shine">
+            <div class="preview-wrap">
               <img src="BEN10.png" alt="BEN 10 BUNDLE" />
-              <span class="pill">VIP</span>
+              <span class="glow-tag">NEON</span>
             </div>
-            <div class="card-body">
-              <h2 class="card-title" id="title-ben10">BEN 10 BUNDLE</h2>
-              <button class="dl-btn" data-dl="ben10" type="button">Download</button>
-              <div class="status" id="status-ben10"></div>
+            <div class="content">
+              <h2 id="ben10Title">BEN 10 BUNDLE</h2>
+              <button class="download-btn shine" data-dl="ben10" type="button">Download</button>
+              <div class="status" id="status-ben10" style="margin-top:10px;"></div>
             </div>
-          </article>
+          </div>
 
-          <article class="card" data-name="alien x" data-tag="scifi">
-            <div class="thumb">
+          <div class="product-card shine">
+            <div class="preview-wrap">
               <img src="alien.png" alt="ALIEN X" />
-              <span class="pill">Sci-Fi</span>
+              <span class="glow-tag">COSMIC</span>
             </div>
-            <div class="card-body">
-              <h2 class="card-title" id="title-alienx">ALIEN X</h2>
-              <button class="dl-btn" data-dl="alienx" type="button">Download</button>
-              <div class="status" id="status-alienx"></div>
+            <div class="content">
+              <h2 id="alienxTitle">ALIEN X</h2>
+              <button class="download-btn shine" data-dl="alienx" type="button">Download</button>
+              <div class="status" id="status-alienx" style="margin-top:10px;"></div>
             </div>
-          </article>
+          </div>
 
-          <article class="card" data-name="heatblast" data-tag="scifi">
-            <div class="thumb">
+          <div class="product-card shine">
+            <div class="preview-wrap">
               <img src="heatblast.png" alt="HEATBLAST" />
-              <span class="pill">Sci-Fi</span>
+              <span class="glow-tag">INFERNO</span>
             </div>
-            <div class="card-body">
-              <h2 class="card-title" id="title-heatblast">HEATBLAST</h2>
-              <button class="dl-btn" data-dl="heatblast" type="button">Download</button>
-              <div class="status" id="status-heatblast"></div>
+            <div class="content">
+              <h2 id="heatblastTitle">HEATBLAST</h2>
+              <button class="download-btn shine" data-dl="heatblast" type="button">Download</button>
+              <div class="status" id="status-heatblast" style="margin-top:10px;"></div>
             </div>
-          </article>
+          </div>
 
-          <article class="card" data-name="sonic bundle" data-tag="vip">
-            <div class="thumb">
+          <div class="product-card shine">
+            <div class="preview-wrap">
               <img src="sonic.png" alt="SONIC BUNDLE" />
-              <span class="pill">VIP</span>
+              <span class="glow-tag">TURBO</span>
             </div>
-            <div class="card-body">
-              <h2 class="card-title" id="title-sonic">SONIC BUNDLE</h2>
-              <button class="dl-btn" data-dl="sonic" type="button">Download</button>
-              <div class="status" id="status-sonic"></div>
+            <div class="content">
+              <h2 id="sonicTitle">SONIC BUNDLE</h2>
+              <button class="download-btn shine" data-dl="sonic" type="button">Download</button>
+              <div class="status" id="status-sonic" style="margin-top:10px;"></div>
             </div>
-          </article>
+          </div>
 
-          <article class="card" data-name="tom bundle man" data-tag="vip">
-            <div class="thumb">
-              <img src="man.jpg" alt="TOM BUNDLE" />
-              <span class="pill">VIP</span>
+          <div class="product-card shine">
+            <div class="preview-wrap">
+              <img src="man.jpg" alt="TOM 1 BUNDLE" />
+              <span class="glow-tag">APEX</span>
             </div>
-            <div class="card-body">
-              <h2 class="card-title" id="title-tom">TOM BUNDLE</h2>
-              <button class="dl-btn" data-dl="tom" type="button">Download</button>
-              <div class="status" id="status-tom"></div>
+            <div class="content">
+              <h2 id="tom1Title">TOM 1 BUNDLE</h2>
+              <button class="download-btn shine" data-dl="tom1" type="button">Download</button>
+              <div class="status" id="status-tom1" style="margin-top:10px;"></div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
 
-      <!-- Setup Video -->
+      <!-- Setup Video Section -->
       <div class="section" id="videoTab">
-        <div class="cards">
-          <article class="card">
-            <div class="video-box">
-              <video controls playsinline preload="metadata" poster="holoxp.png">
-                <source src="setup.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Setup Video</h2>
-            </div>
-          </article>
+        <div class="product-card">
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" poster="holoxp.png">
+              <source src="setup.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="content">
+            <h2>Setup Video</h2>
+          </div>
         </div>
       </div>
 
-      <div class="panel-tg">
-        <a class="tg-link" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">
+      <div class="panel-footer">
+        <a class="tg-btn" href="https://t.me/Z4xbanmodz" target="_blank" rel="noopener">
           <img src="unnamed.png" alt="Telegram" />
           <span>Telegram</span>
         </a>
@@ -579,25 +628,25 @@
 
   <script>
     const HOLOGRAM_ID = "holoxp";
-    const EXPIRY_KEY = "modz_aurora_exp_2d";
-    const DL_KEY = "modz_aurora_dl";
+    const EXPIRY_STORAGE = "modz_key_expiry_2d";
+    const DL_COUNT_STORAGE = "modz_dl_count";
     const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
 
-    let config = {
-      hologram: { title: "HOLOGRAM XP", file: "holoxp.zip", keys: [] },
+    let configData = {
+      hologram: { title: "HOLOGRAM XP", file: "com.dts.freefiremax.zip", keys: [] },
       bundles: {
-        ben10: { title: "BEN 10 BUNDLE", file: "ben10.zip" },
-        alienx: { title: "ALIEN X", file: "alienx.zip" },
-        heatblast: { title: "HEATBLAST", file: "heatblast.zip" },
-        sonic: { title: "SONIC BUNDLE", file: "sonic.zip" },
-        tom: { title: "TOM BUNDLE", file: "tom_bundle.zip" }
+        ben10: { title: "BEN 10 BUNDLE", file: "BEN 10 FF+FFMAX.zip" },
+        alienx: { title: "ALIEN X", file: "ALIEN X 👽.zip" },
+        heatblast: { title: "HEATBLAST", file: "HEATBLAST🔥.zip" },
+        sonic: { title: "SONIC BUNDLE", file: "SONIC_BUNDLE_FF_MAX.zip" },
+        tom1: { title: "TOM 1 BUNDLE", file: "TOM1.zip" }
       }
     };
 
     const fxLayer = document.getElementById("fxLayer");
-    const toastEl = document.getElementById("toast");
     const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
+    const audioToggleLogin = document.getElementById("audioToggleLogin");
+    const audioTogglePanel = document.getElementById("audioTogglePanel");
     const loginScreen = document.getElementById("loginScreen");
     const panelScreen = document.getElementById("panelScreen");
     const keyInput = document.getElementById("keyInput");
@@ -607,133 +656,139 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const keyTimerEl = document.getElementById("keyTimer");
     const dlCountEl = document.getElementById("dlCount");
-    const searchInput = document.getElementById("searchInput");
 
-    let timerId = null;
-    let toastId = null;
-    let activeFilter = "all";
+    const hologramTitle = document.getElementById("hologramTitle");
+    const downloadHologramBtn = document.getElementById("downloadHologramBtn");
+    const holoStatus = document.getElementById("holoStatus");
 
-    function toast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(toastId);
-      toastId = setTimeout(() => toastEl.classList.remove("show"), 1900);
-    }
+    let timerInterval = null;
 
-    function burst(x, y) {
-      const colors = ["#ff1e56", "#00e5ff", "#ffac41", "#00f5a0"];
-      for (let i = 0; i < 12; i++) {
-        const s = document.createElement("span");
-        s.className = "spark";
-        const a = (Math.PI * 2 * i) / 12;
-        const d = 32 + Math.random() * 52;
-        s.style.left = `${x}px`;
-        s.style.top = `${y}px`;
-        s.style.color = colors[i % colors.length];
-        s.style.background = colors[i % colors.length];
-        s.style.setProperty("--dx", `${Math.cos(a) * d}px`);
-        s.style.setProperty("--dy", `${Math.sin(a) * d}px`);
-        fxLayer.appendChild(s);
-        setTimeout(() => s.remove(), 700);
+    function spawnBurst(x, y) {
+      const colors = ["#ff1744", "#ffbe3b", "#00f0ff", "#ffffff"];
+      for (let i = 0; i < 14; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.3 - 0.15);
+        const dist = 36 + Math.random() * 58;
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.color = colors[i % colors.length];
+        spark.style.background = colors[i % colors.length];
+        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        fxLayer.appendChild(spark);
+        setTimeout(() => spark.remove(), 700);
       }
     }
 
-    document.addEventListener("pointerdown", (e) => burst(e.clientX, e.clientY));
-
-    function updateMusicUI() {
-      const playing = !bgMusic.paused;
-      musicBtn.textContent = playing ? "MUSIC: ON" : "MUSIC: OFF";
-      musicBtn.classList.toggle("music-on", playing);
-    }
-
-    async function startPanelMusic() {
-      try {
-        await bgMusic.play();
-      } catch (_) {}
-      updateMusicUI();
-    }
-
-    musicBtn.addEventListener("click", async () => {
-      try {
-        if (bgMusic.paused) await bgMusic.play();
-        else bgMusic.pause();
-      } catch (_) {}
-      updateMusicUI();
+    document.addEventListener("pointerdown", (e) => {
+      spawnBurst(e.clientX, e.clientY);
     });
 
-    function updateDlCount() {
-      dlCountEl.textContent = String(Number(localStorage.getItem(DL_KEY) || 0));
+    function updateDlCounter() {
+      const count = Number(localStorage.getItem(DL_COUNT_STORAGE) || 0);
+      if (dlCountEl) dlCountEl.textContent = String(count);
     }
-    updateDlCount();
+    updateDlCounter();
 
-    function startTimer() {
-      if (timerId) clearInterval(timerId);
+    function updateMusicLabels() {
+      const label = bgMusic.paused ? "MUSIC: OFF" : "MUSIC: ON";
+      audioToggleLogin.textContent = label;
+      audioTogglePanel.textContent = label;
+    }
+
+    async function toggleMusic(forcePlay = false) {
+      try {
+        if (forcePlay || bgMusic.paused) {
+          await bgMusic.play();
+        } else {
+          bgMusic.pause();
+        }
+      } catch (_) {}
+      updateMusicLabels();
+    }
+
+    audioToggleLogin.addEventListener("click", () => toggleMusic(false));
+    audioTogglePanel.addEventListener("click", () => toggleMusic(false));
+
+    window.addEventListener("load", () => {
+      bgMusic.play().then(updateMusicLabels).catch(updateMusicLabels);
+    });
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    }
+
+    function startExpiryTimer() {
+      if (timerInterval) clearInterval(timerInterval);
       const tick = () => {
-        const exp = Number(localStorage.getItem(EXPIRY_KEY) || 0);
-        const rem = exp - Date.now();
-        if (rem <= 0) {
-          clearInterval(timerId);
-          logout("2-day key expired.");
+        const expiry = Number(localStorage.getItem(EXPIRY_STORAGE) || 0);
+        const remaining = expiry - Date.now();
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          keyTimerEl.textContent = "EXPIRED";
+          showLogin("Key expired after 2 days.");
           return;
         }
-        const sec = Math.floor(rem / 1000);
-        const d = Math.floor(sec / 86400);
-        const h = Math.floor((sec % 86400) / 3600);
-        const m = Math.floor((sec % 3600) / 60);
-        keyTimerEl.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m`;
+        keyTimerEl.textContent = formatCountdown(remaining);
       };
       tick();
-      timerId = setInterval(tick, 1000);
+      timerInterval = setInterval(tick, 1000);
     }
 
-    function applyTitles() {
-      document.getElementById("holoTitle").textContent = config.hologram.title;
-      Object.entries(config.bundles).forEach(([k, v]) => {
-        const el = document.getElementById(`title-${k}`);
-        if (el && v?.title) el.textContent = v.title;
-      });
+    function applyConfigUI() {
+      hologramTitle.textContent = configData.hologram.title || "HOLOGRAM XP";
+      document.getElementById("ben10Title").textContent = configData.bundles.ben10?.title || "BEN 10 BUNDLE";
+      document.getElementById("alienxTitle").textContent = configData.bundles.alienx?.title || "ALIEN X";
+      document.getElementById("heatblastTitle").textContent = configData.bundles.heatblast?.title || "HEATBLAST";
+      document.getElementById("sonicTitle").textContent = configData.bundles.sonic?.title || "SONIC BUNDLE";
+      document.getElementById("tom1Title").textContent = configData.bundles.tom1?.title || "TOM 1 BUNDLE";
     }
 
     async function loadConfig() {
       const res = await fetch("keys.json", { cache: "no-store" });
       if (!res.ok) throw new Error("keys.json missing");
       const data = await res.json();
+
       const holo = data?.holograms?.[HOLOGRAM_ID];
-      const b = data?.bundles || {};
-      config = {
+      const bnd = data?.bundles || {};
+
+      configData = {
         hologram: {
           title: holo?.title || "HOLOGRAM XP",
-          file: holo?.file || "holoxp.zip",
+          file: holo?.file || "com.dts.freefiremax.zip",
           keys: Array.isArray(holo?.keys) ? holo.keys : []
         },
         bundles: {
-          ben10: { title: b.ben10?.title || "BEN 10 BUNDLE", file: b.ben10?.file || "ben10.zip" },
-          alienx: { title: b.alienx?.title || "ALIEN X", file: b.alienx?.file || "alienx.zip" },
-          heatblast: { title: b.heatblast?.title || "HEATBLAST", file: b.heatblast?.file || "heatblast.zip" },
-          sonic: { title: b.sonic?.title || "SONIC BUNDLE", file: b.sonic?.file || "sonic.zip" },
-          tom: { title: b.tom?.title || "TOM BUNDLE", file: b.tom?.file || "tom_bundle.zip" }
+          ben10: { title: bnd.ben10?.title || "BEN 10 BUNDLE", file: bnd.ben10?.file || "BEN 10 FF+FFMAX.zip" },
+          alienx: { title: bnd.alienx?.title || "ALIEN X", file: bnd.alienx?.file || "ALIEN X 👽.zip" },
+          heatblast: { title: bnd.heatblast?.title || "HEATBLAST", file: bnd.heatblast?.file || "HEATBLAST🔥.zip" },
+          sonic: { title: bnd.sonic?.title || "SONIC BUNDLE", file: bnd.sonic?.file || "SONIC_BUNDLE_FF_MAX.zip" },
+          tom1: { title: bnd.tom1?.title || "TOM 1 BUNDLE", file: bnd.tom1?.file || "TOM1.zip" }
         }
       };
-      applyTitles();
-      return config;
+      applyConfigUI();
+      return configData;
     }
 
-    function openPanel(playSong = false) {
-      applyTitles();
+    function showPanel() {
+      applyConfigUI();
       loginScreen.classList.add("hidden");
+      panelScreen.classList.remove("active");
+      void panelScreen.offsetWidth;
       panelScreen.classList.add("active");
-      startTimer();
-      if (playSong) startPanelMusic();
-      else updateMusicUI();
-      toast("Panel unlocked");
+      startExpiryTimer();
     }
 
-    function logout(msg = "") {
-      if (timerId) clearInterval(timerId);
-      localStorage.removeItem(EXPIRY_KEY);
-      bgMusic.pause();
-      bgMusic.currentTime = 0;
-      updateMusicUI();
+    function showLogin(msg = "") {
+      if (timerInterval) clearInterval(timerInterval);
+      localStorage.removeItem(EXPIRY_STORAGE);
       panelScreen.classList.remove("active");
       loginScreen.classList.remove("hidden");
       loginStatus.textContent = msg;
@@ -741,39 +796,43 @@
       keyInput.value = "";
     }
 
-    if (Number(localStorage.getItem(EXPIRY_KEY) || 0) > Date.now()) {
-      loadConfig().catch(() => {}).finally(() => openPanel(false));
+    const savedExpiry = Number(localStorage.getItem(EXPIRY_STORAGE) || 0);
+    if (savedExpiry > Date.now()) {
+      loadConfig().catch(() => {}).finally(showPanel);
+    } else if (savedExpiry) {
+      localStorage.removeItem(EXPIRY_STORAGE);
     }
 
     pasteBtn.addEventListener("click", async () => {
+      toggleMusic(true);
       try {
-        const t = await navigator.clipboard.readText();
-        if (t) {
-          keyInput.value = t.trim().toUpperCase();
-          toast("Key pasted");
-        }
+        const text = await navigator.clipboard.readText();
+        if (text) keyInput.value = text.trim().toUpperCase();
       } catch (_) {
         keyInput.focus();
       }
     });
 
     continueBtn.addEventListener("click", async () => {
+      toggleMusic(true);
       const entered = keyInput.value.trim().toUpperCase();
       if (!entered) {
         loginStatus.textContent = "Enter key.";
         loginStatus.className = "status err";
         return;
       }
+
       loginStatus.textContent = "Checking...";
       loginStatus.className = "status";
+
       try {
         const cfg = await loadConfig();
         const allowed = cfg.hologram.keys.map((k) => String(k).trim().toUpperCase());
         if (allowed.includes(entered)) {
-          localStorage.setItem(EXPIRY_KEY, String(Date.now() + TWO_DAYS_MS));
-          loginStatus.textContent = "Access granted.";
+          localStorage.setItem(EXPIRY_STORAGE, String(Date.now() + TWO_DAYS_MS));
+          loginStatus.textContent = "Access granted (2 days).";
           loginStatus.className = "status ok";
-          setTimeout(() => openPanel(true), 280);
+          setTimeout(showPanel, 350);
         } else {
           loginStatus.textContent = "Invalid key.";
           loginStatus.className = "status err";
@@ -788,98 +847,52 @@
       if (e.key === "Enter") continueBtn.click();
     });
 
-    logoutBtn.addEventListener("click", () => logout());
+    logoutBtn.addEventListener("click", () => showLogin());
 
-    const tabs = document.querySelectorAll(".tab");
+    const tabBtns = document.querySelectorAll(".tab-btn");
     const sections = document.querySelectorAll(".section");
-    tabs.forEach((t) => {
-      t.addEventListener("click", () => {
-        const id = t.dataset.tab;
-        tabs.forEach((x) => x.classList.toggle("active", x.dataset.tab === id));
-        sections.forEach((s) => s.classList.toggle("active", s.id === id));
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+        sections.forEach((s) => s.classList.toggle("active", s.id === target));
       });
     });
 
-    function applyBundleFilters() {
-      const q = searchInput.value.trim().toLowerCase();
-      document.querySelectorAll("#bundleTab .card").forEach((card) => {
-        const name = (card.dataset.name || "").toLowerCase();
-        const tag = card.dataset.tag || "all";
-        const matchQ = !q || name.includes(q);
-        const matchF = activeFilter === "all" || tag === activeFilter;
-        card.classList.toggle("hide", !(matchQ && matchF));
-      });
+    function triggerFileDownload(fileName) {
+      const a = document.createElement("a");
+      a.href = encodeURI(fileName);
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      const next = Number(localStorage.getItem(DL_COUNT_STORAGE) || 0) + 1;
+      localStorage.setItem(DL_COUNT_STORAGE, String(next));
+      updateDlCounter();
     }
 
-    searchInput.addEventListener("input", applyBundleFilters);
-    document.querySelectorAll(".filter-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        activeFilter = chip.dataset.filter;
-        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.toggle("active", c === chip));
-        applyBundleFilters();
-      });
-    });
-
-    async function downloadAsset(fileName, title, statusEl) {
-      const url = encodeURI(fileName);
-      statusEl.textContent = "Checking file...";
-      statusEl.className = "status";
-
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        const ct = (res.headers.get("content-type") || "").toLowerCase();
-
-        if (!res.ok) {
-          statusEl.textContent = `Not found (${res.status}).`;
-          statusEl.className = "status err";
-          toast(`${title} not found (${res.status})`);
-          return;
-        }
-
-        if (ct.includes("text/html")) {
-          statusEl.textContent = "Server returned HTML instead of ZIP.";
-          statusEl.className = "status err";
-          toast("Invalid file response");
-          return;
-        }
-
-        const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-
-        localStorage.setItem(DL_KEY, String(Number(localStorage.getItem(DL_KEY) || 0) + 1));
-        updateDlCount();
-        statusEl.textContent = "Download started.";
-        statusEl.className = "status ok";
-        toast(`Downloading ${title}`);
-      } catch (_) {
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        statusEl.textContent = "Trying direct download...";
-        statusEl.className = "status ok";
-      }
-    }
-
-    document.getElementById("dlHoloBtn").addEventListener("click", () => {
-      downloadAsset(config.hologram.file, config.hologram.title, document.getElementById("status-holo"));
+    downloadHologramBtn.addEventListener("click", (e) => {
+      toggleMusic(true);
+      spawnBurst(e.clientX || 200, e.clientY || 300);
+      const fileName = configData.hologram.file || "com.dts.freefiremax.zip";
+      triggerFileDownload(fileName);
+      holoStatus.textContent = "Downloading...";
+      holoStatus.className = "status ok";
     });
 
     document.querySelectorAll("[data-dl]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const k = btn.dataset.dl;
-        const item = config.bundles[k];
+      btn.addEventListener("click", (e) => {
+        toggleMusic(true);
+        spawnBurst(e.clientX || 200, e.clientY || 300);
+        const key = btn.dataset.dl;
+        const item = configData.bundles[key];
         if (!item) return;
-        downloadAsset(item.file, item.title, document.getElementById(`status-${k}`));
+        triggerFileDownload(item.file);
+        const statusEl = document.getElementById(`status-${key}`);
+        if (statusEl) {
+          statusEl.textContent = "Downloading...";
+          statusEl.className = "status ok";
+        }
       });
     });
   </script>
