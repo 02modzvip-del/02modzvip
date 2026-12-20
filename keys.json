@@ -2,7 +2,7 @@
   "holograms": {
     "holoxp": {
       "title": "HOLOGRAM XP",
-      "file": "com.dts.freefiremax.zip",
+      "file": "holoxp.zip",
       "priceBirr": 200,
       "keys": [
         "02XP-01-K9M2", "02XP-02-R4T7", "02XP-03-W8N3", "02XP-04-Q2L6", "02XP-05-Z5V9",
@@ -14,27 +14,27 @@
   "bundles": {
     "ben10": {
       "title": "BEN 10 BUNDLE",
-      "file": "BEN 10 FF+FFMAX.zip",
+      "file": "ben10.zip",
       "tag": "vip"
     },
     "alienx": {
       "title": "ALIEN X",
-      "file": "ALIEN X 👽.zip",
+      "file": "alienx.zip",
       "tag": "scifi"
     },
     "heatblast": {
       "title": "HEATBLAST",
-      "file": "HEATBLAST🔥.zip",
+      "file": "heatblast.zip",
       "tag": "scifi"
     },
     "sonic": {
       "title": "SONIC BUNDLE",
-      "file": "SONIC_BUNDLE_FF_MAX.zip",
+      "file": "sonic.zip",
       "tag": "vip"
     },
     "tom": {
       "title": "TOM BUNDLE",
-      "file": "TOM BUNDEL.zip",
+      "file": "tom_bundle.zip",
       "tag": "vip"
     }
   }
