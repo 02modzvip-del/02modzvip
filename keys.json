@@ -1,3 +1,4 @@
+
 {
   "holograms": {
     "holoxp": {
@@ -6,10 +7,26 @@
       "url": "",
       "priceBirr": 200,
       "keys": [
-        "02XP-01-K9M2", "AMAR-02-M4P7", "AMAR-03-R8T3", "AMAR-04-W2N6", "AMAR-05-Q5L9",
-        "AMAR-06-Z3V8", "AMAR-07-X7C4", "AMAR-08-B1F6", "AMAR-09-K9J2", "AMAR-10-D6S8",
-        "AMAR-11-T4H5", "AMAR-12-Y8G1", "AMAR-13-N2E7", "AMAR-14-P6R3", "AMAR-15-L9W4",
-        "AMAR-16-V5Q2", "AMAR-17-C3Z8", "AMAR-18-F7B6", "AMAR-19-J1K4", "AMAR-20-S8D9"
+        "02XP-01-K9M2",
+        "AMAR-02-M4P7",
+        "AMAR-03-R8T3",
+        "AMAR-04-W2N6",
+        "AMAR-05-Q5L9",
+        "AMAR-06-Z3V8",
+        "AMAR-07-X7C4",
+        "AMAR-08-B1F6",
+        "AMAR-09-K9J2",
+        "AMAR-10-D6S8",
+        "AMAR-11-T4H5",
+        "AMAR-12-Y8G1",
+        "AMAR-13-N2E7",
+        "AMAR-14-P6R3",
+        "AMAR-15-L9W4",
+        "AMAR-16-V5Q2",
+        "AMAR-17-C3Z8",
+        "AMAR-18-F7B6",
+        "AMAR-19-J1K4",
+        "AMAR-20-S8D9"
       ]
     }
   },
@@ -36,7 +53,7 @@
     },
     "tom1": {
       "title": "TOM 1 BUNDLE",
-      "file": "TOMX.zip",
+      "file": "amarrex.zip",
       "url": ""
     }
   }
