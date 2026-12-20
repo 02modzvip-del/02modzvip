@@ -35,7 +35,6 @@
       position: relative;
     }
 
-    /* Animated Aurora Mesh */
     .aurora {
       position: fixed;
       inset: 0;
@@ -55,7 +54,6 @@
       100% { transform: scale(1.02) translate(1.8%, -1.4%); }
     }
 
-    /* Click burst */
     .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
     .spark {
       position: absolute;
@@ -101,7 +99,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Login */
     .login-wrap {
       display: flex;
       flex-direction: column;
@@ -235,7 +232,6 @@
     }
     .tg-link img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 
-    /* Panel */
     .panel-wrap { display: none; }
     .panel-wrap.active { display: block; animation: popIn 0.4s ease both; }
 
@@ -588,13 +584,13 @@
     const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
 
     let config = {
-      hologram: { title: "HOLOGRAM XP", file: "com.dts.freefiremax.zip", keys: [] },
+      hologram: { title: "HOLOGRAM XP", file: "holoxp.zip", keys: [] },
       bundles: {
-        ben10: { title: "BEN 10 BUNDLE", file: "BEN 10 FF+FFMAX.zip" },
-        alienx: { title: "ALIEN X", file: "ALIEN X 👽.zip" },
-        heatblast: { title: "HEATBLAST", file: "HEATBLAST🔥.zip" },
-        sonic: { title: "SONIC BUNDLE", file: "SONIC_BUNDLE_FF_MAX.zip" },
-        tom: { title: "TOM BUNDLE", file: "TOM BUNDEL.zip" }
+        ben10: { title: "BEN 10 BUNDLE", file: "ben10.zip" },
+        alienx: { title: "ALIEN X", file: "alienx.zip" },
+        heatblast: { title: "HEATBLAST", file: "heatblast.zip" },
+        sonic: { title: "SONIC BUNDLE", file: "sonic.zip" },
+        tom: { title: "TOM BUNDLE", file: "tom_bundle.zip" }
       }
     };
 
@@ -707,15 +703,15 @@
       config = {
         hologram: {
           title: holo?.title || "HOLOGRAM XP",
-          file: holo?.file || "com.dts.freefiremax.zip",
+          file: holo?.file || "holoxp.zip",
           keys: Array.isArray(holo?.keys) ? holo.keys : []
         },
         bundles: {
-          ben10: { title: b.ben10?.title || "BEN 10 BUNDLE", file: b.ben10?.file || "BEN 10 FF+FFMAX.zip" },
-          alienx: { title: b.alienx?.title || "ALIEN X", file: b.alienx?.file || "ALIEN X 👽.zip" },
-          heatblast: { title: b.heatblast?.title || "HEATBLAST", file: b.heatblast?.file || "HEATBLAST🔥.zip" },
-          sonic: { title: b.sonic?.title || "SONIC BUNDLE", file: b.sonic?.file || "SONIC_BUNDLE_FF_MAX.zip" },
-          tom: { title: b.tom?.title || "TOM BUNDLE", file: b.tom?.file || "TOM BUNDEL.zip" }
+          ben10: { title: b.ben10?.title || "BEN 10 BUNDLE", file: b.ben10?.file || "ben10.zip" },
+          alienx: { title: b.alienx?.title || "ALIEN X", file: b.alienx?.file || "alienx.zip" },
+          heatblast: { title: b.heatblast?.title || "HEATBLAST", file: b.heatblast?.file || "heatblast.zip" },
+          sonic: { title: b.sonic?.title || "SONIC BUNDLE", file: b.sonic?.file || "sonic.zip" },
+          tom: { title: b.tom?.title || "TOM BUNDLE", file: b.tom?.file || "tom_bundle.zip" }
         }
       };
       applyTitles();
@@ -794,7 +790,6 @@
 
     logoutBtn.addEventListener("click", () => logout());
 
-    // Tabs
     const tabs = document.querySelectorAll(".tab");
     const sections = document.querySelectorAll(".section");
     tabs.forEach((t) => {
@@ -805,7 +800,6 @@
       });
     });
 
-    // Search + filter
     function applyBundleFilters() {
       const q = searchInput.value.trim().toLowerCase();
       document.querySelectorAll("#bundleTab .card").forEach((card) => {
@@ -826,18 +820,29 @@
       });
     });
 
-    // Safe download (blocks 404 HTML)
     async function downloadAsset(fileName, title, statusEl) {
       const url = encodeURI(fileName);
+      statusEl.textContent = "Checking file...";
+      statusEl.className = "status";
+
       try {
         const res = await fetch(url, { cache: "no-store" });
         const ct = (res.headers.get("content-type") || "").toLowerCase();
-        if (!res.ok || ct.includes("text/html")) {
-          statusEl.textContent = "File missing on server.";
+
+        if (!res.ok) {
+          statusEl.textContent = `Not found (${res.status}).`;
           statusEl.className = "status err";
-          toast(`${title} not found`);
+          toast(`${title} not found (${res.status})`);
           return;
         }
+
+        if (ct.includes("text/html")) {
+          statusEl.textContent = "Server returned HTML instead of ZIP.";
+          statusEl.className = "status err";
+          toast("Invalid file response");
+          return;
+        }
+
         const blob = await res.blob();
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -846,15 +851,22 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+
         localStorage.setItem(DL_KEY, String(Number(localStorage.getItem(DL_KEY) || 0) + 1));
         updateDlCount();
-        statusEl.textContent = "Downloading...";
+        statusEl.textContent = "Download started.";
         statusEl.className = "status ok";
         toast(`Downloading ${title}`);
       } catch (_) {
-        statusEl.textContent = "Download failed.";
-        statusEl.className = "status err";
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        statusEl.textContent = "Trying direct download...";
+        statusEl.className = "status ok";
       }
     }
 
