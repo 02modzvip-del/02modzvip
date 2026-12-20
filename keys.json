@@ -5,16 +5,10 @@
       "file": "com.dts.freefiremax.zip",
       "priceBirr": 200,
       "keys": [
-        "HXP-01-A9K4", "HXP-02-M3P8", "HXP-03-R7T2", "HXP-04-W5N9", "HXP-05-Q2L6",
-        "HXP-06-Z8V4", "HXP-07-X1C7", "HXP-08-B6F3", "HXP-09-K4J9", "HXP-10-D2S5",
-        "HXP-11-T8H1", "HXP-12-Y3G6", "HXP-13-N9E4", "HXP-14-P5R2", "HXP-15-L7W8",
-        "HXP-16-V2Q5", "HXP-17-C6Z3", "HXP-18-F1B9", "HXP-19-J4K7", "HXP-20-S8D2",
-        "HXP-21-H3T6", "HXP-22-G9Y1", "HXP-23-E5N4", "HXP-24-R2P8", "HXP-25-W7L3",
-        "HXP-26-Q4V9", "HXP-27-Z6C2", "HXP-28-X8F5", "HXP-29-B1K7", "HXP-30-K5D4",
-        "HXP-31-D9T2", "HXP-32-T3Y8", "HXP-33-Y7N6", "HXP-34-N2P1", "HXP-35-P6L9",
-        "HXP-36-L4V5", "HXP-37-V8C3", "HXP-38-C2F7", "HXP-39-F5B1", "HXP-40-J9K6",
-        "HXP-41-S3D8", "HXP-42-H7T4", "HXP-43-G1Y2", "HXP-44-E6N9", "HXP-45-R4P5",
-        "HXP-46-W8L7", "HXP-47-Q3V2", "HXP-48-Z5C8", "HXP-49-X9F4", "HXP-50-B2K6"
+        "AMAR-01-X9K2", "AMAR-02-M4P7", "AMAR-03-R8T3", "AMAR-04-W2N6", "AMAR-05-Q5L9",
+        "AMAR-06-Z3V8", "AMAR-07-X7C4", "AMAR-08-B1F6", "AMAR-09-K9J2", "AMAR-10-D6S8",
+        "AMAR-11-T4H5", "AMAR-12-Y8G1", "AMAR-13-N2E7", "AMAR-14-P6R3", "AMAR-15-L9W4",
+        "AMAR-16-V5Q2", "AMAR-17-C3Z8", "AMAR-18-F7B6", "AMAR-19-J1K4", "AMAR-20-S8D9"
       ]
     }
   },
@@ -34,6 +28,10 @@
     "sonic": {
       "title": "SONIC BUNDLE",
       "file": "SONIC_BUNDLE_FF_MAX.zip"
+    },
+    "tom1": {
+      "title": "TOM 1 BUNDLE",
+      "file": "TOM1.zip"
     }
   }
 }
