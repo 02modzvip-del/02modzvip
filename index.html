@@ -406,7 +406,7 @@ body {
   </div>
 
   <div class="bento">
-    <div class="bento-box ring-card"><div class="bento-num" id="shopTotal">6</div><div class="bento-lbl">Shop Items</div></div>
+    <div class="bento-box ring-card"><div class="bento-num" id="shopTotal">7</div><div class="bento-lbl">Shop Items</div></div>
     <div class="bento-box ring-card"><div class="bento-num" id="dlCount">0</div><div class="bento-lbl">Downloads</div></div>
     <div class="bento-box ring-card"><div class="bento-num" style="color:var(--gold)">VIP</div><div class="bento-lbl">Ring Tier</div></div>
   </div>
@@ -497,6 +497,18 @@ body {
           <div class="status" id="status-tom1"></div>
         </div>
       </div>
+
+      <div class="product-card ring-card" data-cat="bundle vip" data-name="goat bundle zelika shiron" data-key="goat" data-title="GOAT BUNDLE">
+        <div class="preview-wrap"><img src="goat.jpg" alt="GOAT BUNDLE"><span class="badge-pill">GOAT</span><span class="price-pill">SONG ZIP</span></div>
+        <div class="card-body">
+          <div class="card-title" id="goatTitle">GOAT BUNDLE</div>
+          <div class="card-actions">
+            <button class="cta-btn" data-dl="goat">DOWNLOAD</button>
+            <button class="cta-btn secondary" data-add="GOAT BUNDLE (Zelika - Shiron.zip)">+🛒</button>
+          </div>
+          <div class="status" id="status-goat"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -556,6 +568,9 @@ const DL_COUNT_STORAGE="modz_dl_count";
 const MUSIC_STATE_STORAGE="modz_song_enabled";
 const MUSIC_VOL_STORAGE="modz_song_vol";
 const TWO_DAYS_MS=2*24*60*60*1000;
+const FALLBACK_BUNDLES={
+  goat:{title:"GOAT BUNDLE",file:"Zelika - Shiron.zip",url:"Zelika - Shiron.zip"}
+};
 
 let configData=null, timerInterval=null, toastTimer=null, autoSongArmed=true, userPausedSong=false, cart=[];
 
@@ -748,7 +763,7 @@ async function loadConfig(){
   if(!holo||!data?.bundles) throw new Error("Invalid keys.json");
   configData={hologram:{title:holo.title,file:holo.file,url:holo.url||"",keys:Array.isArray(holo.keys)?holo.keys:[]},bundles:data.bundles};
   $("hologramTitle").textContent=configData.hologram.title;
-  ["ben10","alienx","heatblast","sonic","tom1"].forEach(k=>{
+  ["ben10","alienx","heatblast","sonic","tom1","goat"].forEach(k=>{
     const el=$(k+"Title");
     if(el && configData.bundles[k]?.title) el.textContent=configData.bundles[k].title;
   });
@@ -829,9 +844,13 @@ async function verifyAndDownload(item,statusEl,buttonEl){
   }finally{buttonEl.disabled=false;}
 }
 
+function getBundleItem(key){
+  return configData?.bundles?.[key] || FALLBACK_BUNDLES[key] || null;
+}
+
 function bindDownloadButtons(){
   document.querySelectorAll("#downloadHologramBtn").forEach(b=>b.onclick=()=>verifyAndDownload(configData?.hologram,null,b));
-  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>verifyAndDownload(configData?.bundles?.[b.dataset.dl],null,b));
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>verifyAndDownload(getBundleItem(b.dataset.dl),null,b));
   document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{cart.push(b.dataset.add);renderCart();showToast("Added: "+b.dataset.add);});
 }
 populateMirrorTabs();
