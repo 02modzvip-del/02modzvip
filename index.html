@@ -85,7 +85,7 @@ body {
   transform: translateX(-50%) translateY(-120px);
   background: rgba(12, 4, 18, 0.94); backdrop-filter: blur(14px);
   border: 1px solid var(--cyan); color: #fff; padding: 10px 18px; border-radius: 999px;
-  font-size: 12px; font-weight: 800; z-index: 1600;
+  font-size: 12px; font-weight: 800; z-index: 1700;
   transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25); white-space: nowrap;
 }
 #toast.show { transform: translateX(-50%) translateY(0); }
@@ -143,7 +143,6 @@ body {
   font-size: 12.5px; font-weight: 950; letter-spacing: 1px; color: #fff;
   background: linear-gradient(135deg, var(--red), var(--purple), var(--gold)); cursor: pointer;
 }
-.cta-btn.unlocked { background: linear-gradient(135deg, #00b894, #00f0ff); color: #05040a; }
 .buy-btn {
   width: 100%; border: 1px solid rgba(255, 190, 59, 0.65); border-radius: 14px; padding: 12px 10px;
   font-size: 11.5px; font-weight: 950; color: var(--gold); text-decoration: none;
@@ -207,10 +206,9 @@ body {
 .dock-btn { border: 0; background: transparent; color: var(--muted); padding: 9px 4px; border-radius: 15px; font-size: 11px; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .dock-btn.active { background: linear-gradient(135deg, var(--red), var(--purple)); color: #fff; }
 
-/* Item Key Modal */
 .modal-backdrop {
-  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(10px);
-  display: none; align-items: center; justify-content: center; z-index: 1400; padding: 16px;
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center; z-index: 1600; padding: 16px;
 }
 .modal-backdrop.open { display: flex; animation: reveal 0.22s ease; }
 .modal-card { width: 100%; max-width: 390px; padding: 18px; }
@@ -479,7 +477,7 @@ body {
       <strong id="modalItemTitle" style="font-size:15px">🔐 Unlock Download</strong>
       <button class="chip-btn" id="closeItemModalBtn">Close</button>
     </div>
-    <div class="modal-sub" id="modalItemSub">Enter the key for this item to start download.</div>
+    <div class="modal-sub" id="modalItemSub">Key አስገብተህ አረጋግጥ — ከዚያ በኋላ ብቻ ዳውንሎድ ይጀምራል።</div>
     <div class="key-row">
       <input class="key-input" id="itemKeyInput" placeholder="AMAR-XXXX-XXXX" autocomplete="off">
       <button class="chip-btn" id="itemPasteBtn">PASTE</button>
@@ -504,10 +502,11 @@ const HOLOGRAM_ID="holoxp";
 const EXPIRY_STORAGE="modz_key_expiry_2d";
 const AUTH_KEY_STORAGE="modz_saved_key";
 const DL_COUNT_STORAGE="modz_dl_count";
-const UNLOCKED_ITEMS_STORAGE="modz_unlocked_items";
 const MUSIC_STATE_STORAGE="modz_song_enabled";
 const MUSIC_VOL_STORAGE="modz_song_vol";
 const TWO_DAYS_MS=2*24*60*60*1000;
+
+localStorage.removeItem("modz_unlocked_items");
 
 const FALLBACK_ITEMS={
   holo:{title:"HOLOGRAM XP",file:"com.dts.freefiremax.zip",url:"",priceBirr:200,key:"02XP-HOLO-9K2M",keys:["02XP-HOLO-9K2M","02XP-01-K9M2"]},
@@ -522,7 +521,9 @@ const FALLBACK_ITEMS={
   vegetta:{title:"VEGETTA BUNDLE",file:"Vegetta - K.zip",url:"",priceBirr:240,key:"AMAR-VEGT-6S8T"}
 };
 
-let configData=null, timerInterval=null, toastTimer=null, autoSongArmed=true, userPausedSong=false, pendingItemKey=null;
+let configData=null, timerInterval=null, toastTimer=null, autoSongArmed=true, userPausedSong=false;
+let pendingItemKey=null, pendingBtn=null;
+
 const $=id=>document.getElementById(id);
 const bgMusic=$("bgMusic");
 const savedVol=Number(localStorage.getItem(MUSIC_VOL_STORAGE) ?? 0.7);
@@ -533,23 +534,6 @@ $("volLabel").textContent=Math.round(bgMusic.volume*100)+"%";
 function showToast(msg){
   const t=$("toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
-}
-
-function getUnlockedItems(){
-  try{ return new Set(JSON.parse(localStorage.getItem(UNLOCKED_ITEMS_STORAGE)||"[]")); }catch(e){ return new Set(); }
-}
-function saveUnlockedItem(itemKey){
-  const set=getUnlockedItems(); set.add(itemKey);
-  localStorage.setItem(UNLOCKED_ITEMS_STORAGE,JSON.stringify([...set]));
-  refreshUnlockedButtons();
-}
-function refreshUnlockedButtons(){
-  const unlocked=getUnlockedItems();
-  document.querySelectorAll("[data-get]").forEach(btn=>{
-    const isUnlocked=unlocked.has(btn.dataset.get);
-    btn.classList.toggle("unlocked",isUnlocked);
-    btn.textContent=isUnlocked?"GET ✓":"GET";
-  });
 }
 
 async function ensureSongPlaying(notify=false){
@@ -606,8 +590,6 @@ function populateMirrorTabs(){
   const cards=[...document.querySelectorAll("#shopGrid .product-card")];
   $("holoSlot").innerHTML=""; $("bundleSlot").innerHTML="";
   cards.forEach(c=>{ const clone=c.cloneNode(true); if(c.dataset.key==="holo") $("holoSlot").appendChild(clone); else $("bundleSlot").appendChild(clone); });
-  bindCardActions();
-  refreshUnlockedButtons();
 }
 
 let activeFilter="all";
@@ -665,7 +647,7 @@ async function loadConfig(){
 }
 
 function showPanel(withWarp=true){
-  const revealPanel=()=>{ $("loginScreen").classList.add("hidden"); $("panelScreen").classList.add("active"); $("bottomDock").style.display="grid"; ensureSongPlaying(false); startExpiryTimer(); refreshUnlockedButtons(); };
+  const revealPanel=()=>{ $("loginScreen").classList.add("hidden"); $("panelScreen").classList.add("active"); $("bottomDock").style.display="grid"; ensureSongPlaying(false); startExpiryTimer(); };
   if(!withWarp){ revealPanel(); return; }
   $("warpOverlay").classList.add("active"); ensureSongPlaying(false);
   setTimeout(()=>{ revealPanel(); setTimeout(()=>$("warpOverlay").classList.remove("active"),260); },620);
@@ -706,17 +688,18 @@ $("continueBtn").onclick=login;
 $("keyInput").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
 $("logoutBtn").onclick=()=>showLogin("Logged out.");
 
-function openItemKeyModal(itemKey){
+function openItemKeyModal(itemKey,btn){
   pendingItemKey=itemKey;
+  pendingBtn=btn;
   const item=getItemConfig(itemKey);
-  $("modalItemTitle").textContent="🔐 " + (item.title || itemKey.toUpperCase());
-  $("modalItemSub").textContent=`Enter key to download ${item.file} (${item.priceBirr||""} BIRR)`;
+  $("modalItemTitle").textContent="🔐 "+(item.title||itemKey.toUpperCase());
+  $("modalItemSub").textContent=`Key አስገብተህ አረጋግጥ (${item.priceBirr||""} BIRR) — ከዚያ ብቻ ዳውንሎድ ይጀምራል።`;
   $("itemKeyInput").value="";
   $("itemKeyStatus").textContent="";
   $("itemKeyStatus").className="status";
-  $("modalBuyLink").href=`https://t.me/AmarRex10?text=${encodeURIComponent("Buy Key - " + item.title + " (" + (item.priceBirr||"") + " BIRR)")}`;
+  $("modalBuyLink").href=`https://t.me/AmarRex10?text=${encodeURIComponent("Buy Key - "+item.title+" ("+(item.priceBirr||"")+" BIRR)")}`;
   $("itemKeyModal").classList.add("open");
-  setTimeout(()=>$("itemKeyInput").focus(),80);
+  setTimeout(()=>$("itemKeyInput").focus(),70);
 }
 $("closeItemModalBtn").onclick=()=>$("itemKeyModal").classList.remove("open");
 $("itemPasteBtn").onclick=async()=>{ try{const t=await navigator.clipboard.readText();if(t){$("itemKeyInput").value=t.trim().toUpperCase();showToast("Key pasted");}}catch(e){$("itemKeyInput").focus();} };
@@ -737,39 +720,36 @@ async function verifyAndDownload(item,buttonEl){
   }catch(e){ showToast(item.file+" not found on host."); }finally{if(buttonEl) buttonEl.disabled=false;}
 }
 
+// Capture level lock: GET ሲነካ ሁልጊዜ Key Modal ብቻ ይከፈታል
+document.addEventListener("click",function(e){
+  const btn=e.target.closest("[data-get]");
+  if(!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+  const itemKey=btn.dataset.get || btn.closest(".product-card")?.dataset?.key || "holo";
+  openItemKeyModal(itemKey,btn);
+},true);
+
 $("verifyItemKeyBtn").onclick=async()=>{
   if(!pendingItemKey) return;
   const entered=$("itemKeyInput").value.trim().toUpperCase();
-  if(!entered){$("itemKeyStatus").textContent="Enter item key.";$("itemKeyStatus").className="status err";return;}
+  if(!entered){$("itemKeyStatus").textContent="እባክህ Key አስገባ።";$("itemKeyStatus").className="status err";return;}
   if(!configData){ try{await loadConfig();}catch(e){} }
   const item=getItemConfig(pendingItemKey);
   const validKeys=new Set((item.keys||[]).map(k=>String(k).trim().toUpperCase()));
   if(item.key) validKeys.add(String(item.key).trim().toUpperCase());
   if(!validKeys.has(entered)){
-    $("itemKeyStatus").textContent="Wrong key for this item. Buy key from @AmarRex10.";
+    $("itemKeyStatus").textContent="የተሳሳተ Key ነው! ከ @AmarRex10 ግዛ።";
     $("itemKeyStatus").className="status err";
     return;
   }
-  saveUnlockedItem(pendingItemKey);
-  $("itemKeyStatus").textContent="Key verified! Starting download...";
+  $("itemKeyStatus").textContent="ትክክል ነው! ዳውንሎድ እየጀመረ ነው...";
   $("itemKeyStatus").className="status ok";
-  const btn=document.querySelector(`#shopGrid [data-get="${pendingItemKey}"]`);
-  setTimeout(()=>{$("itemKeyModal").classList.remove("open"); verifyAndDownload(item,btn);},250);
+  const btnToUse=pendingBtn;
+  setTimeout(()=>{$("itemKeyModal").classList.remove("open"); verifyAndDownload(item,btnToUse);},220);
 };
 $("itemKeyInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("verifyItemKeyBtn").click();});
-
-function bindCardActions(){
-  document.querySelectorAll("[data-get]").forEach(btn=>{
-    btn.onclick=()=>{
-      const itemKey=btn.dataset.get;
-      if(getUnlockedItems().has(itemKey)){
-        verifyAndDownload(getItemConfig(itemKey),btn);
-      }else{
-        openItemKeyModal(itemKey);
-      }
-    };
-  });
-}
 </script>
 </body>
 </html>
