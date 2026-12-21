@@ -1,4 +1,3 @@
-
 {
   "holograms": {
     "holoxp": {
@@ -34,27 +33,38 @@
     "ben10": {
       "title": "BEN 10 BUNDLE",
       "file": "BEN 10 FF+FFMAX.zip",
-      "url": ""
+      "url": "",
+      "priceBirr": 150
     },
     "alienx": {
       "title": "ALIEN X",
       "file": "ALIEN X 👽.zip",
-      "url": ""
+      "url": "",
+      "priceBirr": 180
     },
     "heatblast": {
       "title": "HEATBLAST",
       "file": "HEATBLAST🔥.zip",
-      "url": ""
+      "url": "",
+      "priceBirr": 150
     },
     "sonic": {
       "title": "SONIC BUNDLE",
       "file": "SONIC_BUNDLE_FF_MAX.zip",
-      "url": ""
+      "url": "",
+      "priceBirr": 160
     },
     "tom1": {
       "title": "TOM 1 BUNDLE",
       "file": "amarrex.zip",
-      "url": ""
+      "url": "",
+      "priceBirr": 200
+    },
+    "goat": {
+      "title": "GOAT BUNDLE",
+      "file": "Zelika - Shiron.zip",
+      "url": "",
+      "priceBirr": 250
     }
   }
 }
