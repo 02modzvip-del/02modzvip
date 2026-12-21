@@ -65,6 +65,24 @@
       "file": "Zelika - Shiron.zip",
       "url": "",
       "priceBirr": 250
+    },
+    "mohamed": {
+      "title": "MOHAMED BUNDLE",
+      "file": "Mohamed vi - Ray.zip",
+      "url": "",
+      "priceBirr": 220
+    },
+    "rose": {
+      "title": "ROSE BUNDLE",
+      "file": "Pantera Rosa - Shiron.zip",
+      "url": "",
+      "priceBirr": 220
+    },
+    "vegetta": {
+      "title": "VEGETTA BUNDLE",
+      "file": "Vegetta - K.zip",
+      "url": "",
+      "priceBirr": 240
     }
   }
 }
