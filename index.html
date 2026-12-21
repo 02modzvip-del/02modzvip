@@ -85,7 +85,7 @@ body {
   transform: translateX(-50%) translateY(-120px);
   background: rgba(12, 4, 18, 0.94); backdrop-filter: blur(14px);
   border: 1px solid var(--cyan); color: #fff; padding: 10px 18px; border-radius: 999px;
-  font-size: 12px; font-weight: 800; z-index: 1200;
+  font-size: 12px; font-weight: 800; z-index: 1600;
   transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25); white-space: nowrap;
 }
 #toast.show { transform: translateX(-50%) translateY(0); }
@@ -143,6 +143,7 @@ body {
   font-size: 12.5px; font-weight: 950; letter-spacing: 1px; color: #fff;
   background: linear-gradient(135deg, var(--red), var(--purple), var(--gold)); cursor: pointer;
 }
+.cta-btn.unlocked { background: linear-gradient(135deg, #00b894, #00f0ff); color: #05040a; }
 .buy-btn {
   width: 100%; border: 1px solid rgba(255, 190, 59, 0.65); border-radius: 14px; padding: 12px 10px;
   font-size: 11.5px; font-weight: 950; color: var(--gold); text-decoration: none;
@@ -205,6 +206,17 @@ body {
 .dock { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; z-index: 900; border-radius: 20px; }
 .dock-btn { border: 0; background: transparent; color: var(--muted); padding: 9px 4px; border-radius: 15px; font-size: 11px; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .dock-btn.active { background: linear-gradient(135deg, var(--red), var(--purple)); color: #fff; }
+
+/* Item Key Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center; z-index: 1400; padding: 16px;
+}
+.modal-backdrop.open { display: flex; animation: reveal 0.22s ease; }
+.modal-card { width: 100%; max-width: 390px; padding: 18px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.modal-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 </style>
 </head>
 
@@ -334,7 +346,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="hologramTitle">HOLOGRAM XP</div>
           <div class="card-actions">
-            <button class="cta-btn" id="downloadHologramBtn">GET</button>
+            <button class="cta-btn" data-get="holo">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20HOLOGRAM%20XP%20(200%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -345,7 +357,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="ben10Title">BEN 10 BUNDLE</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="ben10">GET</button>
+            <button class="cta-btn" data-get="ben10">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20BEN%2010%20BUNDLE%20(150%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -356,7 +368,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="alienxTitle">ALIEN X</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="alienx">GET</button>
+            <button class="cta-btn" data-get="alienx">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20ALIEN%20X%20(180%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -367,7 +379,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="heatblastTitle">HEATBLAST</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="heatblast">GET</button>
+            <button class="cta-btn" data-get="heatblast">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20HEATBLAST%20(150%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -378,7 +390,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="sonicTitle">SONIC BUNDLE</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="sonic">GET</button>
+            <button class="cta-btn" data-get="sonic">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20SONIC%20BUNDLE%20(160%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -389,7 +401,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="tom1Title">TOM 1 BUNDLE</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="tom1">GET</button>
+            <button class="cta-btn" data-get="tom1">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20TOM%201%20BUNDLE%20(200%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -400,7 +412,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="goatTitle">GOAT BUNDLE</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="goat">GET</button>
+            <button class="cta-btn" data-get="goat">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20GOAT%20BUNDLE%20(250%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -411,7 +423,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="mohamedTitle">MOHAMED BUNDLE</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="mohamed">GET</button>
+            <button class="cta-btn" data-get="mohamed">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20MOHAMED%20BUNDLE%20(220%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -422,7 +434,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="roseTitle">ROSE BUNDLE</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="rose">GET</button>
+            <button class="cta-btn" data-get="rose">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20ROSE%20BUNDLE%20(220%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -433,7 +445,7 @@ body {
         <div class="card-body">
           <div class="card-title" id="vegettaTitle">VEGETTA BUNDLE</div>
           <div class="card-actions">
-            <button class="cta-btn" data-dl="vegetta">GET</button>
+            <button class="cta-btn" data-get="vegetta">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20VEGETTA%20BUNDLE%20(240%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
@@ -460,6 +472,26 @@ body {
 </section>
 </div>
 
+<!-- ITEM KEY MODAL -->
+<div class="modal-backdrop" id="itemKeyModal">
+  <div class="modal-card ring-card">
+    <div class="modal-head">
+      <strong id="modalItemTitle" style="font-size:15px">🔐 Unlock Download</strong>
+      <button class="chip-btn" id="closeItemModalBtn">Close</button>
+    </div>
+    <div class="modal-sub" id="modalItemSub">Enter the key for this item to start download.</div>
+    <div class="key-row">
+      <input class="key-input" id="itemKeyInput" placeholder="AMAR-XXXX-XXXX" autocomplete="off">
+      <button class="chip-btn" id="itemPasteBtn">PASTE</button>
+    </div>
+    <div class="status" id="itemKeyStatus"></div>
+    <div class="modal-actions">
+      <button class="cta-btn" id="verifyItemKeyBtn">VERIFY & GET</button>
+      <a class="buy-btn" id="modalBuyLink" href="https://t.me/AmarRex10" target="_blank" rel="noopener">🛍️ Buy Key</a>
+    </div>
+  </div>
+</div>
+
 <nav class="dock ring-card" id="bottomDock" style="display:none">
   <button class="dock-btn active" data-tab="shopTab">🛍️<span>Shop</span></button>
   <button class="dock-btn" data-tab="hologramTab">💎<span>Holo</span></button>
@@ -472,11 +504,13 @@ const HOLOGRAM_ID="holoxp";
 const EXPIRY_STORAGE="modz_key_expiry_2d";
 const AUTH_KEY_STORAGE="modz_saved_key";
 const DL_COUNT_STORAGE="modz_dl_count";
+const UNLOCKED_ITEMS_STORAGE="modz_unlocked_items";
 const MUSIC_STATE_STORAGE="modz_song_enabled";
 const MUSIC_VOL_STORAGE="modz_song_vol";
 const TWO_DAYS_MS=2*24*60*60*1000;
 
-const FALLBACK_BUNDLES={
+const FALLBACK_ITEMS={
+  holo:{title:"HOLOGRAM XP",file:"com.dts.freefiremax.zip",url:"",priceBirr:200,key:"02XP-HOLO-9K2M",keys:["02XP-HOLO-9K2M","02XP-01-K9M2"]},
   ben10:{title:"BEN 10 BUNDLE",file:"BEN 10 FF+FFMAX.zip",url:"",priceBirr:150,key:"AMAR-BEN1-4P7R"},
   alienx:{title:"ALIEN X",file:"ALIEN X 👽.zip",url:"",priceBirr:180,key:"AMAR-ALNX-8T3W"},
   heatblast:{title:"HEATBLAST",file:"HEATBLAST🔥.zip",url:"",priceBirr:150,key:"AMAR-HEAT-2N6Q"},
@@ -488,7 +522,7 @@ const FALLBACK_BUNDLES={
   vegetta:{title:"VEGETTA BUNDLE",file:"Vegetta - K.zip",url:"",priceBirr:240,key:"AMAR-VEGT-6S8T"}
 };
 
-let configData=null, timerInterval=null, toastTimer=null, autoSongArmed=true, userPausedSong=false;
+let configData=null, timerInterval=null, toastTimer=null, autoSongArmed=true, userPausedSong=false, pendingItemKey=null;
 const $=id=>document.getElementById(id);
 const bgMusic=$("bgMusic");
 const savedVol=Number(localStorage.getItem(MUSIC_VOL_STORAGE) ?? 0.7);
@@ -499,6 +533,23 @@ $("volLabel").textContent=Math.round(bgMusic.volume*100)+"%";
 function showToast(msg){
   const t=$("toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
+}
+
+function getUnlockedItems(){
+  try{ return new Set(JSON.parse(localStorage.getItem(UNLOCKED_ITEMS_STORAGE)||"[]")); }catch(e){ return new Set(); }
+}
+function saveUnlockedItem(itemKey){
+  const set=getUnlockedItems(); set.add(itemKey);
+  localStorage.setItem(UNLOCKED_ITEMS_STORAGE,JSON.stringify([...set]));
+  refreshUnlockedButtons();
+}
+function refreshUnlockedButtons(){
+  const unlocked=getUnlockedItems();
+  document.querySelectorAll("[data-get]").forEach(btn=>{
+    const isUnlocked=unlocked.has(btn.dataset.get);
+    btn.classList.toggle("unlocked",isUnlocked);
+    btn.textContent=isUnlocked?"GET ✓":"GET";
+  });
 }
 
 async function ensureSongPlaying(notify=false){
@@ -556,6 +607,7 @@ function populateMirrorTabs(){
   $("holoSlot").innerHTML=""; $("bundleSlot").innerHTML="";
   cards.forEach(c=>{ const clone=c.cloneNode(true); if(c.dataset.key==="holo") $("holoSlot").appendChild(clone); else $("bundleSlot").appendChild(clone); });
   bindCardActions();
+  refreshUnlockedButtons();
 }
 
 let activeFilter="all";
@@ -582,7 +634,12 @@ function startExpiryTimer(){
   tick(); timerInterval=setInterval(tick,1000);
 }
 
-function getAllowedKeys(cfg){
+function getItemConfig(itemKey){
+  if(itemKey==="holo") return {...FALLBACK_ITEMS.holo,...(configData?.hologram||{})};
+  return {...FALLBACK_ITEMS[itemKey],...(configData?.bundles?.[itemKey]||{})};
+}
+
+function getAllowedLoginKeys(cfg){
   const set=new Set((cfg.hologram.keys||[]).map(k=>String(k).trim().toUpperCase()));
   if(cfg.hologram.key) set.add(String(cfg.hologram.key).trim().toUpperCase());
   Object.values(cfg.bundles||{}).forEach(b=>{ if(b?.key) set.add(String(b.key).trim().toUpperCase()); });
@@ -598,8 +655,8 @@ async function loadConfig(){
   configData={hologram:holo,bundles:data.bundles};
   $("hologramTitle").textContent=holo.title||"HOLOGRAM XP";
   if(holo.priceBirr) $("price-holo").textContent=`🛍️ ${holo.priceBirr} BIRR`;
-  Object.keys(FALLBACK_BUNDLES).forEach(k=>{
-    const item=configData.bundles[k]||FALLBACK_BUNDLES[k];
+  Object.keys(FALLBACK_ITEMS).filter(k=>k!=="holo").forEach(k=>{
+    const item=getItemConfig(k);
     const titleEl=$(k+"Title"); if(titleEl && item.title) titleEl.textContent=item.title;
     const priceEl=$("price-"+k); if(priceEl && item.priceBirr) priceEl.textContent=`🛍️ ${item.priceBirr} BIRR`;
   });
@@ -608,7 +665,7 @@ async function loadConfig(){
 }
 
 function showPanel(withWarp=true){
-  const revealPanel=()=>{ $("loginScreen").classList.add("hidden"); $("panelScreen").classList.add("active"); $("bottomDock").style.display="grid"; ensureSongPlaying(false); startExpiryTimer(); };
+  const revealPanel=()=>{ $("loginScreen").classList.add("hidden"); $("panelScreen").classList.add("active"); $("bottomDock").style.display="grid"; ensureSongPlaying(false); startExpiryTimer(); refreshUnlockedButtons(); };
   if(!withWarp){ revealPanel(); return; }
   $("warpOverlay").classList.add("active"); ensureSongPlaying(false);
   setTimeout(()=>{ revealPanel(); setTimeout(()=>$("warpOverlay").classList.remove("active"),260); },620);
@@ -623,7 +680,7 @@ function showLogin(msg=""){
   const savedExpiry=Number(localStorage.getItem(EXPIRY_STORAGE)||0);
   const savedKey=localStorage.getItem(AUTH_KEY_STORAGE)||"";
   if(savedExpiry>Date.now() && savedKey){
-    try{ const cfg=await loadConfig(); if(getAllowedKeys(cfg).has(savedKey)){ showPanel(false); return; } }catch(e){ showPanel(false); return; }
+    try{ const cfg=await loadConfig(); if(getAllowedLoginKeys(cfg).has(savedKey)){ showPanel(false); return; } }catch(e){ showPanel(false); return; }
   }
   populateMirrorTabs();
 })();
@@ -637,7 +694,7 @@ async function login(){
   $("loginStatus").textContent="Verifying..."; $("loginStatus").className="status";
   try{
     const cfg=await loadConfig();
-    if(getAllowedKeys(cfg).has(entered)){
+    if(getAllowedLoginKeys(cfg).has(entered)){
       localStorage.setItem(EXPIRY_STORAGE,String(Date.now()+TWO_DAYS_MS));
       localStorage.setItem(AUTH_KEY_STORAGE,entered);
       $("loginStatus").textContent="Access granted (saved for 2 days)."; $("loginStatus").className="status ok";
@@ -649,12 +706,25 @@ $("continueBtn").onclick=login;
 $("keyInput").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
 $("logoutBtn").onclick=()=>showLogin("Logged out.");
 
-function getBundleItem(key){ return configData?.bundles?.[key] || FALLBACK_BUNDLES[key] || null; }
+function openItemKeyModal(itemKey){
+  pendingItemKey=itemKey;
+  const item=getItemConfig(itemKey);
+  $("modalItemTitle").textContent="🔐 " + (item.title || itemKey.toUpperCase());
+  $("modalItemSub").textContent=`Enter key to download ${item.file} (${item.priceBirr||""} BIRR)`;
+  $("itemKeyInput").value="";
+  $("itemKeyStatus").textContent="";
+  $("itemKeyStatus").className="status";
+  $("modalBuyLink").href=`https://t.me/AmarRex10?text=${encodeURIComponent("Buy Key - " + item.title + " (" + (item.priceBirr||"") + " BIRR)")}`;
+  $("itemKeyModal").classList.add("open");
+  setTimeout(()=>$("itemKeyInput").focus(),80);
+}
+$("closeItemModalBtn").onclick=()=>$("itemKeyModal").classList.remove("open");
+$("itemPasteBtn").onclick=async()=>{ try{const t=await navigator.clipboard.readText();if(t){$("itemKeyInput").value=t.trim().toUpperCase();showToast("Key pasted");}}catch(e){$("itemKeyInput").focus();} };
 
 async function verifyAndDownload(item,buttonEl){
   if(!item?.file){showToast("Missing file in keys.json.");return;}
   const targetUrl=item.url?.trim()||encodeURI(item.file);
-  buttonEl.disabled=true;
+  if(buttonEl) buttonEl.disabled=true;
   try{
     const res=await fetch(targetUrl,{cache:"no-store"});
     const type=(res.headers.get("content-type")||"").toLowerCase();
@@ -664,12 +734,41 @@ async function verifyAndDownload(item,buttonEl){
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
     localStorage.setItem(DL_COUNT_STORAGE,String(Number(localStorage.getItem(DL_COUNT_STORAGE)||0)+1)); updateDlCounter();
     showToast("Downloaded: "+item.file);
-  }catch(e){ showToast(item.file+" not found on host."); }finally{buttonEl.disabled=false;}
+  }catch(e){ showToast(item.file+" not found on host."); }finally{if(buttonEl) buttonEl.disabled=false;}
 }
 
+$("verifyItemKeyBtn").onclick=async()=>{
+  if(!pendingItemKey) return;
+  const entered=$("itemKeyInput").value.trim().toUpperCase();
+  if(!entered){$("itemKeyStatus").textContent="Enter item key.";$("itemKeyStatus").className="status err";return;}
+  if(!configData){ try{await loadConfig();}catch(e){} }
+  const item=getItemConfig(pendingItemKey);
+  const validKeys=new Set((item.keys||[]).map(k=>String(k).trim().toUpperCase()));
+  if(item.key) validKeys.add(String(item.key).trim().toUpperCase());
+  if(!validKeys.has(entered)){
+    $("itemKeyStatus").textContent="Wrong key for this item. Buy key from @AmarRex10.";
+    $("itemKeyStatus").className="status err";
+    return;
+  }
+  saveUnlockedItem(pendingItemKey);
+  $("itemKeyStatus").textContent="Key verified! Starting download...";
+  $("itemKeyStatus").className="status ok";
+  const btn=document.querySelector(`#shopGrid [data-get="${pendingItemKey}"]`);
+  setTimeout(()=>{$("itemKeyModal").classList.remove("open"); verifyAndDownload(item,btn);},250);
+};
+$("itemKeyInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("verifyItemKeyBtn").click();});
+
 function bindCardActions(){
-  document.querySelectorAll("#downloadHologramBtn").forEach(b=>b.onclick=()=>verifyAndDownload(configData?.hologram,b));
-  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>verifyAndDownload(getBundleItem(b.dataset.dl),b));
+  document.querySelectorAll("[data-get]").forEach(btn=>{
+    btn.onclick=()=>{
+      const itemKey=btn.dataset.get;
+      if(getUnlockedItems().has(itemKey)){
+        verifyAndDownload(getItemConfig(itemKey),btn);
+      }else{
+        openItemKeyModal(itemKey);
+      }
+    };
+  });
 }
 </script>
 </body>
