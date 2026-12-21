@@ -239,7 +239,7 @@ body {
         <div style="font-size:11px;color:var(--muted)">@AmarRex10 • Auto-Login Active</div>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
-        <span class="shop-emblem">🛍️ 10 ITEMS</span>
+        <span class="shop-emblem">🛍️ 11 ITEMS</span>
         <button class="chip-btn" id="audioToggleLogin">SONG: OFF</button>
       </div>
     </div>
@@ -302,6 +302,7 @@ body {
   <div class="spotlight ring-card">
     <span style="font-size:11px;font-weight:900;color:var(--gold)">🔥 NEW</span>
     <div class="spotlight-pills">
+      <button class="spot-pill" data-jump="pinkholo">Pink Holo</button>
       <button class="spot-pill" data-jump="mohamed">Mohamed</button>
       <button class="spot-pill" data-jump="rose">Rose</button>
       <button class="spot-pill" data-jump="vegetta">Vegetta</button>
@@ -320,7 +321,7 @@ body {
   </div>
 
   <div class="bento">
-    <div class="bento-box ring-card"><div class="bento-num" id="shopTotal">10</div><div class="bento-lbl">Shop Items</div></div>
+    <div class="bento-box ring-card"><div class="bento-num" id="shopTotal">11</div><div class="bento-lbl">Shop Items</div></div>
     <div class="bento-box ring-card"><div class="bento-num" id="dlCount">0</div><div class="bento-lbl">Downloads</div></div>
     <div class="bento-box ring-card"><div class="bento-num" style="color:var(--gold)">BIRR</div><div class="bento-lbl">VIP Store</div></div>
   </div>
@@ -334,7 +335,7 @@ body {
 
   <div class="search-box ring-card">
     <span>🔍</span>
-    <input id="globalSearch" placeholder="Search Mohamed, Rose, Vegetta, Goat...">
+    <input id="globalSearch" placeholder="Search Pink Holo, Mohamed, Rose, Vegetta...">
   </div>
 
   <div class="section active" id="shopTab">
@@ -346,6 +347,17 @@ body {
           <div class="card-actions">
             <button class="cta-btn" data-get="holo">GET</button>
             <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20HOLOGRAM%20XP%20(200%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card ring-card" data-cat="holo vip" data-name="pink hologram ff max" data-key="pinkholo">
+        <div class="preview-wrap"><img src="Pink.png" alt="Pink Hologram"><span class="badge-pill">PINK HOLO</span><span class="price-pill" id="price-pinkholo">🛍️ 200 BIRR</span></div>
+        <div class="card-body">
+          <div class="card-title" id="pinkholoTitle">PINK HOLOGRAM</div>
+          <div class="card-actions">
+            <button class="cta-btn" data-get="pinkholo">GET</button>
+            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20PINK%20HOLOGRAM%20(200%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
           </div>
         </div>
       </div>
@@ -510,6 +522,7 @@ localStorage.removeItem("modz_unlocked_items");
 
 const FALLBACK_ITEMS={
   holo:{title:"HOLOGRAM XP",file:"com.dts.freefiremax.zip",url:"",priceBirr:200,key:"02XP-HOLO-9K2M",keys:["02XP-HOLO-9K2M","02XP-01-K9M2"]},
+  pinkholo:{title:"PINK HOLOGRAM",file:"Download Pink Hologram  •  FF MAX.zip",url:"",priceBirr:200,key:"02XP-PINK-7R4L"},
   ben10:{title:"BEN 10 BUNDLE",file:"BEN 10 FF+FFMAX.zip",url:"",priceBirr:150,key:"AMAR-BEN1-4P7R"},
   alienx:{title:"ALIEN X",file:"ALIEN X 👽.zip",url:"",priceBirr:180,key:"AMAR-ALNX-8T3W"},
   heatblast:{title:"HEATBLAST",file:"HEATBLAST🔥.zip",url:"",priceBirr:150,key:"AMAR-HEAT-2N6Q"},
@@ -589,7 +602,7 @@ document.querySelectorAll("[data-jump]").forEach(btn=>btn.onclick=()=>{ switchTa
 function populateMirrorTabs(){
   const cards=[...document.querySelectorAll("#shopGrid .product-card")];
   $("holoSlot").innerHTML=""; $("bundleSlot").innerHTML="";
-  cards.forEach(c=>{ const clone=c.cloneNode(true); if(c.dataset.key==="holo") $("holoSlot").appendChild(clone); else $("bundleSlot").appendChild(clone); });
+  cards.forEach(c=>{ const clone=c.cloneNode(true); if(c.dataset.cat.includes("holo")) $("holoSlot").appendChild(clone); else $("bundleSlot").appendChild(clone); });
 }
 
 let activeFilter="all";
@@ -618,12 +631,14 @@ function startExpiryTimer(){
 
 function getItemConfig(itemKey){
   if(itemKey==="holo") return {...FALLBACK_ITEMS.holo,...(configData?.hologram||{})};
+  if(itemKey==="pinkholo") return {...FALLBACK_ITEMS.pinkholo,...(configData?.holograms?.pinkholo||{})};
   return {...FALLBACK_ITEMS[itemKey],...(configData?.bundles?.[itemKey]||{})};
 }
 
 function getAllowedLoginKeys(cfg){
   const set=new Set((cfg.hologram.keys||[]).map(k=>String(k).trim().toUpperCase()));
   if(cfg.hologram.key) set.add(String(cfg.hologram.key).trim().toUpperCase());
+  Object.values(cfg.holograms||{}).forEach(h=>{ if(h?.key) set.add(String(h.key).trim().toUpperCase()); (h?.keys||[]).forEach(k=>set.add(String(k).trim().toUpperCase())); });
   Object.values(cfg.bundles||{}).forEach(b=>{ if(b?.key) set.add(String(b.key).trim().toUpperCase()); });
   return set;
 }
@@ -634,10 +649,13 @@ async function loadConfig(){
   const data=await res.json();
   const holo=data?.holograms?.[HOLOGRAM_ID];
   if(!holo||!data?.bundles) throw new Error("Invalid keys.json");
-  configData={hologram:holo,bundles:data.bundles};
+  configData={hologram:holo,holograms:data.holograms,bundles:data.bundles};
   $("hologramTitle").textContent=holo.title||"HOLOGRAM XP";
   if(holo.priceBirr) $("price-holo").textContent=`🛍️ ${holo.priceBirr} BIRR`;
-  Object.keys(FALLBACK_ITEMS).filter(k=>k!=="holo").forEach(k=>{
+  const pink=getItemConfig("pinkholo");
+  if($("pinkholoTitle") && pink.title) $("pinkholoTitle").textContent=pink.title;
+  if($("price-pinkholo") && pink.priceBirr) $("price-pinkholo").textContent=`🛍️ ${pink.priceBirr} BIRR`;
+  Object.keys(FALLBACK_ITEMS).filter(k=>k!=="holo" && k!=="pinkholo").forEach(k=>{
     const item=getItemConfig(k);
     const titleEl=$(k+"Title"); if(titleEl && item.title) titleEl.textContent=item.title;
     const priceEl=$("price-"+k); if(priceEl && item.priceBirr) priceEl.textContent=`🛍️ ${item.priceBirr} BIRR`;
@@ -693,7 +711,7 @@ function openItemKeyModal(itemKey,btn){
   pendingBtn=btn;
   const item=getItemConfig(itemKey);
   $("modalItemTitle").textContent="🔐 "+(item.title||itemKey.toUpperCase());
-  $("modalItemSub").textContent=`Key አስገብተህ አረጋግጥ (${item.priceBirr||""} BIRR) — ከዚያ ብቻ ዳውንሎድ ይጀምራል።`;
+  $("modalItemSub").textContent=`Key አስገብተህ አረጋግጥ (${item.priceBirr||""} BIRR) — ከዚያ በኋላ ብቻ ዳውንሎድ ይጀምራል።`;
   $("itemKeyInput").value="";
   $("itemKeyStatus").textContent="";
   $("itemKeyStatus").className="status";
@@ -720,7 +738,6 @@ async function verifyAndDownload(item,buttonEl){
   }catch(e){ showToast(item.file+" not found on host."); }finally{if(buttonEl) buttonEl.disabled=false;}
 }
 
-// Capture level lock: GET ሲነካ ሁልጊዜ Key Modal ብቻ ይከፈታል
 document.addEventListener("click",function(e){
   const btn=e.target.closest("[data-get]");
   if(!btn) return;
