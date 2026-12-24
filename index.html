@@ -224,7 +224,6 @@
     .err { text-align: center; font-size: 12px; font-weight: 700; color: #ff6b85; min-height: 16px; }
     .footer-tag { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: rgba(255, 255, 255, 0.72); }
 
-    /* PAGES */
     .page-view {
       display: none;
       flex-direction: column;
@@ -293,7 +292,6 @@
     .hist-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 42, 75, 0.28); border-radius: 12px; padding: 9px 12px; font-size: 12px; }
     .hist-item span { color: var(--muted); font-size: 11px; }
 
-    /* BOTTOM SPINNING 3D LOADER */
     .bottom-spinner-dock {
       position: fixed;
       left: 50%;
@@ -314,10 +312,7 @@
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
-    .bottom-spinner-dock.active {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .bottom-spinner-dock.active { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .ring-3d {
       width: 28px;
@@ -336,14 +331,7 @@
       100% { transform: rotate(360deg) rotateX(0deg); }
     }
 
-    .bottom-spinner-text {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.4px;
-      color: #fff;
-      text-transform: uppercase;
-    }
-
+    .bottom-spinner-text { font-size: 11px; font-weight: 900; letter-spacing: 1.4px; color: #fff; text-transform: uppercase; }
     .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -355,7 +343,7 @@
   <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
     <source src="amarrex.mp4" type="video/mp4" />
   </video>
-  <audio id="bg-audio" loop preload="auto">
+  <audio id="bg-audio" autoplay loop preload="auto">
     <source src="amarrex.mp4" type="video/mp4" />
   </audio>
   <div class="bg-vignette"></div>
@@ -370,12 +358,11 @@
         </div>
       </div>
       <div class="bar-btns">
-        <button id="sound-btn" class="chip-btn" type="button">MUTED</button>
+        <button id="sound-btn" class="chip-btn" type="button">SOUND ON</button>
         <button id="logout-btn" class="chip-btn" type="button" style="display:none;">EXIT</button>
       </div>
     </header>
 
-    <!-- LOGIN SCREEN -->
     <main id="login-screen">
       <div class="hero-avatar-wrap">
         <div class="avatar-ring"></div>
@@ -406,7 +393,6 @@
       </div>
     </main>
 
-    <!-- GENERATOR PAGE -->
     <main id="generator-page" class="page-view">
       <div class="stats-strip">
         <div class="stat-mini">
@@ -514,7 +500,6 @@
       </section>
     </main>
 
-    <!-- SEPARATE RESULTS PAGE -->
     <main id="results-page" class="page-view">
       <section class="panel-glass">
         <div class="panel-head">
@@ -547,7 +532,6 @@
     </main>
   </div>
 
-  <!-- BOTTOM SPINNING 3D LOADER -->
   <div id="bottom-spinner" class="bottom-spinner-dock">
     <div class="ring-3d"></div>
     <div id="bottom-spinner-text" class="bottom-spinner-text">GENERATING SENSI...</div>
@@ -596,7 +580,7 @@
 
     let useDpi = true;
     let lastCopyText = "";
-    let audioUnlocked = false;
+    let userMuted = false;
     let rollCounter = 0;
 
     function showToast(msg) {
@@ -605,32 +589,53 @@
       setTimeout(() => toast.classList.remove("show"), 1900);
     }
 
-    function turnSoundOn() {
+    function forcePlayAudio() {
       bgVideo.muted = true;
+      bgVideo.play().catch(() => {});
+      if (userMuted) return;
       bgAudio.muted = false;
       bgAudio.volume = 1.0;
-      bgAudio.play().catch(() => {});
-      bgVideo.play().catch(() => {});
-      soundBtn.textContent = "SOUND ON";
-      audioUnlocked = true;
+      const p = bgAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          soundBtn.textContent = "SOUND ON";
+        }).catch(() => {
+          soundBtn.textContent = "TAP SOUND";
+        });
+      }
     }
 
-    bgAudio.addEventListener("ended", () => {
-      bgAudio.currentTime = 0;
-      bgAudio.play().catch(() => {});
+    // Immediate start on load + unlock on any interaction
+    window.addEventListener("DOMContentLoaded", forcePlayAudio);
+    window.addEventListener("load", forcePlayAudio);
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(ev => {
+      document.addEventListener(ev, () => {
+        if (!userMuted) forcePlayAudio();
+      }, { capture: true, passive: true });
     });
 
-    document.addEventListener("pointerdown", () => {
-      if (!audioUnlocked) turnSoundOn();
-    }, { once: true });
+    // Keep audio looping without ever stopping
+    bgAudio.addEventListener("ended", () => {
+      bgAudio.currentTime = 0;
+      forcePlayAudio();
+    });
+    bgAudio.addEventListener("pause", () => {
+      if (!userMuted) setTimeout(forcePlayAudio, 120);
+    });
+    setInterval(() => {
+      if (!userMuted && bgAudio.paused) forcePlayAudio();
+    }, 1500);
 
     soundBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (bgAudio.paused || bgAudio.muted) {
-        turnSoundOn();
-      } else {
+      if (!userMuted && !bgAudio.paused && !bgAudio.muted) {
+        userMuted = true;
         bgAudio.muted = true;
+        bgAudio.pause();
         soundBtn.textContent = "MUTED";
+      } else {
+        userMuted = false;
+        forcePlayAudio();
       }
     });
 
@@ -677,7 +682,7 @@
     }
 
     loginBtn.addEventListener("click", async () => {
-      turnSoundOn();
+      forcePlayAudio();
       const entered = keyInput.value.trim();
       if (!entered) {
         errorMsg.textContent = "Enter your product key";
@@ -765,6 +770,7 @@
     }
 
     function runGenerator(isReroll = false) {
+      forcePlayAudio();
       const name = document.getElementById("player-name").value.trim() || "XXX-XXX";
       const model = document.getElementById("phone-model").value.trim();
       const game = document.getElementById("game-ver").value;
