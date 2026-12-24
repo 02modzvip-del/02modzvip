@@ -1,772 +1,735 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>02 MODZ XP OFC • AMARREX ULTRA</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>02 MODZ XP OFC — FF Sensi Panel</title>
+  <style>
+    :root {
+      --bg: #080507;
+      --card: rgba(18, 12, 16, 0.92);
+      --border: rgba(255, 36, 66, 0.22);
+      --red: #ff1e42;
+      --red-dark: #c8102e;
+      --red-glow: rgba(255, 30, 66, 0.35);
+      --text: #ffffff;
+      --muted: #9a8f96;
+    }
 
-<style>
-:root {
-  --bg: #030106;
-  --card: rgba(18, 8, 22, 0.78);
-  --card2: rgba(34, 12, 36, 0.92);
-  --red: #ff1744;
-  --gold: #ffbe3b;
-  --cyan: #00f0ff;
-  --purple: #b5179e;
-  --lime: #2ee59d;
-  --text: #faf6fb;
-  --muted: #a692a3;
-  --err: #ff5c77;
-  --border: rgba(255, 255, 255, 0.14);
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 20, 60, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(255, 20, 60, 0.12), transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
 
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
+    .app-wrap {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 12% 10%, rgba(255, 23, 68, 0.30), transparent 44%),
-    radial-gradient(circle at 88% 18%, rgba(0, 240, 255, 0.22), transparent 45%),
-    radial-gradient(circle at 50% 92%, rgba(181, 23, 158, 0.24), transparent 52%),
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-  color: var(--text);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 14px 12px 98px;
-  overflow-x: hidden;
-}
+    /* Top Header Card */
+    .top-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
 
-#bgCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
-.spark { position: absolute; width: 7px; height: 7px; border-radius: 50%; animation: spark 0.65s ease-out forwards; }
-@keyframes spark { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.15); } }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-@keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-@keyframes ringHue { 0% { --angle: 0deg; } 100% { --angle: 360deg; } }
-@keyframes reveal { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.35); } }
-@keyframes scanBeam { 0% { transform: translateY(-100%); opacity: 0; } 25% { opacity: 0.6; } 75% { opacity: 0.6; } 100% { transform: translateY(420%); opacity: 0; } }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+      animation: pulse 1.6s infinite;
+    }
 
-.container { width: 100%; max-width: 472px; position: relative; z-index: 1; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
 
-#warpOverlay {
-  position: fixed; inset: 0; z-index: 1500;
-  background: radial-gradient(circle, rgba(255,23,68,0.22), rgba(3,1,6,0.97) 68%);
-  backdrop-filter: blur(14px);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-  opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
-}
-#warpOverlay.active { opacity: 1; pointer-events: auto; }
-.warp-ring {
-  width: 140px; height: 140px; border-radius: 50%; padding: 4px;
-  background: conic-gradient(var(--red), var(--gold), var(--cyan), var(--purple), var(--red));
-  animation: spinCW 0.9s linear infinite;
-}
-.warp-ring-inner {
-  width: 100%; height: 100%; border-radius: 50%; background: var(--bg);
-  display: flex; align-items: center; justify-content: center; font-weight: 950; font-size: 13px; color: var(--gold);
-}
-.warp-text { font-size: 14px; font-weight: 900; letter-spacing: 2px; color: #fff; }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
 
-#toast {
-  position: fixed; top: 14px; left: 50%;
-  transform: translateX(-50%) translateY(-120px);
-  background: rgba(12, 4, 18, 0.94); backdrop-filter: blur(14px);
-  border: 1px solid var(--cyan); color: #fff; padding: 10px 18px; border-radius: 999px;
-  font-size: 12px; font-weight: 800; z-index: 1700;
-  transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25); white-space: nowrap;
-}
-#toast.show { transform: translateX(-50%) translateY(0); }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
-.ring-card {
-  position: relative; background: var(--card);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  border-radius: 22px; border: 1px solid var(--border); overflow: hidden;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-}
-.ring-card::before {
-  content: ""; position: absolute; inset: 0; border-radius: 22px; padding: 1.6px;
-  background: conic-gradient(from var(--angle), var(--red), var(--gold), var(--cyan), var(--purple), var(--lime), var(--red));
-  animation: ringHue 5s linear infinite;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
-}
-.ring-card.scan::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 28px;
-  background: linear-gradient(180deg, transparent, rgba(0,240,255,0.14), transparent);
-  animation: scanBeam 4.2s linear infinite; pointer-events: none;
-}
+    /* Login Section */
+    #login-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 110px);
+      width: 100%;
+      gap: 18px;
+    }
 
-.multi-ring-wrap { position: relative; width: 178px; height: 178px; display: flex; align-items: center; justify-content: center; margin: 14px 0 10px; }
-.ring-halo { position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(from 0deg, var(--red), transparent 35%, var(--cyan), transparent 70%, var(--gold)); animation: spinCW 4.2s linear infinite; filter: blur(10px); opacity: 0.9; }
-.ring-outer { position: absolute; inset: 2px; border-radius: 50%; padding: 3px; background: conic-gradient(var(--cyan), var(--purple), var(--red), var(--gold), var(--cyan)); animation: spinCCW 5.5s linear infinite; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.ring-mid { position: absolute; inset: 12px; border-radius: 50%; padding: 3px; background: conic-gradient(var(--gold), transparent 40%, var(--lime), transparent 80%, var(--red)); animation: spinCW 2.8s linear infinite; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.ring-core { position: relative; width: 134px; height: 134px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, var(--red), var(--cyan), var(--gold)); z-index: 2; }
-.ring-core img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg); }
+    .avatar-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      border: 2px solid rgba(255, 30, 66, 0.65);
+      box-shadow: 0 0 28px var(--red-glow);
+      overflow: hidden;
+      background: #140b10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.shop-emblem {
-  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
-  background: linear-gradient(90deg, rgba(255,190,59,0.18), rgba(0,240,255,0.18));
-  border: 1px solid rgba(255, 190, 59, 0.55); font-size: 11px; font-weight: 900; color: var(--gold);
-}
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-.login-wrap { display: flex; flex-direction: column; min-height: calc(100vh - 90px); justify-content: space-between; gap: 14px; animation: reveal 0.45s ease; }
-.login-wrap.hidden { display: none; }
-.login-top { display: flex; flex-direction: column; align-items: center; }
-.dev-pill { width: 100%; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.dot-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); display: inline-block; animation: pulseDot 1.5s infinite; }
-.title-grad { font-size: 30px; font-weight: 950; letter-spacing: 2px; text-align: center; background: linear-gradient(90deg, #fff, var(--gold), var(--cyan), #ff6b88, #fff); background-size: 240% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ringHue 4s linear infinite; }
-.sub-tag { font-size: 11px; letter-spacing: 3px; color: var(--muted); margin: 4px 0 10px; text-transform: uppercase; }
-.login-perks { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
-.perk-chip { padding: 8px 6px; text-align: center; font-size: 10.5px; font-weight: 800; color: var(--cyan); }
-.key-card { width: 100%; padding: 15px 16px; margin-bottom: 12px; }
-.key-row { display: flex; gap: 8px; align-items: center; background: rgba(0,0,0,0.48); padding: 6px 6px 6px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); }
-.key-input { flex: 1; min-width: 0; background: transparent; border: 0; color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 1px; outline: none; }
+    .login-heading {
+      text-align: center;
+    }
 
-.chip-btn { background: rgba(255, 23, 68, 0.16); color: #ff8ea4; border: 1px solid rgba(255, 23, 68, 0.35); border-radius: 12px; padding: 8px 11px; font-size: 11px; font-weight: 800; cursor: pointer; }
-.chip-btn.playing { background: rgba(46, 229, 157, 0.18); color: var(--lime); border-color: var(--lime); }
+    .login-heading h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
 
-.cta-btn {
-  width: 100%; border: 0; border-radius: 14px; padding: 12px 10px;
-  font-size: 12.5px; font-weight: 950; letter-spacing: 1px; color: #fff;
-  background: linear-gradient(135deg, var(--red), var(--purple), var(--gold)); cursor: pointer;
-}
-.buy-btn {
-  width: 100%; border: 1px solid rgba(255, 190, 59, 0.65); border-radius: 14px; padding: 12px 10px;
-  font-size: 11.5px; font-weight: 950; color: var(--gold); text-decoration: none;
-  background: linear-gradient(135deg, rgba(255,190,59,0.2), rgba(0,240,255,0.16));
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-}
+    .login-heading p {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
 
-.status { min-height: 16px; font-size: 11.5px; font-weight: 700; text-align: center; margin-top: 7px; }
-.status.err { color: var(--err); }
-.status.ok { color: var(--lime); }
+    .key-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
 
-.bottom-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.tg-btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; padding: 11px 22px; font-weight: 800; font-size: 13px; border-radius: 999px; }
-.tg-btn img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+    .key-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
 
-.panel-wrap { display: none; }
-.panel-wrap.active { display: block; animation: reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
-.topbar { padding: 11px 13px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand-ring { position: relative; width: 46px; height: 46px; border-radius: 50%; padding: 2.5px; background: conic-gradient(var(--red), var(--gold), var(--cyan), var(--red)); animation: spinCW 4s linear infinite; flex-shrink: 0; }
-.brand-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg); }
+    .key-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-.spotlight { padding: 11px 13px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.spotlight-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-.spot-pill { border: 1px solid rgba(0,240,255,0.38); background: rgba(0,240,255,0.1); color: var(--cyan); border-radius: 999px; padding: 5px 10px; font-size: 10.5px; font-weight: 900; cursor: pointer; }
+    .key-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 6px 0;
+    }
 
-.music-bar { padding: 10px 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-.music-bar input[type="range"] { flex: 1; accent-color: var(--cyan); cursor: pointer; }
+    .key-input::placeholder {
+      color: #6a5f66;
+    }
 
-.bento { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-.bento-box { padding: 11px 10px; text-align: center; }
-.bento-num { font-size: 18px; font-weight: 950; color: var(--cyan); }
-.bento-lbl { font-size: 10px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+    .paste-btn {
+      background: rgba(255, 30, 66, 0.14);
+      border: 1px solid rgba(255, 30, 66, 0.4);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
 
-.timer-card { padding: 11px 14px; margin-bottom: 10px; }
-.timer-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 900; color: var(--gold); margin-bottom: 7px; }
-.progress-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-.progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--lime), var(--cyan), var(--gold), var(--red)); transition: width 1s linear; }
+    .paste-btn:active {
+      transform: scale(0.96);
+    }
 
-.filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
-.filter-chip { border: 1px solid var(--border); background: var(--card); color: var(--muted); padding: 7px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-.filter-chip.active { color: #050208; background: linear-gradient(90deg, var(--gold), var(--cyan)); border-color: transparent; }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(90deg, #ff1e42, #e11438);
+      border: none;
+      border-radius: 16px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 30, 66, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
 
-.search-box { padding: 9px 13px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-.search-box input { width: 100%; background: transparent; border: 0; color: #fff; font-size: 13px; outline: none; }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
 
-.section { display: none; }
-.section.active { display: block; animation: reveal 0.3s ease; }
-.shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.grid-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .error-msg {
+      color: #ff4d6d;
+      font-size: 12px;
+      text-align: center;
+      min-height: 16px;
+    }
 
-.preview-wrap { position: relative; aspect-ratio: 16/10; background: var(--card2); overflow: hidden; }
-.preview-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.badge-pill { position: absolute; top: 8px; left: 8px; background: rgba(5, 2, 10, 0.85); border: 1px solid var(--cyan); color: var(--cyan); font-size: 9.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; }
-.price-pill { position: absolute; bottom: 8px; right: 8px; background: rgba(5, 2, 10, 0.92); border: 1px solid var(--gold); color: var(--gold); font-size: 10.5px; font-weight: 950; padding: 3px 9px; border-radius: 999px; }
-.card-body { padding: 11px; }
-.card-title { font-size: 13px; font-weight: 900; margin-bottom: 8px; }
-.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .footer-note {
+      font-size: 11px;
+      color: #7d7279;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      text-align: center;
+    }
 
-.dock { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; z-index: 900; border-radius: 20px; }
-.dock-btn { border: 0; background: transparent; color: var(--muted); padding: 9px 4px; border-radius: 15px; font-size: 11px; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.dock-btn.active { background: linear-gradient(135deg, var(--red), var(--purple)); color: #fff; }
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
 
-.modal-backdrop {
-  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(10px);
-  display: none; align-items: center; justify-content: center; z-index: 1600; padding: 16px;
-}
-.modal-backdrop.open { display: flex; animation: reveal 0.22s ease; }
-.modal-card { width: 100%; max-width: 390px; padding: 18px; }
-.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.modal-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-</style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Dashboard */
+    #dashboard-screen {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 30px;
+    }
+
+    .logout-btn {
+      background: rgba(255, 30, 66, 0.14);
+      border: 1px solid rgba(255, 30, 66, 0.35);
+      color: #ff5c77;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      font-size: 10px;
+      background: rgba(255, 30, 66, 0.18);
+      border: 1px solid rgba(255, 30, 66, 0.4);
+      color: #ff6b81;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #fff;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--red);
+    }
+
+    .field select option {
+      background: #140d12;
+      color: #fff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Results */
+    #results-card {
+      display: none;
+    }
+
+    .sensi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sensi-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sensi-val {
+      color: #ff4d6d;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff1e42, #ff6b81);
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .extra-box {
+      background: rgba(255, 30, 66, 0.08);
+      border: 1px solid rgba(255, 30, 66, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .extra-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .extra-box strong {
+      display: block;
+      font-size: 16px;
+      color: #fff;
+      margin-top: 3px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b1218;
+      border: 1px solid var(--red);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
-
 <body>
-<canvas id="bgCanvas"></canvas>
-<div class="fx-layer" id="fxLayer"></div>
-<div id="warpOverlay">
-  <div class="warp-ring"><div class="warp-ring-inner">AMARREX</div></div>
-  <div class="warp-text">ENTERING VIP PANEL...</div>
-</div>
-<div id="toast">Ready</div>
-<audio id="bgMusic" src="amar.mp3" loop preload="auto"></audio>
-
-<div class="container">
-
-<!-- LOGIN -->
-<section class="login-wrap" id="loginScreen">
-  <div class="login-top">
-    <div class="dev-pill ring-card scan">
+  <div class="app-wrap">
+    <!-- Top Card -->
+    <div class="top-card">
       <div>
-        <div style="font-size:13.5px;font-weight:950;display:flex;align-items:center;gap:7px"><span class="dot-ok"></span>02 MODZ XP OFC</div>
-        <div style="font-size:11px;color:var(--muted)">@AmarRex10 • Auto-Login Active</div>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <span class="shop-emblem">🛍️ 11 ITEMS</span>
-        <button class="chip-btn" id="audioToggleLogin">SONG: OFF</button>
-      </div>
-    </div>
-
-    <div class="multi-ring-wrap">
-      <div class="ring-halo"></div><div class="ring-outer"></div><div class="ring-mid"></div>
-      <div class="ring-core"><img src="ic_launcher.png" alt="02 MODZ XP" onerror="this.src='holoxp.png'"></div>
-    </div>
-
-    <div class="title-grad">02 MODZ XP</div>
-    <div class="sub-tag">ONE-TIME KEY • MULTI-RING VIP</div>
-
-    <div class="login-perks">
-      <div class="perk-chip ring-card">⚡ 3x Ring Glow</div>
-      <div class="perk-chip ring-card">🎵 Non-Stop</div>
-      <div class="perk-chip ring-card">🔓 Stay Logged In</div>
-    </div>
-
-    <div class="key-card ring-card scan">
-      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:900;color:var(--cyan);margin-bottom:8px">
-        <span>ACCESS KEY (ONCE)</span>
-        <span style="color:var(--gold)">2 DAYS VALIDITY</span>
-      </div>
-      <div class="key-row">
-        <input class="key-input" id="keyInput" placeholder="AMAR-XX-XXXX" autocomplete="off">
-        <button class="chip-btn" id="pasteBtn">PASTE</button>
-      </div>
-    </div>
-
-    <button class="cta-btn" id="continueBtn">UNLOCK & PLAY SONG</button>
-    <div class="status" id="loginStatus">Tap anywhere to start AmarRex automatically</div>
-  </div>
-
-  <div class="bottom-area">
-    <a class="tg-btn ring-card" href="https://t.me/AmarRex10" target="_blank" rel="noopener">
-      <img src="unnamed.png" alt="Telegram" onerror="this.src='ic_launcher.png'">🛍️ Buy Key (@AmarRex10)
-    </a>
-    <div style="font-size:10.5px;letter-spacing:2.5px;color:var(--muted)">RING EDITION • @AMARREX10</div>
-  </div>
-</section>
-
-<!-- PANEL -->
-<section class="panel-wrap" id="panelScreen">
-  <header class="topbar ring-card scan">
-    <div class="brand">
-      <div class="brand-ring"><img src="ic_launcher.png" alt="Logo" onerror="this.src='holoxp.png'"></div>
-      <div>
-        <div style="font-weight:950;font-size:13.5px;display:flex;align-items:center;gap:6px">
-          02 MODZ XP <span class="shop-emblem" style="padding:2px 7px;font-size:9.5px">🛍️ VIP</span>
+        <div class="brand-row">
+          <div class="live-dot"></div>
+          <div class="brand-title">02 MODZ XP OFC</div>
         </div>
-        <div style="font-size:11px;color:var(--lime);font-weight:800">● SAVED SESSION • @AmarRex10</div>
+        <div class="brand-sub">Developer: @AmarRex10</div>
       </div>
+      <button id="logout-btn" class="logout-btn" style="display:none;">LOGOUT</button>
     </div>
-    <div style="display:flex;gap:5px;align-items:center">
-      <button class="chip-btn" id="audioTogglePanel">SONG</button>
-      <button class="chip-btn" id="logoutBtn" style="color:#fff;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2)">Exit</button>
-    </div>
-  </header>
 
-  <div class="spotlight ring-card">
-    <span style="font-size:11px;font-weight:900;color:var(--gold)">🔥 NEW</span>
-    <div class="spotlight-pills">
-      <button class="spot-pill" data-jump="pinkholo">Pink Holo</button>
-      <button class="spot-pill" data-jump="mohamed">Mohamed</button>
-      <button class="spot-pill" data-jump="rose">Rose</button>
-      <button class="spot-pill" data-jump="vegetta">Vegetta</button>
-    </div>
-  </div>
+    <!-- LOGIN SCREEN -->
+    <section id="login-screen">
+      <div class="avatar-box">
+        <img src="ic.launcher.png" alt="02 MODZ XP" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:28px;color:#ff1e42;&quot;>02</span>';" />
+      </div>
 
-  <div class="music-bar ring-card">
-    <span style="font-size:11px;font-weight:900;color:var(--cyan)">🎵 AmarRex</span>
-    <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.7" title="Volume">
-    <span id="volLabel" style="font-size:11px;font-weight:800;color:var(--gold)">70%</span>
-  </div>
+      <div class="login-heading">
+        <h1>02 MODZ XP</h1>
+        <p>ACCESS YOUR PANEL</p>
+      </div>
 
-  <div class="timer-card ring-card">
-    <div class="timer-top"><span>KEY VALIDITY (2 DAYS)</span><span id="keyTimer" style="color:var(--cyan)">2d 00h 00m 00s</span></div>
-    <div class="progress-track"><div class="progress-fill" id="timerBar"></div></div>
-  </div>
+      <div class="key-card">
+        <label class="key-label" for="key-input">PRODUCT KEY</label>
+        <div class="key-input-row">
+          <input id="key-input" class="key-input" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" />
+          <button id="paste-btn" class="paste-btn" type="button">PASTE</button>
+        </div>
+      </div>
 
-  <div class="bento">
-    <div class="bento-box ring-card"><div class="bento-num" id="shopTotal">11</div><div class="bento-lbl">Shop Items</div></div>
-    <div class="bento-box ring-card"><div class="bento-num" id="dlCount">0</div><div class="bento-lbl">Downloads</div></div>
-    <div class="bento-box ring-card"><div class="bento-num" style="color:var(--gold)">BIRR</div><div class="bento-lbl">VIP Store</div></div>
-  </div>
+      <div id="error-msg" class="error-msg"></div>
 
-  <div class="filter-row" id="filterRow">
-    <button class="filter-chip active" data-filter="all">✨ All</button>
-    <button class="filter-chip" data-filter="holo">💎 Hologram</button>
-    <button class="filter-chip" data-filter="bundle">🛍️ Bundles</button>
-    <button class="filter-chip" data-filter="vip">👑 VIP Glow</button>
-  </div>
+      <button id="login-btn" class="btn-primary" type="button">
+        <span id="login-spinner" class="spinner"></span>
+        <span id="login-text">CONTINUE</span>
+      </button>
 
-  <div class="search-box ring-card">
-    <span>🔍</span>
-    <input id="globalSearch" placeholder="Search Pink Holo, Mohamed, Rose, Vegetta...">
-  </div>
+      <div class="footer-note">VIP ACCESS &bull; @AMARREX10</div>
+    </section>
 
-  <div class="section active" id="shopTab">
-    <div class="shop-grid" id="shopGrid">
-      <div class="product-card ring-card" data-cat="holo vip" data-name="hologram xp" data-key="holo">
-        <div class="preview-wrap"><img src="holoxp.png" alt="Holo" onerror="this.src='ic_launcher.png'"><span class="badge-pill">VIP GLOW</span><span class="price-pill" id="price-holo">🛍️ 200 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="hologramTitle">HOLOGRAM XP</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="holo">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20HOLOGRAM%20XP%20(200%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
+    <!-- DASHBOARD SCREEN -->
+    <section id="dashboard-screen">
+      <div class="panel-card">
+        <div class="panel-title">
+          <span>FREE FIRE SENSI GENERATOR</span>
+          <span class="badge">VIP ACTIVE</span>
+        </div>
+
+        <div class="field">
+          <label for="player-name">Your Name (ስምህ)</label>
+          <input id="player-name" type="text" placeholder="e.g. AmarRex" />
+        </div>
+
+        <div class="field">
+          <label for="phone-model">Phone Model (የስልክህ ሞዴል)</label>
+          <input id="phone-model" type="text" placeholder="e.g. Samsung A54 / Redmi Note 12 / iPhone 13" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ram-size">RAM</label>
+            <select id="ram-size">
+              <option value="2">2 GB</option>
+              <option value="3">3 GB</option>
+              <option value="4" selected>4 GB</option>
+              <option value="6">6 GB</option>
+              <option value="8">8 GB</option>
+              <option value="12">12 GB+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="playstyle">Playstyle</label>
+            <select id="playstyle">
+              <option value="onetap">One Tap Headshot</option>
+              <option value="rusher">Rusher / SMG</option>
+              <option value="balanced">Balanced</option>
+              <option value="sniper">Sniper</option>
+            </select>
           </div>
         </div>
+
+        <button id="generate-btn" class="btn-primary" type="button">
+          <span id="gen-spinner" class="spinner"></span>
+          <span id="gen-text">GENERATE SENSITIVITY</span>
+        </button>
       </div>
 
-      <div class="product-card ring-card" data-cat="holo vip" data-name="pink hologram ff max" data-key="pinkholo">
-        <div class="preview-wrap"><img src="pink.png?v=3" alt="Pink Hologram" onerror="this.onerror=null;this.src='holoxp.png';"><span class="badge-pill">PINK HOLO</span><span class="price-pill" id="price-pinkholo">🛍️ 200 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="pinkholoTitle">PINK HOLOGRAM</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="pinkholo">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20PINK%20HOLOGRAM%20(200%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
+      <div id="results-card" class="panel-card">
+        <div class="panel-title">
+          <span id="result-header">SENSI SETTINGS</span>
+          <span class="badge">FF / MAX</span>
         </div>
-      </div>
 
-      <div class="product-card ring-card" data-cat="bundle" data-name="ben 10 bundle" data-key="ben10">
-        <div class="preview-wrap"><img src="BEN10.png" alt="Ben 10" onerror="this.src='holoxp.png'"><span class="badge-pill">NEON</span><span class="price-pill" id="price-ben10">🛍️ 150 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="ben10Title">BEN 10 BUNDLE</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="ben10">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20BEN%2010%20BUNDLE%20(150%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
-      </div>
+        <div id="sensi-list"></div>
 
-      <div class="product-card ring-card" data-cat="bundle vip" data-name="alien x" data-key="alienx">
-        <div class="preview-wrap"><img src="alien.png" alt="Alien X" onerror="this.src='holoxp.png'"><span class="badge-pill">COSMIC</span><span class="price-pill" id="price-alienx">🛍️ 180 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="alienxTitle">ALIEN X</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="alienx">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20ALIEN%20X%20(180%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
+        <div class="extra-grid">
+          <div class="extra-box">
+            <span>Recommended DPI</span>
+            <strong id="dpi-val">600</strong>
+          </div>
+          <div class="extra-box">
+            <span>Fire Button Size</span>
+            <strong id="btn-size-val">48%</strong>
           </div>
         </div>
-      </div>
 
-      <div class="product-card ring-card" data-cat="bundle" data-name="heatblast" data-key="heatblast">
-        <div class="preview-wrap"><img src="heatblast.png" alt="Heatblast" onerror="this.src='holoxp.png'"><span class="badge-pill">INFERNO</span><span class="price-pill" id="price-heatblast">🛍️ 150 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="heatblastTitle">HEATBLAST</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="heatblast">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20HEATBLAST%20(150%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
+        <button id="copy-btn" class="btn-secondary" type="button">COPY ALL SETTINGS</button>
       </div>
-
-      <div class="product-card ring-card" data-cat="bundle" data-name="sonic bundle" data-key="sonic">
-        <div class="preview-wrap"><img src="sonic.png" alt="Sonic" onerror="this.src='holoxp.png'"><span class="badge-pill">TURBO</span><span class="price-pill" id="price-sonic">🛍️ 160 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="sonicTitle">SONIC BUNDLE</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="sonic">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20SONIC%20BUNDLE%20(160%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card ring-card" data-cat="bundle vip" data-name="tom 1 bundle amar rex" data-key="tom1">
-        <div class="preview-wrap"><img src="man.jpg" alt="Tom 1" onerror="this.src='holoxp.png'"><span class="badge-pill">AMAR REX</span><span class="price-pill" id="price-tom1">🛍️ 200 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="tom1Title">TOM 1 BUNDLE</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="tom1">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20TOM%201%20BUNDLE%20(200%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card ring-card" data-cat="bundle vip" data-name="goat bundle zelika shiron" data-key="goat">
-        <div class="preview-wrap"><img src="goat.jpg" alt="GOAT" onerror="this.src='holoxp.png'"><span class="badge-pill">GOAT</span><span class="price-pill" id="price-goat">🛍️ 250 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="goatTitle">GOAT BUNDLE</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="goat">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20GOAT%20BUNDLE%20(250%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card ring-card" data-cat="bundle vip" data-name="mohamed bundle ray" data-key="mohamed">
-        <div class="preview-wrap"><img src="Mohamed.jpg" alt="Mohamed" onerror="this.src='holoxp.png'"><span class="badge-pill">RAY</span><span class="price-pill" id="price-mohamed">🛍️ 220 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="mohamedTitle">MOHAMED BUNDLE</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="mohamed">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20MOHAMED%20BUNDLE%20(220%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card ring-card" data-cat="bundle vip" data-name="rose bundle pantera rosa shiron" data-key="rose">
-        <div class="preview-wrap"><img src="Rose.jpg" alt="Rose" onerror="this.src='holoxp.png'"><span class="badge-pill">ROSE</span><span class="price-pill" id="price-rose">🛍️ 220 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="roseTitle">ROSE BUNDLE</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="rose">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20ROSE%20BUNDLE%20(220%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card ring-card" data-cat="bundle vip" data-name="vegetta bundle k" data-key="vegetta">
-        <div class="preview-wrap"><img src="Vegetta.jpg" alt="Vegetta" onerror="this.src='holoxp.png'"><span class="badge-pill">VEGETTA</span><span class="price-pill" id="price-vegetta">🛍️ 240 BIRR</span></div>
-        <div class="card-body">
-          <div class="card-title" id="vegettaTitle">VEGETTA BUNDLE</div>
-          <div class="card-actions">
-            <button class="cta-btn" data-get="vegetta">GET</button>
-            <a class="buy-btn" href="https://t.me/AmarRex10?text=Buy%20Key%20-%20VEGETTA%20BUNDLE%20(240%20BIRR)" target="_blank" rel="noopener">🛍️ Buy Key</a>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 
-  <div class="section" id="hologramTab"><div class="grid-1" id="holoSlot"></div></div>
-  <div class="section" id="bundleTab"><div class="grid-1" id="bundleSlot"></div></div>
+  <div id="toast" class="toast">Copied!</div>
 
-  <div class="section" id="videoTab">
-    <div class="product-card ring-card">
-      <div class="preview-wrap" style="aspect-ratio:16/9">
-        <video controls playsinline preload="metadata" poster="holoxp.png" style="width:100%;height:100%">
-          <source src="setup.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="card-body">
-        <div class="card-title">Setup Video Guide</div>
-        <p style="font-size:12px;color:var(--muted)">Follow the video step-by-step after downloading from the shop.</p>
-      </div>
-    </div>
-  </div>
-</section>
-</div>
+  <script>
+    const FALLBACK_KEYS = ["02MODZ-VIP-2026", "AMARREX-10-VIP", "02MODZ"];
 
-<!-- ITEM KEY MODAL -->
-<div class="modal-backdrop" id="itemKeyModal">
-  <div class="modal-card ring-card">
-    <div class="modal-head">
-      <strong id="modalItemTitle" style="font-size:15px">🔐 Unlock Download</strong>
-      <button class="chip-btn" id="closeItemModalBtn">Close</button>
-    </div>
-    <div class="modal-sub" id="modalItemSub">Key አስገብተህ አረጋግጥ — ከዚያ በኋላ ብቻ ዳውንሎድ ይጀምራል።</div>
-    <div class="key-row">
-      <input class="key-input" id="itemKeyInput" placeholder="AMAR-XXXX-XXXX" autocomplete="off">
-      <button class="chip-btn" id="itemPasteBtn">PASTE</button>
-    </div>
-    <div class="status" id="itemKeyStatus"></div>
-    <div class="modal-actions">
-      <button class="cta-btn" id="verifyItemKeyBtn">VERIFY & GET</button>
-      <a class="buy-btn" id="modalBuyLink" href="https://t.me/AmarRex10" target="_blank" rel="noopener">🛍️ Buy Key</a>
-    </div>
-  </div>
-</div>
+    const loginScreen = document.getElementById("login-screen");
+    const dashboardScreen = document.getElementById("dashboard-screen");
+    const logoutBtn = document.getElementById("logout-btn");
+    const keyInput = document.getElementById("key-input");
+    const pasteBtn = document.getElementById("paste-btn");
+    const loginBtn = document.getElementById("login-btn");
+    const loginSpinner = document.getElementById("login-spinner");
+    const loginText = document.getElementById("login-text");
+    const errorMsg = document.getElementById("error-msg");
 
-<nav class="dock ring-card" id="bottomDock" style="display:none">
-  <button class="dock-btn active" data-tab="shopTab">🛍️<span>Shop</span></button>
-  <button class="dock-btn" data-tab="hologramTab">💎<span>Holo</span></button>
-  <button class="dock-btn" data-tab="bundleTab">📦<span>Bundles</span></button>
-  <button class="dock-btn" data-tab="videoTab">🎬<span>Video</span></button>
-</nav>
+    const generateBtn = document.getElementById("generate-btn");
+    const genSpinner = document.getElementById("gen-spinner");
+    const genText = document.getElementById("gen-text");
+    const resultsCard = document.getElementById("results-card");
+    const resultHeader = document.getElementById("result-header");
+    const sensiList = document.getElementById("sensi-list");
+    const dpiVal = document.getElementById("dpi-val");
+    const btnSizeVal = document.getElementById("btn-size-val");
+    const copyBtn = document.getElementById("copy-btn");
+    const toast = document.getElementById("toast");
 
-<script>
-const HOLOGRAM_ID="holoxp";
-const EXPIRY_STORAGE="modz_key_expiry_2d";
-const AUTH_KEY_STORAGE="modz_saved_key";
-const DL_COUNT_STORAGE="modz_dl_count";
-const MUSIC_STATE_STORAGE="modz_song_enabled";
-const MUSIC_VOL_STORAGE="modz_song_vol";
-const TWO_DAYS_MS=2*24*60*60*1000;
+    let lastCopyText = "";
 
-localStorage.removeItem("modz_unlocked_items");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
 
-const FALLBACK_ITEMS={
-  holo:{title:"HOLOGRAM XP",file:"com.dts.freefiremax.zip",url:"",priceBirr:200,key:"02XP-HOLO-9K2M",keys:["02XP-HOLO-9K2M","02XP-01-K9M2"]},
-  pinkholo:{title:"PINK HOLOGRAM",file:"Download Pink Hologram  •  FF MAX.zip",url:"",priceBirr:200,key:"02XP-PINK-7R4L"},
-  ben10:{title:"BEN 10 BUNDLE",file:"BEN 10 FF+FFMAX.zip",url:"",priceBirr:150,key:"AMAR-BEN1-4P7R"},
-  alienx:{title:"ALIEN X",file:"ALIEN X 👽.zip",url:"",priceBirr:180,key:"AMAR-ALNX-8T3W"},
-  heatblast:{title:"HEATBLAST",file:"HEATBLAST🔥.zip",url:"",priceBirr:150,key:"AMAR-HEAT-2N6Q"},
-  sonic:{title:"SONIC BUNDLE",file:"SONIC_BUNDLE_FF_MAX.zip",url:"",priceBirr:160,key:"AMAR-SONC-5L9Z"},
-  tom1:{title:"TOM 1 BUNDLE",file:"amarrex.zip",url:"",priceBirr:200,key:"AMAR-TOM1-3V8X"},
-  goat:{title:"GOAT BUNDLE",file:"Zelika - Shiron.zip",url:"",priceBirr:250,key:"AMAR-GOAT-7C4B"},
-  mohamed:{title:"MOHAMED BUNDLE",file:"Mohamed vi - Ray.zip",url:"",priceBirr:220,key:"AMAR-MOHD-1F6K"},
-  rose:{title:"ROSE BUNDLE",file:"Pantera Rosa - Shiron.zip",url:"",priceBirr:220,key:"AMAR-ROSE-9J2D"},
-  vegetta:{title:"VEGETTA BUNDLE",file:"Vegetta - K.zip",url:"",priceBirr:240,key:"AMAR-VEGT-6S8T"}
-};
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        keyInput.value = text.trim();
+        showToast("Key pasted");
+      } catch {
+        showToast("Hold input to paste");
+      }
+    });
 
-let configData=null, timerInterval=null, toastTimer=null, autoSongArmed=true, userPausedSong=false;
-let pendingItemKey=null, pendingBtn=null;
+    async function loadValidKeys() {
+      try {
+        const res = await fetch("./keys.json", { cache: "no-store" });
+        if (!res.ok) return FALLBACK_KEYS;
+        const data = await res.json();
+        if (Array.isArray(data.keys)) {
+          return data.keys.map(k => (typeof k === "string" ? k.trim() : (k.key || "").trim())).filter(Boolean);
+        }
+        return FALLBACK_KEYS;
+      } catch {
+        return FALLBACK_KEYS;
+      }
+    }
 
-const $=id=>document.getElementById(id);
-const bgMusic=$("bgMusic");
-const savedVol=Number(localStorage.getItem(MUSIC_VOL_STORAGE) ?? 0.7);
-bgMusic.volume=Math.max(0,Math.min(1,savedVol));
-$("volSlider").value=bgMusic.volume;
-$("volLabel").textContent=Math.round(bgMusic.volume*100)+"%";
+    loginBtn.addEventListener("click", async () => {
+      const entered = keyInput.value.trim();
+      if (!entered) {
+        errorMsg.textContent = "Please enter your product key.";
+        return;
+      }
+      errorMsg.textContent = "";
+      loginSpinner.style.display = "inline-block";
+      loginText.textContent = "CHECKING...";
 
-function showToast(msg){
-  const t=$("toast"); t.textContent=msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
-}
+      const keys = await loadValidKeys();
+      setTimeout(() => {
+        loginSpinner.style.display = "none";
+        loginText.textContent = "CONTINUE";
 
-async function ensureSongPlaying(notify=false){
-  if(userPausedSong) return;
-  try{
-    if(bgMusic.paused){ await bgMusic.play(); localStorage.setItem(MUSIC_STATE_STORAGE,"1"); updateMusicUI(); if(notify) showToast("🎵 AmarRex playing!"); }
-  }catch(e){}
-}
-window.addEventListener("load",()=>{ if(localStorage.getItem(MUSIC_STATE_STORAGE)!=="0") ensureSongPlaying(false); });
-["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{ if(autoSongArmed && !userPausedSong && localStorage.getItem(MUSIC_STATE_STORAGE)!=="0"){ ensureSongPlaying(true); autoSongArmed=false; } },{passive:true}));
-bgMusic.addEventListener("pause",()=>{ if(!userPausedSong && localStorage.getItem(MUSIC_STATE_STORAGE)!=="0") setTimeout(()=>ensureSongPlaying(false),180); updateMusicUI(); });
-bgMusic.addEventListener("play",updateMusicUI);
+        if (keys.includes(entered)) {
+          loginScreen.style.display = "none";
+          dashboardScreen.style.display = "flex";
+          logoutBtn.style.display = "inline-block";
+          showToast("Access granted!");
+        } else {
+          errorMsg.textContent = "Invalid key! Contact @AmarRex10";
+        }
+      }, 650);
+    });
 
-function updateMusicUI(){
-  const playing=!bgMusic.paused;
-  ["audioToggleLogin","audioTogglePanel"].forEach(id=>{ $(id).textContent=playing?"SONG: ON":"SONG: OFF"; $(id).classList.toggle("playing",playing); });
-}
-async function toggleMusic(){
-  if(bgMusic.paused){ userPausedSong=false; localStorage.setItem(MUSIC_STATE_STORAGE,"1"); await ensureSongPlaying(true); }
-  else{ userPausedSong=true; localStorage.setItem(MUSIC_STATE_STORAGE,"0"); bgMusic.pause(); showToast("AmarRex paused"); }
-  updateMusicUI();
-}
-$("audioToggleLogin").onclick=toggleMusic;
-$("audioTogglePanel").onclick=toggleMusic;
-$("volSlider").oninput=e=>{ bgMusic.volume=Number(e.target.value); localStorage.setItem(MUSIC_VOL_STORAGE,String(bgMusic.volume)); $("volLabel").textContent=Math.round(bgMusic.volume*100)+"%"; };
+    logoutBtn.addEventListener("click", () => {
+      dashboardScreen.style.display = "none";
+      logoutBtn.style.display = "none";
+      loginScreen.style.display = "flex";
+      resultsCard.style.display = "none";
+      keyInput.value = "";
+    });
 
-(function(){
-  const c=$("bgCanvas"), ctx=c.getContext("2d"); let w,h,pts=[];
-  const resize=()=>{w=c.width=innerWidth;h=c.height=innerHeight;}; addEventListener("resize",resize); resize();
-  const cols=["rgba(255,23,68,0.55)","rgba(0,240,255,0.55)","rgba(255,190,59,0.55)"];
-  for(let i=0;i<32;i++) pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.7,vy:Math.random()*0.5+0.2,col:cols[i%3]});
-  (function loop(){ ctx.clearRect(0,0,w,h); pts.forEach(p=>{p.y-=p.vy;if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.col;ctx.fill();}); requestAnimationFrame(loop); })();
-})();
+    function hashString(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = (h * 31 + str.charCodeAt(i)) % 10000;
+      }
+      return h;
+    }
 
-document.addEventListener("pointerdown",e=>{
-  const cols=["#ff1744","#ffbe3b","#00f0ff","#2ee59d"];
-  for(let i=0;i<10;i++){
-    const s=document.createElement("span"); s.className="spark";
-    const a=Math.PI*2*i/10, d=26+Math.random()*46;
-    s.style.left=e.clientX+"px"; s.style.top=e.clientY+"px"; s.style.background=cols[i%4];
-    s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d+"px");
-    $("fxLayer").appendChild(s); setTimeout(()=>s.remove(),650);
-  }
-});
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, Math.round(val)));
+    }
 
-function switchTab(tabId){
-  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tabId));
-  document.querySelectorAll(".dock-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tabId));
-}
-document.querySelectorAll(".dock-btn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
-document.querySelectorAll("[data-jump]").forEach(btn=>btn.onclick=()=>{ switchTab("shopTab"); document.querySelector(`#shopGrid [data-key="${btn.dataset.jump}"]`)?.scrollIntoView({behavior:"smooth",block:"center"}); });
+    generateBtn.addEventListener("click", () => {
+      const name = document.getElementById("player-name").value.trim() || "Player";
+      const model = document.getElementById("phone-model").value.trim();
+      const ram = parseInt(document.getElementById("ram-size").value, 10);
+      const style = document.getElementById("playstyle").value;
 
-function populateMirrorTabs(){
-  const cards=[...document.querySelectorAll("#shopGrid .product-card")];
-  $("holoSlot").innerHTML=""; $("bundleSlot").innerHTML="";
-  cards.forEach(c=>{ const clone=c.cloneNode(true); if(c.dataset.cat.includes("holo")) $("holoSlot").appendChild(clone); else $("bundleSlot").appendChild(clone); });
-}
+      if (!model) {
+        showToast("Enter your phone model!");
+        return;
+      }
 
-let activeFilter="all";
-function applyFilters(){
-  const q=$("globalSearch").value.toLowerCase().trim(); let visible=0;
-  document.querySelectorAll("#shopGrid .product-card").forEach(card=>{
-    const cats=(card.dataset.cat||"").split(" ");
-    const name=(card.dataset.name||"")+" "+(card.querySelector(".card-title")?.textContent.toLowerCase()||"");
-    const ok=(activeFilter==="all"||cats.includes(activeFilter)) && name.includes(q);
-    card.style.display=ok?"":"none"; if(ok) visible++;
-  });
-  $("shopTotal").textContent=visible;
-}
-document.querySelectorAll(".filter-chip").forEach(ch=>ch.onclick=()=>{ activeFilter=ch.dataset.filter; document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x===ch)); applyFilters(); });
-$("globalSearch").oninput=applyFilters;
+      genSpinner.style.display = "inline-block";
+      genText.textContent = "GENERATING...";
 
-function updateDlCounter(){ $("dlCount").textContent=localStorage.getItem(DL_COUNT_STORAGE)||"0"; }
-updateDlCounter();
+      setTimeout(() => {
+        const seed = hashString(model.toLowerCase());
+        const offset = (seed % 11) - 5;
+        const ramBoost = ram <= 4 ? 10 : ram <= 6 ? 4 : -2;
 
-function formatCountdown(ms){ const t=Math.max(0,Math.floor(ms/1000)); return `${Math.floor(t/86400)}d ${String(Math.floor(t%86400/3600)).padStart(2,"0")}h ${String(Math.floor(t%3600/60)).padStart(2,"0")}m ${String(t%60).padStart(2,"0")}s`; }
-function startExpiryTimer(){
-  clearInterval(timerInterval);
-  const tick=()=>{ const rem=Number(localStorage.getItem(EXPIRY_STORAGE)||0)-Date.now(); if(rem<=0){clearInterval(timerInterval);showLogin("Key expired.");return;} $("keyTimer").textContent=formatCountdown(rem); $("timerBar").style.width=Math.max(0,Math.min(100,(rem/TWO_DAYS_MS)*100))+"%"; };
-  tick(); timerInterval=setInterval(tick,1000);
-}
+        let general = 186 + offset + ramBoost;
+        let redDot = 165 + offset + (ram <= 4 ? 6 : 0);
+        let scope2x = 152 + offset;
+        let scope4x = 138 + offset;
+        let sniper = 95 + (seed % 20);
+        let freeLook = 125 + (seed % 25);
+        let dpi = ram <= 4 ? 680 + (seed % 80) : 520 + (seed % 100);
+        let fireBtn = 46 + (seed % 9);
 
-function getItemConfig(itemKey){
-  if(itemKey==="holo") return {...FALLBACK_ITEMS.holo,...(configData?.hologram||{})};
-  if(itemKey==="pinkholo") return {...FALLBACK_ITEMS.pinkholo,...(configData?.holograms?.pinkholo||{})};
-  return {...FALLBACK_ITEMS[itemKey],...(configData?.bundles?.[itemKey]||{})};
-}
+        if (style === "onetap") { general += 8; redDot += 12; fireBtn = 45 + (seed % 6); }
+        if (style === "rusher") { general += 10; scope2x += 10; dpi += 60; }
+        if (style === "sniper") { sniper += 35; scope4x += 15; }
 
-function getAllowedLoginKeys(cfg){
-  const set=new Set((cfg.hologram.keys||[]).map(k=>String(k).trim().toUpperCase()));
-  if(cfg.hologram.key) set.add(String(cfg.hologram.key).trim().toUpperCase());
-  Object.values(cfg.holograms||{}).forEach(h=>{ if(h?.key) set.add(String(h.key).trim().toUpperCase()); (h?.keys||[]).forEach(k=>set.add(String(k).trim().toUpperCase())); });
-  Object.values(cfg.bundles||{}).forEach(b=>{ if(b?.key) set.add(String(b.key).trim().toUpperCase()); });
-  return set;
-}
+        const stats = [
+          ["General", clamp(general, 150, 200)],
+          ["Red Dot", clamp(redDot, 130, 200)],
+          ["2x Scope", clamp(scope2x, 110, 200)],
+          ["4x Scope", clamp(scope4x, 100, 200)],
+          ["Sniper Scope", clamp(sniper, 60, 200)],
+          ["Free Look", clamp(freeLook, 80, 200)]
+        ];
 
-async function loadConfig(){
-  const res=await fetch("keys.json",{cache:"no-store"});
-  if(!res.ok) throw new Error("keys.json missing");
-  const data=await res.json();
-  const holo=data?.holograms?.[HOLOGRAM_ID];
-  if(!holo||!data?.bundles) throw new Error("Invalid keys.json");
-  configData={hologram:holo,holograms:data.holograms,bundles:data.bundles};
-  $("hologramTitle").textContent=holo.title||"HOLOGRAM XP";
-  if(holo.priceBirr) $("price-holo").textContent=`🛍️ ${holo.priceBirr} BIRR`;
-  const pink=getItemConfig("pinkholo");
-  if($("pinkholoTitle") && pink.title) $("pinkholoTitle").textContent=pink.title;
-  if($("price-pinkholo") && pink.priceBirr) $("price-pinkholo").textContent=`🛍️ ${pink.priceBirr} BIRR`;
-  Object.keys(FALLBACK_ITEMS).filter(k=>k!=="holo" && k!=="pinkholo").forEach(k=>{
-    const item=getItemConfig(k);
-    const titleEl=$(k+"Title"); if(titleEl && item.title) titleEl.textContent=item.title;
-    const priceEl=$("price-"+k); if(priceEl && item.priceBirr) priceEl.textContent=`🛍️ ${item.priceBirr} BIRR`;
-  });
-  populateMirrorTabs();
-  return configData;
-}
+        resultHeader.textContent = `${name} — ${model}`;
+        sensiList.innerHTML = stats.map(([label, value]) => `
+          <div class="sensi-item">
+            <div class="sensi-head">
+              <span>${label}</span>
+              <span class="sensi-val">${value}</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width:${(value / 200) * 100}%"></div>
+            </div>
+          </div>
+        `).join("");
 
-function showPanel(withWarp=true){
-  const revealPanel=()=>{ $("loginScreen").classList.add("hidden"); $("panelScreen").classList.add("active"); $("bottomDock").style.display="grid"; ensureSongPlaying(false); startExpiryTimer(); };
-  if(!withWarp){ revealPanel(); return; }
-  $("warpOverlay").classList.add("active"); ensureSongPlaying(false);
-  setTimeout(()=>{ revealPanel(); setTimeout(()=>$("warpOverlay").classList.remove("active"),260); },620);
-}
-function showLogin(msg=""){
-  clearInterval(timerInterval); localStorage.removeItem(EXPIRY_STORAGE); localStorage.removeItem(AUTH_KEY_STORAGE);
-  $("panelScreen").classList.remove("active"); $("bottomDock").style.display="none"; $("loginScreen").classList.remove("hidden");
-  $("loginStatus").textContent=msg; $("loginStatus").className=msg?"status err":"status";
-}
+        dpiVal.textContent = dpi;
+        btnSizeVal.textContent = `${fireBtn}%`;
 
-(async function initSession(){
-  const savedExpiry=Number(localStorage.getItem(EXPIRY_STORAGE)||0);
-  const savedKey=localStorage.getItem(AUTH_KEY_STORAGE)||"";
-  if(savedExpiry>Date.now() && savedKey){
-    try{ const cfg=await loadConfig(); if(getAllowedLoginKeys(cfg).has(savedKey)){ showPanel(false); return; } }catch(e){ showPanel(false); return; }
-  }
-  populateMirrorTabs();
-})();
+        lastCopyText = `02 MODZ XP OFC - FF Sensi\nPlayer: ${name}\nDevice: ${model} (${ram}GB)\n` +
+          stats.map(([l, v]) => `${l}: ${v}`).join("\n") +
+          `\nDPI: ${dpi}\nFire Button: ${fireBtn}%`;
 
-$("pasteBtn").onclick=async()=>{ try{const t=await navigator.clipboard.readText();if(t){$("keyInput").value=t.trim().toUpperCase();showToast("Key pasted");}}catch(e){$("keyInput").focus();} };
+        resultsCard.style.display = "flex";
+        genSpinner.style.display = "none";
+        genText.textContent = "GENERATE SENSITIVITY";
+      }, 600);
+    });
 
-async function login(){
-  userPausedSong=false; await ensureSongPlaying(true);
-  const entered=$("keyInput").value.trim().toUpperCase();
-  if(!entered){$("loginStatus").textContent="Enter key.";$("loginStatus").className="status err";return;}
-  $("loginStatus").textContent="Verifying..."; $("loginStatus").className="status";
-  try{
-    const cfg=await loadConfig();
-    if(getAllowedLoginKeys(cfg).has(entered)){
-      localStorage.setItem(EXPIRY_STORAGE,String(Date.now()+TWO_DAYS_MS));
-      localStorage.setItem(AUTH_KEY_STORAGE,entered);
-      $("loginStatus").textContent="Access granted (saved for 2 days)."; $("loginStatus").className="status ok";
-      showToast("Welcome to 02 MODZ XP Shop!"); setTimeout(()=>showPanel(true),200);
-    }else{$("loginStatus").textContent="Invalid key.";$("loginStatus").className="status err";}
-  }catch(e){$("loginStatus").textContent="Unable to load keys.json.";$("loginStatus").className="status err";}
-}
-$("continueBtn").onclick=login;
-$("keyInput").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
-$("logoutBtn").onclick=()=>showLogin("Logged out.");
-
-function openItemKeyModal(itemKey,btn){
-  pendingItemKey=itemKey;
-  pendingBtn=btn;
-  const item=getItemConfig(itemKey);
-  $("modalItemTitle").textContent="🔐 "+(item.title||itemKey.toUpperCase());
-  $("modalItemSub").textContent=`Key አስገብተህ አረጋግጥ (${item.priceBirr||""} BIRR) — ከዚያ በኋላ ብቻ ዳውንሎድ ይጀምራል።`;
-  $("itemKeyInput").value="";
-  $("itemKeyStatus").textContent="";
-  $("itemKeyStatus").className="status";
-  $("modalBuyLink").href=`https://t.me/AmarRex10?text=${encodeURIComponent("Buy Key - "+item.title+" ("+(item.priceBirr||"")+" BIRR)")}`;
-  $("itemKeyModal").classList.add("open");
-  setTimeout(()=>$("itemKeyInput").focus(),70);
-}
-$("closeItemModalBtn").onclick=()=>$("itemKeyModal").classList.remove("open");
-$("itemPasteBtn").onclick=async()=>{ try{const t=await navigator.clipboard.readText();if(t){$("itemKeyInput").value=t.trim().toUpperCase();showToast("Key pasted");}}catch(e){$("itemKeyInput").focus();} };
-
-async function verifyAndDownload(item,buttonEl){
-  if(!item?.file){showToast("Missing file in keys.json.");return;}
-  const targetUrl=item.url?.trim()||encodeURI(item.file);
-  if(buttonEl) buttonEl.disabled=true;
-  try{
-    const res=await fetch(targetUrl,{cache:"no-store"});
-    const type=(res.headers.get("content-type")||"").toLowerCase();
-    if(!res.ok||type.includes("text/html"))throw new Error("Missing");
-    const blob=await res.blob(); if(!blob.size)throw new Error("Empty");
-    const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=item.file;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
-    localStorage.setItem(DL_COUNT_STORAGE,String(Number(localStorage.getItem(DL_COUNT_STORAGE)||0)+1)); updateDlCounter();
-    showToast("Downloaded: "+item.file);
-  }catch(e){ showToast(item.file+" not found on host."); }finally{if(buttonEl) buttonEl.disabled=false;}
-}
-
-document.addEventListener("click",function(e){
-  const btn=e.target.closest("[data-get]");
-  if(!btn) return;
-  e.preventDefault();
-  e.stopPropagation();
-  e.stopImmediatePropagation();
-  const itemKey=btn.dataset.get || btn.closest(".product-card")?.dataset?.key || "holo";
-  openItemKeyModal(itemKey,btn);
-},true);
-
-$("verifyItemKeyBtn").onclick=async()=>{
-  if(!pendingItemKey) return;
-  const entered=$("itemKeyInput").value.trim().toUpperCase();
-  if(!entered){$("itemKeyStatus").textContent="እባክህ Key አስገባ።";$("itemKeyStatus").className="status err";return;}
-  if(!configData){ try{await loadConfig();}catch(e){} }
-  const item=getItemConfig(pendingItemKey);
-  const validKeys=new Set((item.keys||[]).map(k=>String(k).trim().toUpperCase()));
-  if(item.key) validKeys.add(String(item.key).trim().toUpperCase());
-  if(!validKeys.has(entered)){
-    $("itemKeyStatus").textContent="የተሳሳተ Key ነው! ከ @AmarRex10 ግዛ።";
-    $("itemKeyStatus").className="status err";
-    return;
-  }
-  $("itemKeyStatus").textContent="ትክክል ነው! ዳውንሎድ እየጀመረ ነው...";
-  $("itemKeyStatus").className="status ok";
-  const btnToUse=pendingBtn;
-  setTimeout(()=>{$("itemKeyModal").classList.remove("open"); verifyAndDownload(item,btnToUse);},220);
-};
-$("itemKeyInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("verifyItemKeyBtn").click();});
-</script>
+    copyBtn.addEventListener("click", async () => {
+      if (!lastCopyText) return;
+      try {
+        await navigator.clipboard.writeText(lastCopyText);
+        showToast("Settings copied!");
+      } catch {
+        showToast("Copy failed");
+      }
+    });
+  </script>
 </body>
 </html>
