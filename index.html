@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>02 MODZ XP OFC — FF Sensi Panel</title>
+  <title>02 MODZ XP OFC — VIP Sensi Panel</title>
   <style>
     :root {
-      --bg: #080507;
-      --card: rgba(18, 12, 16, 0.92);
-      --border: rgba(255, 36, 66, 0.22);
-      --red: #ff1e42;
-      --red-dark: #c8102e;
-      --red-glow: rgba(255, 30, 66, 0.35);
+      --bg: #050204;
+      --card: rgba(16, 6, 10, 0.72);
+      --border: rgba(255, 24, 58, 0.38);
+      --red: #ff1744;
+      --red-bright: #ff4569;
+      --red-glow: rgba(255, 23, 68, 0.45);
       --text: #ffffff;
-      --muted: #9a8f96;
+      --muted: #b0a3a8;
     }
 
     * {
@@ -26,37 +26,60 @@
 
     body {
       min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(255, 20, 60, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(255, 20, 60, 0.12), transparent 45%),
-        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 18px 18px;
+      background: var(--bg);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 16px;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
+
+    /* Fullscreen Background Video */
+    .bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      filter: brightness(0.45) contrast(1.12) saturate(1.2);
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 23, 68, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 50, 0.25), transparent 50%),
+        linear-gradient(180deg, rgba(8, 2, 5, 0.72) 0%, rgba(5, 1, 3, 0.88) 100%);
+      backdrop-filter: blur(2px);
     }
 
     .app-wrap {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       display: flex;
       flex-direction: column;
       gap: 18px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Top Header Card */
+    /* 3D Top Bar */
     .top-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 23, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transform: translateZ(10px);
     }
 
     .brand-row {
@@ -70,52 +93,86 @@
       height: 9px;
       border-radius: 50%;
       background: var(--red);
-      box-shadow: 0 0 10px var(--red);
-      animation: pulse 1.6s infinite;
+      box-shadow: 0 0 12px var(--red);
+      animation: pulse 1.5s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
     .brand-title {
       font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-shadow: 0 0 12px rgba(255, 23, 68, 0.5);
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
+      letter-spacing: 0.4px;
     }
 
-    /* Login Section */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 23, 68, 0.16);
+      border: 1px solid rgba(255, 23, 68, 0.45);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Login Screen */
     #login-screen {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: calc(100vh - 110px);
+      min-height: calc(100vh - 115px);
       width: 100%;
       gap: 18px;
+      transform-style: preserve-3d;
     }
 
-    .avatar-box {
-      width: 112px;
-      height: 112px;
-      border-radius: 24px;
-      border: 2px solid rgba(255, 30, 66, 0.65);
-      box-shadow: 0 0 28px var(--red-glow);
+    .avatar-3d {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      border: 2px solid var(--red);
+      box-shadow:
+        0 0 32px var(--red-glow),
+        0 18px 40px rgba(0, 0, 0, 0.75),
+        inset 0 0 18px rgba(255, 23, 68, 0.3);
       overflow: hidden;
-      background: #140b10;
+      background: #14060a;
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: float3d 4s ease-in-out infinite;
     }
 
-    .avatar-box img {
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-4deg); }
+      50% { transform: translateY(-8px) rotateX(-4deg) rotateY(4deg); }
+    }
+
+    .avatar-3d img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -126,33 +183,48 @@
     }
 
     .login-heading h1 {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 4px 18px rgba(255, 23, 68, 0.65);
     }
 
     .login-heading p {
       font-size: 11px;
       color: var(--muted);
-      letter-spacing: 3px;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
       margin-top: 6px;
     }
 
-    .key-card {
+    /* 3D Glass Card */
+    .card-3d {
       width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(255, 23, 68, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-3d:hover {
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.8),
+        0 0 32px rgba(255, 23, 68, 0.26),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16);
     }
 
     .key-label {
       font-size: 11px;
-      font-weight: 700;
-      color: var(--red);
-      letter-spacing: 1.5px;
+      font-weight: 800;
+      color: var(--red-bright);
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       margin-bottom: 10px;
       display: block;
@@ -170,71 +242,77 @@
       border: none;
       outline: none;
       color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 1px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
       padding: 6px 0;
     }
 
     .key-input::placeholder {
-      color: #6a5f66;
+      color: #826f76;
     }
 
     .paste-btn {
-      background: rgba(255, 30, 66, 0.14);
-      border: 1px solid rgba(255, 30, 66, 0.4);
+      background: rgba(255, 23, 68, 0.2);
+      border: 1px solid rgba(255, 23, 68, 0.5);
       color: #fff;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 8px 12px;
-      border-radius: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 9px 13px;
+      border-radius: 12px;
       cursor: pointer;
     }
 
     .paste-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .btn-primary {
       width: 100%;
-      background: linear-gradient(90deg, #ff1e42, #e11438);
-      border: none;
+      background: linear-gradient(135deg, #ff1744 0%, #c6002f 100%);
+      border: 1px solid rgba(255, 110, 140, 0.45);
       border-radius: 16px;
       color: #fff;
       font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
       padding: 15px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 30, 66, 0.35);
+      box-shadow:
+        0 6px 0 #7a001c,
+        0 14px 30px rgba(255, 23, 68, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
     .btn-primary:active {
-      transform: scale(0.98);
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #7a001c,
+        0 6px 16px rgba(255, 23, 68, 0.35);
     }
 
     .error-msg {
-      color: #ff4d6d;
+      color: #ff5c77;
       font-size: 12px;
+      font-weight: 700;
       text-align: center;
       min-height: 16px;
     }
 
     .footer-note {
       font-size: 11px;
-      color: #7d7279;
-      letter-spacing: 2px;
+      color: #a19197;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      margin-top: 6px;
+      margin-top: 4px;
       text-align: center;
     }
 
-    /* Spinner */
     .spinner {
       width: 16px;
       height: 16px;
@@ -249,53 +327,51 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Dashboard */
+    /* 3D Dashboard */
     #dashboard-screen {
       display: none;
       width: 100%;
       flex-direction: column;
-      gap: 14px;
-      padding-bottom: 30px;
+      gap: 16px;
+      padding-bottom: 34px;
+      animation: enter3d 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .logout-btn {
-      background: rgba(255, 30, 66, 0.14);
-      border: 1px solid rgba(255, 30, 66, 0.35);
-      color: #ff5c77;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .panel-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    @keyframes enter3d {
+      from {
+        opacity: 0;
+        transform: translateY(24px) rotateX(-12deg) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
     }
 
     .panel-title {
       font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 14px;
     }
 
     .badge {
       font-size: 10px;
-      background: rgba(255, 30, 66, 0.18);
-      border: 1px solid rgba(255, 30, 66, 0.4);
-      color: #ff6b81;
-      padding: 3px 8px;
+      font-weight: 800;
+      background: rgba(255, 23, 68, 0.22);
+      border: 1px solid rgba(255, 23, 68, 0.55);
+      color: #ff7a93;
+      padding: 4px 10px;
       border-radius: 99px;
+      box-shadow: 0 0 12px rgba(255, 23, 68, 0.3);
+    }
+
+    .field {
+      margin-bottom: 12px;
     }
 
     .field label {
@@ -303,28 +379,33 @@
       font-size: 11px;
       color: var(--muted);
       margin-bottom: 6px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
     }
 
     .field input,
     .field select {
       width: 100%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 23, 68, 0.32);
+      border-radius: 13px;
       color: #fff;
-      padding: 11px 12px;
+      padding: 12px 13px;
       font-size: 14px;
+      font-weight: 600;
       outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
     }
 
     .field input:focus,
     .field select:focus {
       border-color: var(--red);
+      box-shadow: 0 0 14px rgba(255, 23, 68, 0.35), inset 0 2px 8px rgba(0, 0, 0, 0.6);
     }
 
     .field select option {
-      background: #140d12;
+      background: #14060a;
       color: #fff;
     }
 
@@ -334,82 +415,93 @@
       gap: 10px;
     }
 
-    /* Results */
+    /* 3D Results */
     #results-card {
       display: none;
+      animation: enter3d 0.45s ease;
     }
 
     .sensi-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
+      gap: 5px;
+      margin-bottom: 12px;
     }
 
     .sensi-head {
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
 
     .sensi-val {
-      color: #ff4d6d;
+      color: #ff4569;
+      text-shadow: 0 0 10px rgba(255, 23, 68, 0.6);
     }
 
     .bar-bg {
       width: 100%;
-      height: 7px;
+      height: 8px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 99px;
       overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
     }
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #ff1e42, #ff6b81);
+      background: linear-gradient(90deg, #ff1744, #ff6e89);
       border-radius: 99px;
       width: 0%;
-      transition: width 0.5s ease;
+      box-shadow: 0 0 12px rgba(255, 23, 68, 0.7);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .extra-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 6px;
+      margin: 10px 0 14px;
     }
 
     .extra-box {
-      background: rgba(255, 30, 66, 0.08);
-      border: 1px solid rgba(255, 30, 66, 0.25);
-      border-radius: 12px;
-      padding: 10px;
+      background: rgba(255, 23, 68, 0.12);
+      border: 1px solid rgba(255, 23, 68, 0.38);
+      border-radius: 14px;
+      padding: 12px;
       text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .extra-box span {
       display: block;
       font-size: 11px;
       color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
     }
 
     .extra-box strong {
       display: block;
-      font-size: 16px;
+      font-size: 18px;
+      font-weight: 900;
       color: #fff;
-      margin-top: 3px;
+      margin-top: 4px;
+      text-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
     }
 
     .btn-secondary {
       width: 100%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 23, 68, 0.4);
       color: #fff;
       font-size: 13px;
-      font-weight: 700;
-      padding: 12px;
-      border-radius: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 13px;
+      border-radius: 14px;
       cursor: pointer;
     }
 
@@ -418,13 +510,14 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1b1218;
+      background: rgba(20, 6, 11, 0.95);
       border: 1px solid var(--red);
       color: #fff;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 99px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(255, 23, 68, 0.4);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -437,8 +530,14 @@
   </style>
 </head>
 <body>
+  <!-- Background Video with Sound -->
+  <video id="bg-video" class="bg-video" autoplay loop muted playsinline>
+    <source src="amarrex.mp4" type="video/mp4" />
+  </video>
+  <div class="bg-overlay"></div>
+
   <div class="app-wrap">
-    <!-- Top Card -->
+    <!-- Top Header -->
     <div class="top-card">
       <div>
         <div class="brand-row">
@@ -447,13 +546,16 @@
         </div>
         <div class="brand-sub">Developer: @AmarRex10</div>
       </div>
-      <button id="logout-btn" class="logout-btn" style="display:none;">LOGOUT</button>
+      <div class="top-actions">
+        <button id="sound-btn" class="icon-btn" type="button">MUTED</button>
+        <button id="logout-btn" class="icon-btn" type="button" style="display:none;">LOGOUT</button>
+      </div>
     </div>
 
     <!-- LOGIN SCREEN -->
     <section id="login-screen">
-      <div class="avatar-box">
-        <img src="ic.launcher.png" alt="02 MODZ XP" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:28px;color:#ff1e42;&quot;>02</span>';" />
+      <div class="avatar-3d">
+        <img src="shadow.png" alt="02 MODZ XP" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:32px;color:#ff1744;&quot;>02</span>';" />
       </div>
 
       <div class="login-heading">
@@ -461,10 +563,10 @@
         <p>ACCESS YOUR PANEL</p>
       </div>
 
-      <div class="key-card">
+      <div class="card-3d">
         <label class="key-label" for="key-input">PRODUCT KEY</label>
         <div class="key-input-row">
-          <input id="key-input" class="key-input" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" />
+          <input id="key-input" class="key-input" type="text" placeholder="XXX-XXX" autocomplete="off" />
           <button id="paste-btn" class="paste-btn" type="button">PASTE</button>
         </div>
       </div>
@@ -481,20 +583,20 @@
 
     <!-- DASHBOARD SCREEN -->
     <section id="dashboard-screen">
-      <div class="panel-card">
+      <div class="card-3d">
         <div class="panel-title">
           <span>FREE FIRE SENSI GENERATOR</span>
-          <span class="badge">VIP ACTIVE</span>
+          <span class="badge">VIP 3D</span>
         </div>
 
         <div class="field">
-          <label for="player-name">Your Name (ስምህ)</label>
-          <input id="player-name" type="text" placeholder="e.g. AmarRex" />
+          <label for="player-name">Name</label>
+          <input id="player-name" type="text" placeholder="Amar" />
         </div>
 
         <div class="field">
-          <label for="phone-model">Phone Model (የስልክህ ሞዴል)</label>
-          <input id="phone-model" type="text" placeholder="e.g. Samsung A54 / Redmi Note 12 / iPhone 13" />
+          <label for="phone-model">Phone Model</label>
+          <input id="phone-model" type="text" placeholder="Samsung A54 / Redmi Note 12 / iPhone 13" />
         </div>
 
         <div class="row-2">
@@ -526,7 +628,7 @@
         </button>
       </div>
 
-      <div id="results-card" class="panel-card">
+      <div id="results-card" class="card-3d">
         <div class="panel-title">
           <span id="result-header">SENSI SETTINGS</span>
           <span class="badge">FF / MAX</span>
@@ -555,6 +657,8 @@
   <script>
     const FALLBACK_KEYS = ["02MODZ-VIP-2026", "AMARREX-10-VIP", "02MODZ"];
 
+    const bgVideo = document.getElementById("bg-video");
+    const soundBtn = document.getElementById("sound-btn");
     const loginScreen = document.getElementById("login-screen");
     const dashboardScreen = document.getElementById("dashboard-screen");
     const logoutBtn = document.getElementById("logout-btn");
@@ -584,6 +688,22 @@
       setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
+    function enableVideoSound() {
+      bgVideo.muted = false;
+      bgVideo.volume = 0.85;
+      bgVideo.play().catch(() => {});
+      soundBtn.textContent = "SOUND ON";
+    }
+
+    soundBtn.addEventListener("click", () => {
+      if (bgVideo.muted) {
+        enableVideoSound();
+      } else {
+        bgVideo.muted = true;
+        soundBtn.textContent = "MUTED";
+      }
+    });
+
     pasteBtn.addEventListener("click", async () => {
       try {
         const text = await navigator.clipboard.readText();
@@ -600,7 +720,9 @@
         if (!res.ok) return FALLBACK_KEYS;
         const data = await res.json();
         if (Array.isArray(data.keys)) {
-          return data.keys.map(k => (typeof k === "string" ? k.trim() : (k.key || "").trim())).filter(Boolean);
+          return data.keys
+            .map(k => (typeof k === "string" ? k.trim() : (k.key || "").trim()))
+            .filter(Boolean);
         }
         return FALLBACK_KEYS;
       } catch {
@@ -609,6 +731,7 @@
     }
 
     loginBtn.addEventListener("click", async () => {
+      enableVideoSound();
       const entered = keyInput.value.trim();
       if (!entered) {
         errorMsg.textContent = "Please enter your product key.";
@@ -627,7 +750,7 @@
           loginScreen.style.display = "none";
           dashboardScreen.style.display = "flex";
           logoutBtn.style.display = "inline-block";
-          showToast("Access granted!");
+          showToast("Access Granted");
         } else {
           errorMsg.textContent = "Invalid key! Contact @AmarRex10";
         }
@@ -655,13 +778,13 @@
     }
 
     generateBtn.addEventListener("click", () => {
-      const name = document.getElementById("player-name").value.trim() || "Player";
+      const name = document.getElementById("player-name").value.trim() || "Amar";
       const model = document.getElementById("phone-model").value.trim();
       const ram = parseInt(document.getElementById("ram-size").value, 10);
       const style = document.getElementById("playstyle").value;
 
       if (!model) {
-        showToast("Enter your phone model!");
+        showToast("Enter your phone model");
         return;
       }
 
@@ -711,11 +834,11 @@
         dpiVal.textContent = dpi;
         btnSizeVal.textContent = `${fireBtn}%`;
 
-        lastCopyText = `02 MODZ XP OFC - FF Sensi\nPlayer: ${name}\nDevice: ${model} (${ram}GB)\n` +
+        lastCopyText = `02 MODZ XP OFC - FF Sensi\nName: ${name}\nDevice: ${model} (${ram}GB)\n` +
           stats.map(([l, v]) => `${l}: ${v}`).join("\n") +
           `\nDPI: ${dpi}\nFire Button: ${fireBtn}%`;
 
-        resultsCard.style.display = "flex";
+        resultsCard.style.display = "block";
         genSpinner.style.display = "none";
         genText.textContent = "GENERATE SENSITIVITY";
       }, 600);
@@ -725,7 +848,7 @@
       if (!lastCopyText) return;
       try {
         await navigator.clipboard.writeText(lastCopyText);
-        showToast("Settings copied!");
+        showToast("Settings copied");
       } catch {
         showToast("Copy failed");
       }
