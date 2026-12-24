@@ -10,7 +10,7 @@
       --red-2: #ff4d6d;
       --red-glow: rgba(255, 23, 68, 0.55);
       --glass: rgba(10, 4, 8, 0.52);
-      --glass-strong: rgba(12, 4, 8, 0.7);
+      --glass-strong: rgba(12, 4, 8, 0.72);
       --border: rgba(255, 42, 75, 0.42);
       --text: #ffffff;
       --muted: #cbbdc2;
@@ -32,7 +32,6 @@
       perspective: 1400px;
     }
 
-    /* CRYSTAL CLEAR BACKGROUND VIDEO */
     .bg-video {
       position: fixed;
       inset: 0;
@@ -66,7 +65,6 @@
       z-index: 2;
     }
 
-    /* TOP FLOATING BAR */
     .top-bar {
       display: flex;
       align-items: center;
@@ -80,11 +78,7 @@
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 23, 68, 0.22);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; }
 
     .pulse-dot {
       width: 10px;
@@ -100,23 +94,9 @@
       50% { transform: scale(0.7); opacity: 0.45; }
     }
 
-    .brand-name {
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.9px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
-    .brand-dev {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-    }
-
-    .bar-btns {
-      display: flex;
-      gap: 6px;
-    }
+    .brand-name { font-size: 13px; font-weight: 900; letter-spacing: 0.9px; }
+    .brand-dev { font-size: 10px; color: var(--muted); letter-spacing: 0.5px; }
+    .bar-btns { display: flex; gap: 6px; }
 
     .chip-btn {
       background: rgba(255, 23, 68, 0.28);
@@ -132,7 +112,6 @@
 
     .chip-btn:active { transform: scale(0.93); }
 
-    /* ================= LOGIN ================= */
     #login-screen {
       flex: 1;
       display: flex;
@@ -180,23 +159,8 @@
     .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .hero-title { text-align: center; }
-
-    .hero-title h1 {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 18px var(--red-glow);
-    }
-
-    .hero-title span {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      color: #ffd3dc;
-      text-transform: uppercase;
-    }
+    .hero-title h1 { font-size: 32px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 18px var(--red-glow); }
+    .hero-title span { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: 4px; color: #ffd3dc; text-transform: uppercase; }
 
     .login-dock {
       width: 100%;
@@ -222,17 +186,7 @@
       padding: 10px 10px 10px 14px;
     }
 
-    .key-box input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 2.5px;
-    }
-
+    .key-box input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 2.5px; }
     .key-box input::placeholder { color: rgba(255, 255, 255, 0.45); }
 
     .paste-btn {
@@ -266,71 +220,17 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .btn-3d:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #6e0018, 0 6px 14px rgba(255, 23, 68, 0.38);
-    }
+    .btn-3d:active { transform: translateY(4px); box-shadow: 0 2px 0 #6e0018, 0 6px 14px rgba(255, 23, 68, 0.38); }
+    .err { text-align: center; font-size: 12px; font-weight: 700; color: #ff6b85; min-height: 16px; }
+    .footer-tag { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: rgba(255, 255, 255, 0.72); }
 
-    .err {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ff6b85;
-      min-height: 16px;
-    }
+    #dashboard-screen { display: none; flex-direction: column; gap: 14px; animation: pop3d 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes pop3d { from { opacity: 0; transform: translateY(24px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    .footer-tag {
-      text-align: center;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    /* ================= PRO DASHBOARD ================= */
-    #dashboard-screen {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      animation: pop3d 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes pop3d {
-      from { opacity: 0; transform: translateY(24px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .stat-mini {
-      background: var(--glass);
-      border: 1px solid rgba(255, 42, 75, 0.35);
-      border-radius: 14px;
-      padding: 9px 6px;
-      text-align: center;
-      backdrop-filter: blur(8px);
-    }
-
-    .stat-mini span {
-      display: block;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .stat-mini strong {
-      display: block;
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--red-2);
-      margin-top: 2px;
-    }
+    .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-mini { background: var(--glass); border: 1px solid rgba(255, 42, 75, 0.35); border-radius: 14px; padding: 9px 6px; text-align: center; backdrop-filter: blur(8px); }
+    .stat-mini span { display: block; font-size: 9px; font-weight: 800; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+    .stat-mini strong { display: block; font-size: 12px; font-weight: 900; color: var(--red-2); margin-top: 2px; }
 
     .panel-glass {
       background: var(--glass-strong);
@@ -342,293 +242,67 @@
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.16);
     }
 
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .panel-head h2 { font-size: 15px; font-weight: 900; letter-spacing: 1px; }
+    .vip-pill { font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 23, 68, 0.26); border: 1px solid var(--red); color: #fff; }
 
-    .panel-head h2 {
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-shadow: 0 0 12px rgba(255, 23, 68, 0.55);
-    }
-
-    .vip-pill {
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 23, 68, 0.26);
-      border: 1px solid var(--red);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(255, 23, 68, 0.45);
-    }
-
-    .quick-brands {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 6px;
-      scrollbar-width: none;
-    }
-
+    .quick-brands { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; scrollbar-width: none; }
     .quick-brands::-webkit-scrollbar { display: none; }
-
-    .brand-chip {
-      flex: 0 0 auto;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 42, 75, 0.35);
-      color: #ffd3dc;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
+    .brand-chip { flex: 0 0 auto; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 42, 75, 0.35); color: #ffd3dc; font-size: 10px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
     .brand-chip:active { background: var(--red); color: #fff; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { margin-bottom: 11px; }
-
-    .field label {
-      display: block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #ffd3dc;
-      margin-bottom: 5px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 42, 75, 0.42);
-      border-radius: 13px;
-      color: #fff;
-      padding: 11px 12px;
-      font-size: 14px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 14px rgba(255, 23, 68, 0.4);
-    }
-
+    .field label { display: block; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #ffd3dc; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 42, 75, 0.42); border-radius: 13px; color: #fff; padding: 11px 12px; font-size: 14px; font-weight: 700; outline: none; }
+    .field input:focus, .field select:focus { border-color: var(--red); box-shadow: 0 0 14px rgba(255, 23, 68, 0.4); }
     .field select option { background: #140509; color: #fff; }
 
-    .seg-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 42, 75, 0.4);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 4px;
-    }
+    .seg-toggle { display: grid; grid-template-columns: 1fr 1fr; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 42, 75, 0.4); border-radius: 12px; padding: 3px; gap: 4px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 8px; border-radius: 9px; cursor: pointer; }
+    .seg-btn.active { background: var(--red); color: #fff; box-shadow: 0 0 12px rgba(255, 23, 68, 0.55); }
 
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 8px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 0 12px rgba(255, 23, 68, 0.55);
-    }
-
-    /* RESULTS */
     #results-card { display: none; animation: pop3d 0.45s ease; }
+    .sensi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .sensi-tile { background: rgba(0, 0, 0, 0.48); border: 1px solid rgba(255, 42, 75, 0.36); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .tile-top { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .tile-num { font-size: 22px; font-weight: 900; color: var(--red-2); text-shadow: 0 0 12px rgba(255, 23, 68, 0.65); }
+    .bar-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ff1744, #ff7a93); box-shadow: 0 0 10px #ff1744; width: 0; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .sensi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .meta-tile { background: rgba(255, 23, 68, 0.18); border: 1px solid rgba(255, 42, 75, 0.5); border-radius: 14px; padding: 10px; text-align: center; }
+    .meta-tile span { display: block; font-size: 10px; font-weight: 800; color: #ffd3dc; letter-spacing: 0.8px; text-transform: uppercase; }
+    .meta-tile strong { display: block; font-size: 17px; font-weight: 900; margin-top: 2px; }
 
-    .sensi-tile {
-      background: rgba(0, 0, 0, 0.48);
-      border: 1px solid rgba(255, 42, 75, 0.36);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .tile-top {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .tile-num {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--red-2);
-      text-shadow: 0 0 12px rgba(255, 23, 68, 0.65);
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #ff1744, #ff7a93);
-      box-shadow: 0 0 10px #ff1744;
-      width: 0;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .meta-tile {
-      background: rgba(255, 23, 68, 0.18);
-      border: 1px solid rgba(255, 42, 75, 0.5);
-      border-radius: 14px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .meta-tile span {
-      display: block;
-      font-size: 10px;
-      font-weight: 800;
-      color: #ffd3dc;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .meta-tile strong {
-      display: block;
-      font-size: 17px;
-      font-weight: 900;
-      margin-top: 2px;
-    }
-
-    .tips-box {
-      margin-top: 10px;
-      background: rgba(0, 0, 0, 0.44);
-      border: 1px solid rgba(255, 42, 75, 0.28);
-      border-radius: 14px;
-      padding: 11px 12px;
-      font-size: 12px;
-      line-height: 1.55;
-      color: #eadce1;
-    }
-
+    .tips-box { margin-top: 10px; background: rgba(0, 0, 0, 0.44); border: 1px solid rgba(255, 42, 75, 0.28); border-radius: 14px; padding: 11px 12px; font-size: 12px; line-height: 1.55; color: #eadce1; }
     .tips-box strong { color: #ff6b85; }
 
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+    .sec-btn { padding: 12px 6px; border-radius: 13px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 42, 75, 0.5); color: #fff; font-size: 11px; font-weight: 900; letter-spacing: 0.8px; cursor: pointer; }
 
-    .sec-btn {
-      padding: 12px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 42, 75, 0.5);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      cursor: pointer;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hist-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255, 42, 75, 0.28);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12px;
-    }
-
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .hist-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 42, 75, 0.28); border-radius: 12px; padding: 9px 12px; font-size: 12px; }
     .hist-item span { color: var(--muted); font-size: 11px; }
 
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2.5px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      display: none;
-    }
-
+    .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 3, 7, 0.94);
-      border: 1px solid var(--red);
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 99;
-    }
-
+    .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: rgba(15, 3, 7, 0.94); border: 1px solid var(--red); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 800; box-shadow: 0 0 20px rgba(255, 23, 68, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 99; }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <!-- CLEAR BACKGROUND VIDEO WITH SOUND -->
+  <!-- CLEAR BACKGROUND VIDEO (muted to prevent loop stutter) -->
   <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
     <source src="amarrex.mp4" type="video/mp4" />
   </video>
+  <!-- DEDICATED CONTINUOUS LOOP AUDIO FROM amarrex.mp4 -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="amarrex.mp4" type="video/mp4" />
+  </audio>
   <div class="bg-vignette"></div>
 
   <div class="shell">
-    <!-- TOP BAR -->
     <header class="top-bar">
       <div class="brand">
         <div class="pulse-dot"></div>
@@ -643,7 +317,6 @@
       </div>
     </header>
 
-    <!-- LOGIN SCREEN -->
     <main id="login-screen">
       <div class="hero-avatar-wrap">
         <div class="avatar-ring"></div>
@@ -674,9 +347,7 @@
       </div>
     </main>
 
-    <!-- PRO DASHBOARD SCREEN -->
     <main id="dashboard-screen">
-      <!-- Live status strip -->
       <div class="stats-strip">
         <div class="stat-mini">
           <span>Status</span>
@@ -684,7 +355,7 @@
         </div>
         <div class="stat-mini">
           <span>Engine</span>
-          <strong>PRO v3.2</strong>
+          <strong>DYNAMIC v4</strong>
         </div>
         <div class="stat-mini">
           <span>Access</span>
@@ -692,7 +363,6 @@
         </div>
       </div>
 
-      <!-- GENERATOR CARD -->
       <section class="panel-glass">
         <div class="panel-head">
           <h2>SENSI GENERATOR</h2>
@@ -700,12 +370,13 @@
         </div>
 
         <div class="quick-brands">
-          <button class="brand-chip" type="button" data-model="Samsung A54">Samsung</button>
+          <button class="brand-chip" type="button" data-model="Samsung Galaxy S24">Samsung Flagship</button>
+          <button class="brand-chip" type="button" data-model="Samsung A54">Samsung Mid</button>
           <button class="brand-chip" type="button" data-model="Redmi Note 12">Redmi</button>
-          <button class="brand-chip" type="button" data-model="POCO X5 Pro">POCO</button>
+          <button class="brand-chip" type="button" data-model="POCO X6 Pro">POCO</button>
           <button class="brand-chip" type="button" data-model="Infinix Note 30">Infinix</button>
           <button class="brand-chip" type="button" data-model="Tecno Spark 20">Tecno</button>
-          <button class="brand-chip" type="button" data-model="iPhone 13">iPhone</button>
+          <button class="brand-chip" type="button" data-model="iPhone 15 Pro">iPhone</button>
         </div>
 
         <div class="field">
@@ -774,11 +445,10 @@
         </button>
       </section>
 
-      <!-- RESULTS CARD -->
       <section id="results-card" class="panel-glass">
         <div class="panel-head">
           <h2 id="result-header">SETTINGS</h2>
-          <span id="result-badge" class="vip-pill">FF / MAX</span>
+          <span id="result-badge" class="vip-pill">PROFILE</span>
         </div>
 
         <div id="sensi-grid" class="sensi-grid"></div>
@@ -797,12 +467,12 @@
         <div id="tips-box" class="tips-box"></div>
 
         <div class="action-row">
+          <button id="reroll-btn" class="sec-btn" type="button">RE-ROLL</button>
           <button id="copy-btn" class="sec-btn" type="button">COPY ALL</button>
           <button id="tg-btn" class="sec-btn" type="button">TELEGRAM</button>
         </div>
       </section>
 
-      <!-- HISTORY CARD -->
       <section id="history-card" class="panel-glass" style="display:none;">
         <div class="panel-head">
           <h2>RECENT CONFIGS</h2>
@@ -817,8 +487,10 @@
 
   <script>
     const FALLBACK_KEYS = ["02MODZ-VIP-2026", "AMARREX-10-VIP", "02MODZ"];
+    const PROFILES = ["ULTRA DRAG", "SMOOTH AIM", "HEADSHOT LAB", "AGGRESSIVE", "PRECISION"];
 
     const bgVideo = document.getElementById("bg-video");
+    const bgAudio = document.getElementById("bg-audio");
     const soundBtn = document.getElementById("sound-btn");
     const logoutBtn = document.getElementById("logout-btn");
     const loginScreen = document.getElementById("login-screen");
@@ -833,6 +505,7 @@
     const dpiOnBtn = document.getElementById("dpi-on");
     const dpiOffBtn = document.getElementById("dpi-off");
     const generateBtn = document.getElementById("generate-btn");
+    const rerollBtn = document.getElementById("reroll-btn");
     const genSpinner = document.getElementById("gen-spinner");
     const genText = document.getElementById("gen-text");
     const resultsCard = document.getElementById("results-card");
@@ -851,6 +524,7 @@
     let useDpi = true;
     let lastCopyText = "";
     let audioUnlocked = false;
+    let rollCounter = 0;
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -859,29 +533,35 @@
     }
 
     function turnSoundOn() {
-      bgVideo.muted = false;
-      bgVideo.volume = 1.0;
+      bgVideo.muted = true;
+      bgAudio.muted = false;
+      bgAudio.volume = 1.0;
+      bgAudio.play().catch(() => {});
       bgVideo.play().catch(() => {});
       soundBtn.textContent = "SOUND ON";
       audioUnlocked = true;
     }
 
-    // Unlock video sound automatically on first tap anywhere
+    // Keep audio alive if browser pauses/stutters on loop
+    bgAudio.addEventListener("ended", () => {
+      bgAudio.currentTime = 0;
+      bgAudio.play().catch(() => {});
+    });
+
     document.addEventListener("pointerdown", () => {
       if (!audioUnlocked) turnSoundOn();
     }, { once: true });
 
     soundBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (bgVideo.muted) {
+      if (bgAudio.paused || bgAudio.muted) {
         turnSoundOn();
       } else {
-        bgVideo.muted = true;
+        bgAudio.muted = true;
         soundBtn.textContent = "MUTED";
       }
     });
 
-    // Quick brand chips
     document.querySelectorAll(".brand-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         document.getElementById("phone-model").value = btn.dataset.model;
@@ -889,7 +569,6 @@
       });
     });
 
-    // DPI toggle
     dpiOnBtn.addEventListener("click", () => {
       useDpi = true;
       dpiOnBtn.classList.add("active");
@@ -917,9 +596,7 @@
         if (!res.ok) return FALLBACK_KEYS;
         const data = await res.json();
         if (Array.isArray(data.keys)) {
-          return data.keys
-            .map(k => (typeof k === "string" ? k.trim() : (k.key || "").trim()))
-            .filter(Boolean);
+          return data.keys.map(k => (typeof k === "string" ? k.trim() : (k.key || "").trim())).filter(Boolean);
         }
         return FALLBACK_KEYS;
       } catch {
@@ -963,16 +640,20 @@
       keyInput.value = "";
     });
 
-    function hashString(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i++) {
-        h = (h * 31 + str.charCodeAt(i)) % 10000;
-      }
-      return h;
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
     function clamp(val, min, max) {
       return Math.max(min, Math.min(max, Math.round(val)));
+    }
+
+    function getDeviceTier(model) {
+      const m = model.toLowerCase();
+      if (m.includes("iphone") || m.includes("ipad")) return "ios";
+      if (m.includes("s23") || m.includes("s24") || m.includes("s25") || m.includes("rog") || m.includes("pro") || m.includes("ultra")) return "flagship";
+      if (m.includes("a0") || m.includes("a1") || m.includes("spark") || m.includes("hot") || m.includes("c")) return "budget";
+      return "mid";
     }
 
     function saveHistory(entry) {
@@ -996,7 +677,7 @@
           <div class="hist-item">
             <div>
               <strong>${item.name} — ${item.model}</strong><br/>
-              <span>${item.game} • ${item.hz}Hz • ${item.style}</span>
+              <span>${item.game} • ${item.profile} • ${item.style}</span>
             </div>
             <strong>DPI ${item.dpi}</strong>
           </div>
@@ -1004,7 +685,7 @@
       } catch {}
     }
 
-    generateBtn.addEventListener("click", () => {
+    function runGenerator(isReroll = false) {
       const name = document.getElementById("player-name").value.trim() || "XXX-XXX";
       const model = document.getElementById("phone-model").value.trim();
       const game = document.getElementById("game-ver").value;
@@ -1017,39 +698,53 @@
         return;
       }
 
+      rollCounter += 1;
       genSpinner.style.display = "inline-block";
       genText.textContent = "GENERATING...";
 
       setTimeout(() => {
-        const seed = hashString(`${model.toLowerCase()}-${game}-${hz}`);
-        const offset = (seed % 11) - 5;
-        const ramBoost = ram <= 4 ? 10 : ram <= 6 ? 4 : -2;
-        const hzAdjust = hz >= 120 ? -4 : hz >= 90 ? 0 : 4;
+        const tier = getDeviceTier(model);
+        const profile = PROFILES[(rollCounter + randInt(0, PROFILES.length - 1)) % PROFILES.length];
 
-        let general = 186 + offset + ramBoost + hzAdjust;
-        let redDot = 166 + offset + (ram <= 4 ? 6 : 0);
-        let scope2x = 152 + offset;
-        let scope4x = 138 + offset;
-        let sniper = 96 + (seed % 20);
-        let freeLook = 128 + (seed % 22);
-        let dpi = useDpi ? (ram <= 4 ? 680 + (seed % 90) : 520 + (seed % 110)) : "OFF (Default)";
-        let fireBtn = 45 + (seed % 9);
+        const tierBase = tier === "flagship" ? 174 : tier === "ios" ? 178 : tier === "budget" ? 194 : 184;
+        const ramShift = ram <= 3 ? 8 : ram <= 6 ? 3 : -4;
+        const hzShift = hz >= 120 ? -6 : hz >= 90 ? -2 : 4;
+        const spread = randInt(-9, 9);
 
-        if (style === "onetap") { general += 8; redDot += 12; fireBtn = 44 + (seed % 6); }
-        if (style === "rusher") { general += 10; scope2x += 10; if (useDpi) dpi += 60; }
-        if (style === "sniper") { sniper += 35; scope4x += 15; }
+        let general = tierBase + ramShift + hzShift + spread;
+        let redDot = general - randInt(12, 24);
+        let scope2x = redDot - randInt(8, 18);
+        let scope4x = scope2x - randInt(10, 20);
+        let sniper = randInt(82, 138);
+        let freeLook = randInt(108, 168);
+
+        if (style === "onetap") { general += 6; redDot += 10; }
+        if (style === "rusher") { general += 9; scope2x += 8; }
+        if (style === "sniper") { sniper += 34; scope4x += 12; }
+
+        const dpi = useDpi
+          ? (tier === "ios"
+            ? "iOS Native"
+            : clamp((ram <= 4 ? 660 : 500) + (hz >= 120 ? -70 : 40) + randInt(-55, 75), 380, 960))
+          : "OFF (Default)";
+
+        const fireBtn = clamp(
+          (tier === "budget" ? 50 : 45) + (style === "onetap" ? -2 : 3) + randInt(-4, 6),
+          36,
+          65
+        );
 
         const stats = [
-          ["General", clamp(general, 150, 200)],
-          ["Red Dot", clamp(redDot, 130, 200)],
-          ["2x Scope", clamp(scope2x, 110, 200)],
-          ["4x Scope", clamp(scope4x, 100, 200)],
+          ["General", clamp(general, 145, 200)],
+          ["Red Dot", clamp(redDot, 125, 200)],
+          ["2x Scope", clamp(scope2x, 105, 200)],
+          ["4x Scope", clamp(scope4x, 95, 200)],
           ["Sniper", clamp(sniper, 60, 200)],
-          ["Free Look", clamp(freeLook, 80, 200)]
+          ["Free Look", clamp(freeLook, 75, 200)]
         ];
 
         resultHeader.textContent = `${name} — ${model}`;
-        resultBadge.textContent = game === "Free Fire MAX" ? "FF MAX" : "FF";
+        resultBadge.textContent = `${profile} #${rollCounter}`;
         sensiGrid.innerHTML = stats.map(([label, value]) => `
           <div class="sensi-tile">
             <div class="tile-top">${label}</div>
@@ -1066,21 +761,25 @@
         const gfx = ram <= 3 ? "Smooth / High FPS" : ram <= 6 ? "Standard / High FPS" : "Ultra / High FPS";
         const animScale = ram <= 4 ? "0.5x" : "OFF (0x)";
         tipsBox.innerHTML = `
-          <strong>Graphics:</strong> ${gfx} &bull; <strong>Refresh:</strong> ${hz}Hz<br/>
-          <strong>Pointer Speed:</strong> Max (100%) &bull; <strong>Animation Scale:</strong> ${animScale}
+          <strong>Game:</strong> ${game} &bull; <strong>Tier:</strong> ${tier.toUpperCase()}<br/>
+          <strong>Graphics:</strong> ${gfx} &bull; <strong>Anim:</strong> ${animScale}
         `;
 
-        lastCopyText = `02 MODZ XP OFC - PRO SENSI\nName: ${name}\nDevice: ${model} (${ram}GB / ${hz}Hz)\nGame: ${game}\n` +
+        lastCopyText = `02 MODZ XP OFC - ${profile}\nName: ${name}\nDevice: ${model} (${ram}GB / ${hz}Hz)\nGame: ${game}\n` +
           stats.map(([l, v]) => `${l}: ${v}`).join("\n") +
-          `\nDPI: ${dpi}\nFire Button: ${fireBtn}%\nGraphics: ${gfx}`;
+          `\nDPI: ${dpi}\nFire Button: ${fireBtn}%`;
 
-        saveHistory({ name, model, game, hz, style, dpi });
+        saveHistory({ name, model, game, hz, style, profile, dpi });
 
         resultsCard.style.display = "block";
         genSpinner.style.display = "none";
         genText.textContent = "GENERATE SENSI";
-      }, 550);
-    });
+        if (isReroll) showToast(`Rolled ${profile}`);
+      }, 420);
+    }
+
+    generateBtn.addEventListener("click", () => runGenerator(false));
+    rerollBtn.addEventListener("click", () => runGenerator(true));
 
     copyBtn.addEventListener("click", async () => {
       if (!lastCopyText) return;
