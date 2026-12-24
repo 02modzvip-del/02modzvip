@@ -9,9 +9,9 @@
       --red: #ff1744;
       --red-2: #ff4d6d;
       --red-glow: rgba(255, 23, 68, 0.55);
-      --glass: rgba(10, 4, 8, 0.52);
-      --glass-strong: rgba(12, 4, 8, 0.72);
-      --border: rgba(255, 42, 75, 0.42);
+      --glass: rgba(10, 4, 8, 0.54);
+      --glass-strong: rgba(12, 4, 8, 0.74);
+      --border: rgba(255, 42, 75, 0.44);
       --text: #ffffff;
       --muted: #cbbdc2;
     }
@@ -48,7 +48,7 @@
       z-index: -1;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.2) 66%, rgba(0, 0, 0, 0.8) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.2) 66%, rgba(0, 0, 0, 0.82) 100%),
         radial-gradient(circle at center, transparent 48%, rgba(160, 0, 32, 0.24) 100%);
     }
 
@@ -57,7 +57,7 @@
       max-width: 450px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 14px 14px 36px;
+      padding: 14px 14px 96px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -224,8 +224,18 @@
     .err { text-align: center; font-size: 12px; font-weight: 700; color: #ff6b85; min-height: 16px; }
     .footer-tag { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: rgba(255, 255, 255, 0.72); }
 
-    #dashboard-screen { display: none; flex-direction: column; gap: 14px; animation: pop3d 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes pop3d { from { opacity: 0; transform: translateY(24px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    /* PAGES */
+    .page-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: pageSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageSlideIn {
+      from { opacity: 0; transform: translateX(36px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
 
     .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-mini { background: var(--glass); border: 1px solid rgba(255, 42, 75, 0.35); border-radius: 14px; padding: 9px 6px; text-align: center; backdrop-filter: blur(8px); }
@@ -262,7 +272,6 @@
     .seg-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 8px; border-radius: 9px; cursor: pointer; }
     .seg-btn.active { background: var(--red); color: #fff; box-shadow: 0 0 12px rgba(255, 23, 68, 0.55); }
 
-    #results-card { display: none; animation: pop3d 0.45s ease; }
     .sensi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .sensi-tile { background: rgba(0, 0, 0, 0.48); border: 1px solid rgba(255, 42, 75, 0.36); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
     .tile-top { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
@@ -277,12 +286,63 @@
     .tips-box { margin-top: 10px; background: rgba(0, 0, 0, 0.44); border: 1px solid rgba(255, 42, 75, 0.28); border-radius: 14px; padding: 11px 12px; font-size: 12px; line-height: 1.55; color: #eadce1; }
     .tips-box strong { color: #ff6b85; }
 
-    .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
-    .sec-btn { padding: 12px 6px; border-radius: 13px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 42, 75, 0.5); color: #fff; font-size: 11px; font-weight: 900; letter-spacing: 0.8px; cursor: pointer; }
+    .action-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+    .sec-btn { padding: 11px 4px; border-radius: 13px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 42, 75, 0.5); color: #fff; font-size: 10px; font-weight: 900; letter-spacing: 0.6px; cursor: pointer; }
 
     .history-list { display: flex; flex-direction: column; gap: 8px; }
     .hist-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 42, 75, 0.28); border-radius: 12px; padding: 9px 12px; font-size: 12px; }
     .hist-item span { color: var(--muted); font-size: 11px; }
+
+    /* BOTTOM SPINNING 3D LOADER */
+    .bottom-spinner-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(110px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(14, 4, 8, 0.88);
+      border: 1px solid var(--red);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 23, 68, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .bottom-spinner-dock.active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .ring-3d {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 23, 68, 0.22);
+      border-top-color: #ff1744;
+      border-right-color: #ff7a93;
+      box-shadow: 0 0 14px rgba(255, 23, 68, 0.8);
+      animation: spin3d 0.75s linear infinite;
+    }
+
+    @keyframes spin3d {
+      0% { transform: rotate(0deg) rotateX(0deg); }
+      50% { transform: rotate(180deg) rotateX(35deg); }
+      100% { transform: rotate(360deg) rotateX(0deg); }
+    }
+
+    .bottom-spinner-text {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: #fff;
+      text-transform: uppercase;
+    }
 
     .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -292,11 +352,9 @@
   </style>
 </head>
 <body>
-  <!-- CLEAR BACKGROUND VIDEO (muted to prevent loop stutter) -->
   <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
     <source src="amarrex.mp4" type="video/mp4" />
   </video>
-  <!-- DEDICATED CONTINUOUS LOOP AUDIO FROM amarrex.mp4 -->
   <audio id="bg-audio" loop preload="auto">
     <source src="amarrex.mp4" type="video/mp4" />
   </audio>
@@ -317,6 +375,7 @@
       </div>
     </header>
 
+    <!-- LOGIN SCREEN -->
     <main id="login-screen">
       <div class="hero-avatar-wrap">
         <div class="avatar-ring"></div>
@@ -347,7 +406,8 @@
       </div>
     </main>
 
-    <main id="dashboard-screen">
+    <!-- GENERATOR PAGE -->
+    <main id="generator-page" class="page-view">
       <div class="stats-strip">
         <div class="stat-mini">
           <span>Status</span>
@@ -445,7 +505,18 @@
         </button>
       </section>
 
-      <section id="results-card" class="panel-glass">
+      <section id="history-card" class="panel-glass" style="display:none;">
+        <div class="panel-head">
+          <h2>RECENT CONFIGS</h2>
+          <span class="vip-pill">SAVED</span>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <!-- SEPARATE RESULTS PAGE -->
+    <main id="results-page" class="page-view">
+      <section class="panel-glass">
         <div class="panel-head">
           <h2 id="result-header">SETTINGS</h2>
           <span id="result-badge" class="vip-pill">PROFILE</span>
@@ -467,20 +538,19 @@
         <div id="tips-box" class="tips-box"></div>
 
         <div class="action-row">
+          <button id="back-btn" class="sec-btn" type="button">BACK</button>
           <button id="reroll-btn" class="sec-btn" type="button">RE-ROLL</button>
-          <button id="copy-btn" class="sec-btn" type="button">COPY ALL</button>
+          <button id="copy-btn" class="sec-btn" type="button">COPY</button>
           <button id="tg-btn" class="sec-btn" type="button">TELEGRAM</button>
         </div>
       </section>
-
-      <section id="history-card" class="panel-glass" style="display:none;">
-        <div class="panel-head">
-          <h2>RECENT CONFIGS</h2>
-          <span class="vip-pill">SAVED</span>
-        </div>
-        <div id="history-list" class="history-list"></div>
-      </section>
     </main>
+  </div>
+
+  <!-- BOTTOM SPINNING 3D LOADER -->
+  <div id="bottom-spinner" class="bottom-spinner-dock">
+    <div class="ring-3d"></div>
+    <div id="bottom-spinner-text" class="bottom-spinner-text">GENERATING SENSI...</div>
   </div>
 
   <div id="toast" class="toast">Done</div>
@@ -494,7 +564,8 @@
     const soundBtn = document.getElementById("sound-btn");
     const logoutBtn = document.getElementById("logout-btn");
     const loginScreen = document.getElementById("login-screen");
-    const dashboardScreen = document.getElementById("dashboard-screen");
+    const generatorPage = document.getElementById("generator-page");
+    const resultsPage = document.getElementById("results-page");
     const keyInput = document.getElementById("key-input");
     const pasteBtn = document.getElementById("paste-btn");
     const loginBtn = document.getElementById("login-btn");
@@ -505,10 +576,12 @@
     const dpiOnBtn = document.getElementById("dpi-on");
     const dpiOffBtn = document.getElementById("dpi-off");
     const generateBtn = document.getElementById("generate-btn");
+    const backBtn = document.getElementById("back-btn");
     const rerollBtn = document.getElementById("reroll-btn");
     const genSpinner = document.getElementById("gen-spinner");
     const genText = document.getElementById("gen-text");
-    const resultsCard = document.getElementById("results-card");
+    const bottomSpinner = document.getElementById("bottom-spinner");
+    const bottomSpinnerText = document.getElementById("bottom-spinner-text");
     const resultHeader = document.getElementById("result-header");
     const resultBadge = document.getElementById("result-badge");
     const sensiGrid = document.getElementById("sensi-grid");
@@ -542,7 +615,6 @@
       audioUnlocked = true;
     }
 
-    // Keep audio alive if browser pauses/stutters on loop
     bgAudio.addEventListener("ended", () => {
       bgAudio.currentTime = 0;
       bgAudio.play().catch(() => {});
@@ -622,7 +694,8 @@
 
         if (keys.includes(entered)) {
           loginScreen.style.display = "none";
-          dashboardScreen.style.display = "flex";
+          resultsPage.style.display = "none";
+          generatorPage.style.display = "flex";
           logoutBtn.style.display = "inline-block";
           renderHistory();
           showToast("Access Granted");
@@ -633,11 +706,17 @@
     });
 
     logoutBtn.addEventListener("click", () => {
-      dashboardScreen.style.display = "none";
+      generatorPage.style.display = "none";
+      resultsPage.style.display = "none";
       logoutBtn.style.display = "none";
       loginScreen.style.display = "flex";
-      resultsCard.style.display = "none";
       keyInput.value = "";
+    });
+
+    backBtn.addEventListener("click", () => {
+      resultsPage.style.display = "none";
+      generatorPage.style.display = "flex";
+      renderHistory();
     });
 
     function randInt(min, max) {
@@ -701,6 +780,8 @@
       rollCounter += 1;
       genSpinner.style.display = "inline-block";
       genText.textContent = "GENERATING...";
+      bottomSpinnerText.textContent = isReroll ? "RE-ROLLING SENSI..." : "PREPARING RESULTS PAGE...";
+      bottomSpinner.classList.add("active");
 
       setTimeout(() => {
         const tier = getDeviceTier(model);
@@ -771,11 +852,15 @@
 
         saveHistory({ name, model, game, hz, style, profile, dpi });
 
-        resultsCard.style.display = "block";
+        generatorPage.style.display = "none";
+        resultsPage.style.display = "flex";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        bottomSpinner.classList.remove("active");
         genSpinner.style.display = "none";
         genText.textContent = "GENERATE SENSI";
-        if (isReroll) showToast(`Rolled ${profile}`);
-      }, 420);
+        showToast(isReroll ? `Rolled ${profile}` : "Results Ready");
+      }, 950);
     }
 
     generateBtn.addEventListener("click", () => runGenerator(false));
