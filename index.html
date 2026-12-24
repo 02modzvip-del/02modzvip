@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>02 MODZ XP OFC — VIP Sensi Panel</title>
+  <title>02 MODZ XP OFC — VIP 3D Sensi</title>
   <style>
     :root {
-      --bg: #050204;
-      --card: rgba(16, 6, 10, 0.72);
-      --border: rgba(255, 24, 58, 0.38);
       --red: #ff1744;
-      --red-bright: #ff4569;
-      --red-glow: rgba(255, 23, 68, 0.45);
+      --red-glow: rgba(255, 23, 68, 0.55);
+      --glass: rgba(10, 3, 6, 0.42);
+      --glass-strong: rgba(12, 3, 7, 0.58);
+      --border: rgba(255, 42, 75, 0.45);
       --text: #ffffff;
-      --muted: #b0a3a8;
+      --muted: #d6c8cd;
     }
 
     * {
@@ -26,17 +25,13 @@
 
     body {
       min-height: 100vh;
-      background: var(--bg);
+      background: #000;
       color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
       overflow-x: hidden;
-      perspective: 1200px;
+      perspective: 1400px;
     }
 
-    /* Fullscreen Background Video */
+    /* CRYSTAL CLEAR BACKGROUND VIDEO */
     .bg-video {
       position: fixed;
       inset: 0;
@@ -44,279 +39,481 @@
       height: 100%;
       object-fit: cover;
       z-index: -2;
-      filter: brightness(0.45) contrast(1.12) saturate(1.2);
+      filter: brightness(0.92) contrast(1.06) saturate(1.1);
     }
 
-    .bg-overlay {
+    /* Subtle edge vignette only - keeps center video crisp & clear */
+    .bg-vignette {
       position: fixed;
       inset: 0;
       z-index: -1;
+      pointer-events: none;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 23, 68, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(255, 0, 50, 0.25), transparent 50%),
-        linear-gradient(180deg, rgba(8, 2, 5, 0.72) 0%, rgba(5, 1, 3, 0.88) 100%);
-      backdrop-filter: blur(2px);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.08) 38%, rgba(0, 0, 0, 0.14) 65%, rgba(0, 0, 0, 0.72) 100%),
+        radial-gradient(circle at center, transparent 48%, rgba(160, 0, 32, 0.22) 100%);
     }
 
-    .app-wrap {
+    .shell {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
       position: relative;
       z-index: 2;
     }
 
-    /* 3D Top Bar */
-    .top-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 16px;
+    /* TOP FLOATING BAR */
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 23, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transform: translateZ(10px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 23, 68, 0.2);
     }
 
-    .brand-row {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .live-dot {
-      width: 9px;
-      height: 9px;
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--red);
       box-shadow: 0 0 12px var(--red);
-      animation: pulse 1.5s infinite;
+      animation: blink 1.4s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
+    @keyframes blink {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.7); opacity: 0.45; }
     }
 
-    .brand-title {
-      font-size: 15px;
+    .brand-name {
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 0.8px;
-      text-shadow: 0 0 12px rgba(255, 23, 68, 0.5);
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    .brand-sub {
-      font-size: 11px;
+    .brand-dev {
+      font-size: 10px;
       color: var(--muted);
-      margin-top: 2px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
     }
 
-    .top-actions {
+    .bar-btns {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .icon-btn {
-      background: rgba(255, 23, 68, 0.16);
-      border: 1px solid rgba(255, 23, 68, 0.45);
+    .chip-btn {
+      background: rgba(255, 23, 68, 0.28);
+      border: 1px solid rgba(255, 90, 120, 0.6);
       color: #fff;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 10px;
+      letter-spacing: 0.7px;
+      padding: 6px 11px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(6px);
     }
 
-    .icon-btn:active {
-      transform: scale(0.94);
+    .chip-btn:active {
+      transform: scale(0.93);
     }
 
-    /* Login Screen */
+    /* ================= LOGIN LAYOUT ================= */
     #login-screen {
+      flex: 1;
       display: flex;
       flex-direction: column;
+      justify-content: flex-end;
       align-items: center;
-      justify-content: center;
-      min-height: calc(100vh - 115px);
+      gap: 16px;
+      padding-top: 40px;
+    }
+
+    .hero-avatar-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin-bottom: 4px;
+      animation: hover3d 4s ease-in-out infinite;
+    }
+
+    @keyframes hover3d {
+      0%, 100% { transform: translateY(0) rotateY(-8deg) rotateX(6deg); }
+      50% { transform: translateY(-10px) rotateY(8deg) rotateX(-4deg); }
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 32px;
+      background: conic-gradient(from 0deg, #ff1744, transparent 35%, #ff4569, transparent 70%, #ff1744);
+      animation: spinRing 3.5s linear infinite;
+      filter: blur(1px);
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-avatar {
+      position: relative;
       width: 100%;
-      gap: 18px;
-      transform-style: preserve-3d;
-    }
-
-    .avatar-3d {
-      width: 120px;
-      height: 120px;
+      height: 100%;
       border-radius: 28px;
-      border: 2px solid var(--red);
-      box-shadow:
-        0 0 32px var(--red-glow),
-        0 18px 40px rgba(0, 0, 0, 0.75),
-        inset 0 0 18px rgba(255, 23, 68, 0.3);
       overflow: hidden;
-      background: #14060a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: float3d 4s ease-in-out infinite;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: #100408;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
     }
 
-    @keyframes float3d {
-      0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-4deg); }
-      50% { transform: translateY(-8px) rotateX(-4deg) rotateY(4deg); }
-    }
-
-    .avatar-3d img {
+    .hero-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .login-heading {
+    .hero-title {
       text-align: center;
     }
 
-    .login-heading h1 {
-      font-size: 28px;
+    .hero-title h1 {
+      font-size: 32px;
       font-weight: 900;
-      letter-spacing: 1.5px;
-      text-shadow: 0 4px 18px rgba(255, 23, 68, 0.65);
+      letter-spacing: 2px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 18px var(--red-glow);
     }
 
-    .login-heading p {
+    .hero-title span {
+      display: inline-block;
+      margin-top: 4px;
       font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 3.5px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #ffd3dc;
       text-transform: uppercase;
-      margin-top: 6px;
+      text-shadow: 0 2px 10px #000;
     }
 
-    /* 3D Glass Card */
-    .card-3d {
+    /* Ultra-transparent bottom dock login card */
+    .login-dock {
       width: 100%;
-      background: var(--card);
+      background: var(--glass);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 26px;
       padding: 18px;
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.7),
-        0 0 24px rgba(255, 23, 68, 0.14),
-        inset 0 1px 1px rgba(255, 255, 255, 0.12);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .card-3d:hover {
-      box-shadow:
-        0 24px 55px rgba(0, 0, 0, 0.8),
-        0 0 32px rgba(255, 23, 68, 0.26),
-        inset 0 1px 1px rgba(255, 255, 255, 0.16);
-    }
-
-    .key-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--red-bright);
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .key-input-row {
+    .key-box {
       display: flex;
       align-items: center;
       gap: 8px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 42, 75, 0.5);
+      border-radius: 16px;
+      padding: 10px 10px 10px 14px;
     }
 
-    .key-input {
+    .key-box input {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
       color: #fff;
       font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      padding: 6px 0;
+      font-weight: 800;
+      letter-spacing: 2.5px;
     }
 
-    .key-input::placeholder {
-      color: #826f76;
+    .key-box input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
     }
 
     .paste-btn {
-      background: rgba(255, 23, 68, 0.2);
-      border: 1px solid rgba(255, 23, 68, 0.5);
+      background: rgba(255, 23, 68, 0.3);
+      border: 1px solid rgba(255, 110, 140, 0.65);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 1px;
-      padding: 9px 13px;
+      padding: 9px 14px;
       border-radius: 12px;
       cursor: pointer;
     }
 
-    .paste-btn:active {
-      transform: scale(0.95);
-    }
-
-    .btn-primary {
+    .btn-3d {
       width: 100%;
-      background: linear-gradient(135deg, #ff1744 0%, #c6002f 100%);
-      border: 1px solid rgba(255, 110, 140, 0.45);
+      border: 1px solid rgba(255, 130, 155, 0.6);
       border-radius: 16px;
+      padding: 15px;
+      background: linear-gradient(135deg, #ff1744 0%, #b80028 100%);
       color: #fff;
       font-size: 14px;
       font-weight: 900;
-      letter-spacing: 1.8px;
-      padding: 15px;
+      letter-spacing: 2px;
       cursor: pointer;
-      box-shadow:
-        0 6px 0 #7a001c,
-        0 14px 30px rgba(255, 23, 68, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      box-shadow:
+        0 6px 0 #6e0018,
+        0 14px 28px rgba(255, 23, 68, 0.48);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .btn-primary:active {
+    .btn-3d:active {
       transform: translateY(4px);
       box-shadow:
-        0 2px 0 #7a001c,
-        0 6px 16px rgba(255, 23, 68, 0.35);
+        0 2px 0 #6e0018,
+        0 6px 14px rgba(255, 23, 68, 0.38);
     }
 
-    .error-msg {
-      color: #ff5c77;
+    .err {
+      text-align: center;
       font-size: 12px;
       font-weight: 700;
-      text-align: center;
+      color: #ff6b85;
       min-height: 16px;
+      text-shadow: 0 2px 8px #000;
     }
 
-    .footer-note {
-      font-size: 11px;
-      color: #a19197;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      margin-top: 4px;
+    .footer-tag {
       text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.72);
+      text-shadow: 0 2px 8px #000;
+    }
+
+    /* ================= DASHBOARD LAYOUT ================= */
+    #dashboard-screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 16px;
+      animation: pop3d 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pop3d {
+      from {
+        opacity: 0;
+        transform: translateY(28px) rotateX(-12deg) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+      }
+    }
+
+    .panel-glass {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.52),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .panel-head h2 {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(255, 23, 68, 0.55);
+    }
+
+    .vip-pill {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 23, 68, 0.26);
+      border: 1px solid var(--red);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(255, 23, 68, 0.45);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #ffd3dc;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.46);
+      border: 1px solid rgba(255, 42, 75, 0.42);
+      border-radius: 13px;
+      color: #fff;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 14px rgba(255, 23, 68, 0.4);
+    }
+
+    .field select option {
+      background: #140509;
+      color: #fff;
+    }
+
+    /* 3D SENSI CARDS GRID */
+    #results-card {
+      display: none;
+      animation: pop3d 0.45s ease;
+    }
+
+    .sensi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sensi-tile {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 42, 75, 0.36);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .tile-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ff4569;
+      text-shadow: 0 0 12px rgba(255, 23, 68, 0.65);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff1744, #ff7a93);
+      box-shadow: 0 0 10px #ff1744;
+      width: 0;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .meta-tile {
+      background: rgba(255, 23, 68, 0.18);
+      border: 1px solid rgba(255, 42, 75, 0.5);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .meta-tile span {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffd3dc;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .meta-tile strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 2px;
+      text-shadow: 0 0 10px rgba(255, 23, 68, 0.55);
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 42, 75, 0.55);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      cursor: pointer;
     }
 
     .spinner {
       width: 16px;
       height: 16px;
-      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
       border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
@@ -327,197 +524,19 @@
       to { transform: rotate(360deg); }
     }
 
-    /* 3D Dashboard */
-    #dashboard-screen {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      gap: 16px;
-      padding-bottom: 34px;
-      animation: enter3d 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes enter3d {
-      from {
-        opacity: 0;
-        transform: translateY(24px) rotateX(-12deg) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) rotateX(0deg) scale(1);
-      }
-    }
-
-    .panel-title {
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 0.9px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
-      background: rgba(255, 23, 68, 0.22);
-      border: 1px solid rgba(255, 23, 68, 0.55);
-      color: #ff7a93;
-      padding: 4px 10px;
-      border-radius: 99px;
-      box-shadow: 0 0 12px rgba(255, 23, 68, 0.3);
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 23, 68, 0.32);
-      border-radius: 13px;
-      color: #fff;
-      padding: 12px 13px;
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 14px rgba(255, 23, 68, 0.35), inset 0 2px 8px rgba(0, 0, 0, 0.6);
-    }
-
-    .field select option {
-      background: #14060a;
-      color: #fff;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* 3D Results */
-    #results-card {
-      display: none;
-      animation: enter3d 0.45s ease;
-    }
-
-    .sensi-item {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-
-    .sensi-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .sensi-val {
-      color: #ff4569;
-      text-shadow: 0 0 10px rgba(255, 23, 68, 0.6);
-    }
-
-    .bar-bg {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #ff1744, #ff6e89);
-      border-radius: 99px;
-      width: 0%;
-      box-shadow: 0 0 12px rgba(255, 23, 68, 0.7);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .extra-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
-
-    .extra-box {
-      background: rgba(255, 23, 68, 0.12);
-      border: 1px solid rgba(255, 23, 68, 0.38);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
-
-    .extra-box span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .extra-box strong {
-      display: block;
-      font-size: 18px;
-      font-weight: 900;
-      color: #fff;
-      margin-top: 4px;
-      text-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 23, 68, 0.4);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 13px;
-      border-radius: 14px;
-      cursor: pointer;
-    }
-
     .toast {
       position: fixed;
-      bottom: 22px;
+      top: 70px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(20, 6, 11, 0.95);
+      background: rgba(15, 3, 7, 0.92);
       border: 1px solid var(--red);
       color: #fff;
-      padding: 10px 20px;
-      border-radius: 99px;
+      padding: 9px 18px;
+      border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 0 20px rgba(255, 23, 68, 0.4);
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -530,63 +549,65 @@
   </style>
 </head>
 <body>
-  <!-- Background Video with Sound -->
+  <!-- CLEAR BACKGROUND VIDEO WITH SOUND -->
   <video id="bg-video" class="bg-video" autoplay loop muted playsinline>
     <source src="amarrex.mp4" type="video/mp4" />
   </video>
-  <div class="bg-overlay"></div>
+  <div class="bg-vignette"></div>
 
-  <div class="app-wrap">
-    <!-- Top Header -->
-    <div class="top-card">
-      <div>
-        <div class="brand-row">
-          <div class="live-dot"></div>
-          <div class="brand-title">02 MODZ XP OFC</div>
+  <div class="shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="pulse-dot"></div>
+        <div>
+          <div class="brand-name">02 MODZ XP OFC</div>
+          <div class="brand-dev">Developer: @AmarRex10</div>
         </div>
-        <div class="brand-sub">Developer: @AmarRex10</div>
       </div>
-      <div class="top-actions">
-        <button id="sound-btn" class="icon-btn" type="button">MUTED</button>
-        <button id="logout-btn" class="icon-btn" type="button" style="display:none;">LOGOUT</button>
+      <div class="bar-btns">
+        <button id="sound-btn" class="chip-btn" type="button">MUTED</button>
+        <button id="logout-btn" class="chip-btn" type="button" style="display:none;">EXIT</button>
       </div>
-    </div>
+    </header>
 
     <!-- LOGIN SCREEN -->
-    <section id="login-screen">
-      <div class="avatar-3d">
-        <img src="shadow.png" alt="02 MODZ XP" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:32px;color:#ff1744;&quot;>02</span>';" />
-      </div>
-
-      <div class="login-heading">
-        <h1>02 MODZ XP</h1>
-        <p>ACCESS YOUR PANEL</p>
-      </div>
-
-      <div class="card-3d">
-        <label class="key-label" for="key-input">PRODUCT KEY</label>
-        <div class="key-input-row">
-          <input id="key-input" class="key-input" type="text" placeholder="XXX-XXX" autocomplete="off" />
-          <button id="paste-btn" class="paste-btn" type="button">PASTE</button>
+    <main id="login-screen">
+      <div class="hero-avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="hero-avatar">
+          <img src="shadow.png" alt="02 MODZ XP" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#ff1744;&quot;>02</div>';" />
         </div>
       </div>
 
-      <div id="error-msg" class="error-msg"></div>
+      <div class="hero-title">
+        <h1>02 MODZ XP</h1>
+        <span>VIP 3D PANEL</span>
+      </div>
 
-      <button id="login-btn" class="btn-primary" type="button">
-        <span id="login-spinner" class="spinner"></span>
-        <span id="login-text">CONTINUE</span>
-      </button>
+      <div class="login-dock">
+        <div class="key-box">
+          <input id="key-input" type="text" placeholder="XXX-XXX" autocomplete="off" />
+          <button id="paste-btn" class="paste-btn" type="button">PASTE</button>
+        </div>
 
-      <div class="footer-note">VIP ACCESS &bull; @AMARREX10</div>
-    </section>
+        <div id="error-msg" class="err"></div>
+
+        <button id="login-btn" class="btn-3d" type="button">
+          <span id="login-spinner" class="spinner"></span>
+          <span id="login-text">CONTINUE</span>
+        </button>
+
+        <div class="footer-tag">VIP ACCESS &bull; @AMARREX10</div>
+      </div>
+    </main>
 
     <!-- DASHBOARD SCREEN -->
-    <section id="dashboard-screen">
-      <div class="card-3d">
-        <div class="panel-title">
-          <span>FREE FIRE SENSI GENERATOR</span>
-          <span class="badge">VIP 3D</span>
+    <main id="dashboard-screen">
+      <section class="panel-glass">
+        <div class="panel-head">
+          <h2>SENSI GENERATOR</h2>
+          <span class="vip-pill">VIP 3D</span>
         </div>
 
         <div class="field">
@@ -599,7 +620,7 @@
           <input id="phone-model" type="text" placeholder="Samsung A54 / Redmi Note 12 / iPhone 13" />
         </div>
 
-        <div class="row-2">
+        <div class="grid-2">
           <div class="field">
             <label for="ram-size">RAM</label>
             <select id="ram-size">
@@ -614,7 +635,7 @@
           <div class="field">
             <label for="playstyle">Playstyle</label>
             <select id="playstyle">
-              <option value="onetap">One Tap Headshot</option>
+              <option value="onetap">One Tap</option>
               <option value="rusher">Rusher / SMG</option>
               <option value="balanced">Balanced</option>
               <option value="sniper">Sniper</option>
@@ -622,46 +643,46 @@
           </div>
         </div>
 
-        <button id="generate-btn" class="btn-primary" type="button">
+        <button id="generate-btn" class="btn-3d" type="button">
           <span id="gen-spinner" class="spinner"></span>
-          <span id="gen-text">GENERATE SENSITIVITY</span>
+          <span id="gen-text">GENERATE SENSI</span>
         </button>
-      </div>
+      </section>
 
-      <div id="results-card" class="card-3d">
-        <div class="panel-title">
-          <span id="result-header">SENSI SETTINGS</span>
-          <span class="badge">FF / MAX</span>
+      <section id="results-card" class="panel-glass">
+        <div class="panel-head">
+          <h2 id="result-header">SETTINGS</h2>
+          <span class="vip-pill">FF / MAX</span>
         </div>
 
-        <div id="sensi-list"></div>
+        <div id="sensi-grid" class="sensi-grid"></div>
 
-        <div class="extra-grid">
-          <div class="extra-box">
-            <span>Recommended DPI</span>
+        <div class="grid-2">
+          <div class="meta-tile">
+            <span>DPI</span>
             <strong id="dpi-val">600</strong>
           </div>
-          <div class="extra-box">
-            <span>Fire Button Size</span>
+          <div class="meta-tile">
+            <span>Fire Button</span>
             <strong id="btn-size-val">48%</strong>
           </div>
         </div>
 
-        <button id="copy-btn" class="btn-secondary" type="button">COPY ALL SETTINGS</button>
-      </div>
-    </section>
+        <button id="copy-btn" class="copy-btn" type="button">COPY ALL SETTINGS</button>
+      </section>
+    </main>
   </div>
 
-  <div id="toast" class="toast">Copied!</div>
+  <div id="toast" class="toast">Done</div>
 
   <script>
     const FALLBACK_KEYS = ["02MODZ-VIP-2026", "AMARREX-10-VIP", "02MODZ"];
 
     const bgVideo = document.getElementById("bg-video");
     const soundBtn = document.getElementById("sound-btn");
+    const logoutBtn = document.getElementById("logout-btn");
     const loginScreen = document.getElementById("login-screen");
     const dashboardScreen = document.getElementById("dashboard-screen");
-    const logoutBtn = document.getElementById("logout-btn");
     const keyInput = document.getElementById("key-input");
     const pasteBtn = document.getElementById("paste-btn");
     const loginBtn = document.getElementById("login-btn");
@@ -674,7 +695,7 @@
     const genText = document.getElementById("gen-text");
     const resultsCard = document.getElementById("results-card");
     const resultHeader = document.getElementById("result-header");
-    const sensiList = document.getElementById("sensi-list");
+    const sensiGrid = document.getElementById("sensi-grid");
     const dpiVal = document.getElementById("dpi-val");
     const btnSizeVal = document.getElementById("btn-size-val");
     const copyBtn = document.getElementById("copy-btn");
@@ -685,19 +706,19 @@
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
+      setTimeout(() => toast.classList.remove("show"), 1900);
     }
 
-    function enableVideoSound() {
+    function turnSoundOn() {
       bgVideo.muted = false;
-      bgVideo.volume = 0.85;
+      bgVideo.volume = 0.9;
       bgVideo.play().catch(() => {});
       soundBtn.textContent = "SOUND ON";
     }
 
     soundBtn.addEventListener("click", () => {
       if (bgVideo.muted) {
-        enableVideoSound();
+        turnSoundOn();
       } else {
         bgVideo.muted = true;
         soundBtn.textContent = "MUTED";
@@ -706,8 +727,7 @@
 
     pasteBtn.addEventListener("click", async () => {
       try {
-        const text = await navigator.clipboard.readText();
-        keyInput.value = text.trim();
+        keyInput.value = (await navigator.clipboard.readText()).trim();
         showToast("Key pasted");
       } catch {
         showToast("Hold input to paste");
@@ -731,10 +751,10 @@
     }
 
     loginBtn.addEventListener("click", async () => {
-      enableVideoSound();
+      turnSoundOn();
       const entered = keyInput.value.trim();
       if (!entered) {
-        errorMsg.textContent = "Please enter your product key.";
+        errorMsg.textContent = "Enter your product key";
         return;
       }
       errorMsg.textContent = "";
@@ -754,7 +774,7 @@
         } else {
           errorMsg.textContent = "Invalid key! Contact @AmarRex10";
         }
-      }, 650);
+      }, 600);
     });
 
     logoutBtn.addEventListener("click", () => {
@@ -784,7 +804,7 @@
       const style = document.getElementById("playstyle").value;
 
       if (!model) {
-        showToast("Enter your phone model");
+        showToast("Enter phone model");
         return;
       }
 
@@ -814,18 +834,18 @@
           ["Red Dot", clamp(redDot, 130, 200)],
           ["2x Scope", clamp(scope2x, 110, 200)],
           ["4x Scope", clamp(scope4x, 100, 200)],
-          ["Sniper Scope", clamp(sniper, 60, 200)],
+          ["Sniper", clamp(sniper, 60, 200)],
           ["Free Look", clamp(freeLook, 80, 200)]
         ];
 
         resultHeader.textContent = `${name} — ${model}`;
-        sensiList.innerHTML = stats.map(([label, value]) => `
-          <div class="sensi-item">
-            <div class="sensi-head">
+        sensiGrid.innerHTML = stats.map(([label, value]) => `
+          <div class="sensi-tile">
+            <div class="tile-top">
               <span>${label}</span>
-              <span class="sensi-val">${value}</span>
             </div>
-            <div class="bar-bg">
+            <div class="tile-num">${value}</div>
+            <div class="bar-track">
               <div class="bar-fill" style="width:${(value / 200) * 100}%"></div>
             </div>
           </div>
@@ -840,8 +860,8 @@
 
         resultsCard.style.display = "block";
         genSpinner.style.display = "none";
-        genText.textContent = "GENERATE SENSITIVITY";
-      }, 600);
+        genText.textContent = "GENERATE SENSI";
+      }, 550);
     });
 
     copyBtn.addEventListener("click", async () => {
